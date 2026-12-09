@@ -69,6 +69,8 @@ details.how[open]>summary::before{content:"▾ "}
 .add select{max-width:34%}
 .add select,.add button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px;cursor:pointer}
 .btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.route{background:#eef5fc;border:1px solid #b9d3ee;border-radius:10px;padding:9px 12px;margin:6px 0 4px;font-size:13.5px}
+.route ol{margin:4px 0 2px 18px;padding:0}
 .empty{color:var(--mut);font-size:13.5px;padding:10px 0}
 details.info{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
 details.info>summary{cursor:pointer;padding:12px 14px;font-weight:800;list-style:none}
@@ -177,6 +179,7 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"임신 초기 탭에 '반차 한 번에 끝내기' 순서 추가: 동주민센터 → 보건소 → 검사 대기 중 카드사 전화."},
  {d:"2026-12-09",t:"주요 항목에 단계별 방법·시기·장소·준비물·전화번호 추가. 서울 거주 시 임산부 교통비(둘째 80만)·산후조리경비(둘째 120만) 추가."},
  {d:"2026-12-09",t:"체크리스트/정보 탭 분리, 시기별 탭·안 한 것/한 것 보기 추가. 첫째 탭(생일 기준 날짜 계산) 추가."},
  {d:"2026-12-09",t:"사업자·프리랜서 엄마 → 고용보험 미적용자 출산급여 150만 원. 법인 대표 아빠 → 고용보험 급여 없음. 산후도우미 혼합 기준(직장+지역) 추가."},
@@ -331,6 +334,7 @@ function periodH(p,cur){
  let its=items(p[0]);const total=its.length,dn=its.filter(i=>S.done[i.id]).length;
  if(!PRINT){if(S.f==="todo")its=its.filter(i=>!S.done[i.id]);if(S.f==="done")its=its.filter(i=>S.done[i.id]);}
  let h=`<div class="card${p[0]===cur?" cur":""}"><div class="phead"><b>${p[1]}</b><span>${p[2]} ${pRange(p)}</span><span style="margin-left:auto">${dn}/${total}</span></div>`;
+ if(p[0]==="s1")h+=`<div class="route"><b>🚗 반차 한 번에 끝내기</b> <span class="small">(임신확인서 받은 뒤, 12주 전에)</span><ol><li><b>09:00 동주민센터</b> — 엄마 외국인등록사실증명 2통 + 주민등록등본 1통</li><li><b>보건소 (11시 전 도착)</b> — 임산부 등록·엽산·배지·초기검사 (등본 바로 사용)</li><li><b>검사 대기 중 카드사 전화</b> — 바우처 신청 (병원 전자송부 안 됐으면 병원에 먼저 전화)</li></ol><span class="small">전날: 보건소에 외국인 등록·준비물 전화 확인, 첫째 시간제 보육 예약 · 저녁에 집에서: 건보료 조회·체류기간·교통비 교육 미리 듣기</span></div>`;
  if(!its.length)h+=`<div class="empty">${S.f==="done"?"아직 체크한 게 없어요":"다 했어요 👏"}</div>`;
  if(p[0]==="fc"){h+=`<div class="cat">${its.map(itemH).join("")}</div>`;if(!S.first&&!PRINT)h+='<div class="empty">위에 첫째 생일을 넣으면 항목마다 날짜가 붙어요</div>'}
  else for(const c in CATS){const ci=its.filter(i=>i.cat===c);if(ci.length)h+=`<div class="cat"><h4>${CATS[c]}</h4>${ci.map(itemH).join("")}</div>`}
