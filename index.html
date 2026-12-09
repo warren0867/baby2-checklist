@@ -145,6 +145,10 @@ details.chap>summary span{font-size:12.5px;color:var(--mut)}
 details.chap>summary em{font-style:normal;font-size:12px;font-weight:800;color:var(--brand)}
 details.chap.cur>summary em{color:#c2410c}
 details.chap .step{border:0;margin:0;border-top:1px solid var(--line);border-radius:0}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.seg button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.gw{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin:3px 4px 2px 0;background:#e0f2fe;color:#075985}
+.gw.now{background:#fff3e0;color:#c2410c}.gw.late{background:#fee2e2;color:#b91c1c}
+details.gfold{margin-top:6px}
 .plh{font-size:13px;font-weight:800;margin:12px 2px 2px;color:var(--mut)}
 .warn{background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
 .okm{background:#dcfce7;color:#166534;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
@@ -383,6 +387,7 @@ header.mini{display:none}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"지원금 탭: 신청 시기별 보기 — 지금 신청 가능(마감 빠른 순)·나중에 열림·정해진 때 없음, 카드마다 신청 기간·D-day."},
  {d:"2026-12-09",t:"언제 뭐 하나를 시기별 챕터로: 출산 전(초기·중기·후기·막달) / 출산 후(첫 달·2~6개월), 지금 시기는 펼쳐서 표시."},
  {d:"2026-12-09",t:"언제 뭐 하나에 항목별 신청 방법(준비물·단계·전화·공고 링크) 추가 — 소상공인 아이돌봄·첫째 돌봄 사전신청 공고 기준."},
  {d:"2026-12-09",t:"📅 언제 뭐 하나 추가: 신청 마감·검사·영양제 시작일을 날짜순으로 — 홈에 다가오는 마감 3개."},
@@ -509,7 +514,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
-const APPV="2026-12-09e";
+const APPV="2026-12-09f";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
@@ -833,21 +838,49 @@ function supH(){
  h+=`<div class="box blue small"><b>같이 먹으면 안 좋은 것</b>: 철분 ↔ 칼슘·우유·녹차·커피 (2시간 띄우기) · 임산부 종합비타민을 먹으면 엽산·비타민D가 이미 들어있어 따로 살 필요 없을 수 있음 — 성분표 확인<br><b>첫째(두 돌 전후)</b>는 따로 영양제보다 소아과 영유아검진 때 물어보기</div><p class="small">${SUPSRC}</p>`;
  return h;
 }
+// 지원금 신청 창: [열리는 때, 마감]  숫자=임신 주수 · "pN"=출산 후 N일 · 날짜 · null=정해진 때 없음
+const GWIN={g2:["p0","p60"],g3:["p0","p60"],g4:[0,null],g5:[0,"p183"],g6:[0,"p183"],g7:[0,12],g8:["p0","p180"],g9:[34.3,"p60"],
+ g12:["p0","p365"],g13:["p0","p120"],g16:["p0","p365"],g17:["p0","p730"],g19:["p0",null],g23:["p0","2027-12-31"],
+ g35:["2026-12-01","2026-12-15"],g36:[5,"p365"],g37:[27,36],g38:[20,null],g39:["p0",null],g40:[0,null],g28:[0,null],g29:["p0",null],g30:["p0",null],g34:[22,27]};
+function gWin(g){const w=GWIN[g.id];if(!w||g.f==="n"||g.id==="g15")return null;const t0=new Date();t0.setHours(0,0,0,0);
+ const s=planDate(w[0]),e=planDate(w[1]);if(!s&&!e)return null;
+ const st=e&&e<t0?"late":s&&s>t0?"soon":"now";
+ const my=d=>d.getFullYear()!==new Date().getFullYear()?`${String(d.getFullYear()).slice(2)}년 ${md(d)}`:md(d);
+ const lab=st==="soon"?`${my(s)}부터${e?` ~ ${my(e)}`:""} · ${Math.round((s-t0)/D)}일 후`:st==="late"?`${my(e)} 마감 지남`:e?`~${my(e)} 마감 · D-${Math.round((e-t0)/D)}`:"지금 신청 가능 · 마감 없음";
+ return {s,e,st,lab}}
+function gCard(g){const pg=S.pg||{},st=pg[g.id]||"",wn=gWin(g);
+ return `<div class="pg${st?" st-"+st:""}"><div class="h"><span class="ic">${g.ic}</span><span class="nm"><b>${g.n}</b><span class="amt">${g.a}</span><br>${wn?`<span class="gw ${wn.st}">📅 ${wn.lab}</span>`:""}<span class="fit ${g.f}">${FIT[g.f]}</span><span class="fit o">${GCAT[g.c]}</span></span></div>
+<div class="stb">${[["todo","신청할 것"],["app","신청함"],["get","받는 중"],["na","해당 없음"]].map(([k,v])=>`<button data-pg="${g.id}" data-st="${k}" class="${st===k?"on":""}">${v}</button>`).join("")}</div>
+<details${PRINT?" open":""}><summary>조건 · 언제 · 어디서</summary><dl><dt>조건</dt><dd>${g.w}</dd><dt>언제</dt><dd>${g.t}</dd><dt>어디서</dt><dd>${g.h}${g.tel?` · <span class="tel">${g.tel}</span>`:""}</dd><dt>출처</dt><dd class="small">${g.u?`<a href="${g.u}" target="_blank" rel="noopener">${g.src} ↗</a>`:g.src}</dd></dl></details></div>`}
 function govH(){
  const pg=S.pg||{};const cnt4={todo:0,app:0,get:0,none:0,na:0};
  GOV.forEach(g=>{const st=pg[g.id];if(st==="todo")cnt4.todo++;else if(st==="app")cnt4.app++;else if(st==="get")cnt4.get++;else if(st==="na")cnt4.na++;else cnt4.none++});
  const gf=S.gf||"all",gs=S.gs||"";
  let h=`<div class="sec" style="margin-top:10px">나라·서울 지원금 ${GOV.length}개 — 버튼으로 상태 표시</div>`;
  h+=`<div class="gsum"><button data-gs="none" class="${gs==="none"?"on":""}"><b>${cnt4.none}</b>확인 안 함</button><button data-gs="todo" class="${gs==="todo"?"on":""}"><b style="color:var(--accent)">${cnt4.todo}</b>신청할 것</button><button data-gs="app" class="${gs==="app"?"on":""}"><b style="color:var(--dad)">${cnt4.app}</b>신청함</button><button data-gs="get" class="${gs==="get"?"on":""}"><b style="color:var(--ok)">${cnt4.get}</b>받는 중</button><button data-gs="na" class="${gs==="na"?"on":""}"><b style="color:#9ca3af">${cnt4.na}</b>해당 없음</button></div>`;
- h+=`<div class="chips"><button data-gf="all" class="${gf==="all"?"on":""}">전체</button>${Object.entries(GCAT).map(([k,v])=>`<button data-gf="${k}" class="${gf===k?"on":""}">${v}</button>`).join("")}</div>`;
- let list=GOV.filter(g=>gf==="all"||g.c===gf);
+ const gv=S.gv||"time";
+ h+=`<div class="seg"><button data-gv="time" class="${gv==="time"?"on":""}">📅 신청 시기별</button><button data-gv="cat" class="${gv==="cat"?"on":""}">🗂 분야별</button></div>`;
+ let list=GOV.slice();
  if(gs)list=list.filter(g=>{const st=pg[g.id];return gs==="none"?(!st):st===gs});
  if(gs)h+=`<div class="small" style="margin:-2px 2px 6px">필터: ${{none:"확인 안 함",todo:"신청할 것",app:"신청함",get:"받는 중",na:"해당 없음"}[gs]} · <a href="#gov" data-gs="">필터 풀기</a></div>`;
- if(!list.length)h+='<div class="empty">해당하는 항목이 없어요</div>';
- for(const g of list){const st=pg[g.id]||"";
-  h+=`<div class="pg${st?" st-"+st:""}"><div class="h"><span class="ic">${g.ic}</span><span class="nm"><b>${g.n}</b><span class="amt">${g.a}</span><br><span class="fit ${g.f}">${FIT[g.f]}</span><span class="fit o">${GCAT[g.c]}</span></span></div>
-<div class="stb">${[["todo","신청할 것"],["app","신청함"],["get","받는 중"],["na","해당 없음"]].map(([k,v])=>`<button data-pg="${g.id}" data-st="${k}" class="${st===k?"on":""}">${v}</button>`).join("")}</div>
-<details${PRINT?" open":""}><summary>조건 · 언제 · 어디서</summary><dl><dt>조건</dt><dd>${g.w}</dd><dt>언제</dt><dd>${g.t}</dd><dt>어디서</dt><dd>${g.h}${g.tel?` · <span class="tel">${g.tel}</span>`:""}</dd><dt>출처</dt><dd class="small">${g.u?`<a href="${g.u}" target="_blank" rel="noopener">${g.src} ↗</a>`:g.src}</dd></dl></details></div>`;}
+ if(gv==="cat"){
+  h+=`<div class="chips"><button data-gf="all" class="${gf==="all"?"on":""}">전체</button>${Object.entries(GCAT).map(([k,v])=>`<button data-gf="${k}" class="${gf===k?"on":""}">${v}</button>`).join("")}</div>`;
+  list=list.filter(g=>gf==="all"||g.c===gf);
+  if(!list.length)h+='<div class="empty">해당하는 항목이 없어요</div>';
+  list.forEach(g=>h+=gCard(g));
+ }else{
+  const W=list.map(g=>({g,w:gWin(g)})),fin=x=>{const st=pg[x.g.id];return st==="app"||st==="get"||st==="na"};
+  const grp=[
+   ["⚠️ 마감 지남 — 확인 필요",W.filter(x=>x.w&&x.w.st==="late"&&!fin(x))],
+   ["🔥 지금 신청 가능 — 마감 빠른 순",W.filter(x=>x.w&&x.w.st==="now").sort((a,b)=>(a.w.e?+a.w.e:9e15)-(b.w.e?+b.w.e:9e15))],
+   ["📆 나중에 열림 — 열리는 순",W.filter(x=>x.w&&x.w.st==="soon").sort((a,b)=>a.w.s-b.w.s)],
+   ["📌 정해진 때 없음 — 해당될 때·필요할 때",W.filter(x=>!x.w&&x.g.f!=="n"&&x.g.id!=="g15")],
+   ["⏳ 시행 전·대상 아님",W.filter(x=>!x.w&&(x.g.f==="n"||x.g.id==="g15"))],
+   ["✔️ 마감 지남 (처리함)",W.filter(x=>x.w&&x.w.st==="late"&&fin(x))]];
+  if(!list.length)h+='<div class="empty">해당하는 항목이 없어요</div>';
+  grp.forEach(([t,a],k)=>{if(!a.length)return;const fold=k>=3;
+   h+=fold&&!PRINT?`<details class="gfold"><summary class="plh" style="display:list-item">${t} ${a.length}</summary>${a.map(x=>gCard(x.g)).join("")}</details>`:`<div class="plh">${t} ${a.length}</div>${a.map(x=>gCard(x.g)).join("")}`});
+ }
  h+=`<div class="box blue small">✅ <b>해당 가능성 높음</b>은 외국인 엄마(결혼이민)·서울 거주·둘째 출산 가정 기준 일반 판단이에요. <b>소득·자산 넘을 수 있음</b>은 소득이 높은 가구면 기준표부터 확인. 2026.12 조사 · 신청 전 공고문 최종 확인. 버튼을 다시 누르면 상태 해제.</div>`;
  return h;
 }
@@ -900,6 +933,7 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("a[data-gs]");if(a){e.preventDefault();S.gs="";save();render();return}
  const t=e.target.closest("button");if(!t)return;
  if(t.dataset.pg){S.pg=S.pg||{};const id=t.dataset.pg,st=t.dataset.st;if(S.pg[id]===st)delete S.pg[id];else S.pg[id]=st;const L={g5:"a4",g6:"a25",g35:"a26"}[id];if(L){if(S.pg[id]==="app"||S.pg[id]==="get")S.done[L]=1}save();const y=scrollY;render();scrollTo(0,y);return}
+ if(t.dataset.gv){S.gv=t.dataset.gv;save();render();return}
  if(t.dataset.gf){S.gf=t.dataset.gf;save();render();return}
  if(t.dataset.gs!==undefined){S.gs=S.gs===t.dataset.gs?"":t.dataset.gs;save();render();return}
  if(t.dataset.back){if(history.length>1)history.back();else go("today");return}
