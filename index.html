@@ -7,9 +7,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="둘째 맞이">
+<meta name="apple-mobile-web-app-title" content="나라지원">
 <meta name="theme-color" content="#1f4e79">
-<title>둘째 맞이 체크리스트</title>
+<title>우리집 나라지원 체크</title>
 <style>
 :root{--bg:#f6f4f0;--card:#fff;--fg:#1f2328;--mut:#6b6f76;--line:#e4e0d8;--brand:#1f4e79;--accent:#d9822b;--ok:#2f855a;--mom:#be185d;--dad:#1d4ed8;--soft:#fff6ec}
 *{box-sizing:border-box}
@@ -201,6 +201,30 @@ details.dn>summary .arr::after{content:"펼치기 ▾";font-size:12px;color:var(
 details.dn[open]>summary .arr::after{content:"접기 ▴"}
 .edit{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;font:inherit;font-size:12px;padding:1px 8px;margin-left:4px;cursor:pointer}
 .hero input[type=date]{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:0;margin-top:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--fg)}
+.chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.gsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.gsum button{font:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;color:var(--mut);font-size:11.5px}
+.gsum button b{display:block;font-size:20px;color:var(--fg)}
+.gsum button.on{border:2px solid var(--brand)}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.pg.st-get{border-left:5px solid var(--ok)}.pg.st-app{border-left:5px solid var(--dad)}.pg.st-todo{border-left:5px solid var(--accent)}.pg.st-na{opacity:.55}
+.pg .h{display:flex;gap:8px;align-items:flex-start}
+.pg .h .ic{font-size:22px;line-height:1.2}
+.pg .h .nm{flex:1;min-width:0}
+.pg .h .nm b{font-size:15.5px;display:block}
+.pg .h .amt{font-size:14px;font-weight:800;color:var(--brand)}
+.fit{display:inline-block;font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 8px;margin:4px 4px 0 0}
+.fit.y{background:#dcfce7;color:#166534}.fit.c{background:#fef3c7;color:#92400e}.fit.x{background:#fee2e2;color:#991b1b}.fit.o{background:#eef2f6;color:var(--brand)}.fit.n{background:#ede9fe;color:#5b21b6}
+.pg dl{display:grid;grid-template-columns:52px 1fr;gap:3px 8px;margin:8px 0 6px;font-size:13px}
+.pg dt{color:var(--mut)}.pg dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.stb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.stb button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 2px;cursor:pointer;color:var(--mut)}
+.stb button.on[data-st=todo]{background:var(--accent);border-color:var(--accent);color:#fff}
+.stb button.on[data-st=app]{background:var(--dad);border-color:var(--dad);color:#fff}
+.stb button.on[data-st=get]{background:var(--ok);border-color:var(--ok);color:#fff}
+.stb button.on[data-st=na]{background:#9ca3af;border-color:#9ca3af;color:#fff}
 @media print{.main-tabs{display:none!important}#v-sub{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
@@ -212,11 +236,11 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 </style>
 </head><body><div class="wrap">
 <header>
-<h1>둘째 맞이 체크리스트</h1>
-<div class="sub">외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
+<h1>우리집 나라지원 체크</h1>
+<div class="sub">출산·육아·주거·세금·다문화 · 외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
-<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>오늘</button><button data-main="check"><i>✅</i>할 일</button><button data-main="sup"><i>💊</i>영양제</button><button data-main="info"><i>📘</i>정보</button></nav>
+<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>오늘</button><button data-main="check"><i>✅</i>할 일</button><button data-main="gov"><i>🏛</i>나라지원</button><button data-main="sup"><i>💊</i>영양제</button><button data-main="info"><i>📘</i>정보</button></nav>
 
 <section class="view" id="v-today"><div id="today"></div></section>
 <section class="view" id="v-sub" hidden><div class="subhd"><button class="back" data-go="">‹ 홈</button><b id="subT"></b></div><div id="subB"></div></section>
@@ -234,6 +258,8 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
  </div>
  <div id="plist"></div>
 </section>
+
+<section class="view" id="v-gov" hidden><div id="govv"></div></section>
 
 <section class="view" id="v-sup" hidden><div id="supv"></div></section>
 
@@ -298,6 +324,7 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"나라지원 탭 신설: 현금·임신출산·주거대출·세금·돌봄·일사업자·다문화·생활할인 34개 사업, 사업마다 신청할 것/신청함/받는 중/해당 없음 체크. 서울 1인 자영업자 출산급여 +90만, 무주택 출산가구 주거비 월 30만, 신생아 특례대출·특공, 출산크레딧 등."},
  {d:"2026-12-09",t:"서울 엄마 북돋움(책 꾸러미) 추가. 교통비는 임산부 본인 인증·본인 명의 카드로만 지급 — 배우자 카드로 등록했으면 수정."},
  {d:"2026-12-09",t:"대시보드를 체크리스트로: 해야 할 것/끝낸 것을 이름으로 보여주고 바로 체크. 예정일은 홈에서 ✏️ 수정, 첫째 생일은 고정(정보 탭에서만 변경)."},
  {d:"2026-12-09",t:"홈을 버튼형 대시보드로: 전체 진행률 원그래프·다음 할 일·버튼 타일·시기별 진행 막대. 버튼 누르면 화면 이동, ‹ 홈으로 돌아오기."},
@@ -438,6 +465,46 @@ const HOW={
  b3:{when:"출산 후 ~ 1년 안",where:"고용24 온라인 / 고용센터",tel:[["고용노동부 상담","1350"]],bring:"주민등록등본(아기 등재)·사업소득 증빙(세금 신고 자료)",steps:["먼저 1350에 '결혼이민자 1인 사업자 출산급여 대상인지' 확인","고용24 → 고용보험 미적용자 출산급여 신청","150만 원 입금 확인"]},
  s7:{when:"출산 후 180일 안",where:"서울맘케어 / 몽땅정보통",steps:["(서울 거주면) 서울형 산후조리경비: 둘째 120만 원 바우처","산후도우미 본인부담·산후 마사지 등에 사용","출생일부터 1년 되는 달 말까지 사용"]}
 };
+/* ================= 나라 지원사업 (2026.12 기준 조사) =================
+ fit: y=해당 가능성 높음 c=조건 확인 x=소득·자산 넘을 수 있음 o=해당될 때만 n=예정(아직 시행 전) */
+const GCAT={cash:"💵 현금·수당",preg:"🤰 임신·출산",house:"🏠 주거·대출",tax:"🧾 세금",care:"🧸 돌봄",biz:"💼 일·사업자",multi:"🌏 다문화",life:"🎟 생활 할인"};
+const FIT={y:"해당 가능성 높음",c:"조건 확인",x:"소득·자산 넘을 수 있음",o:"해당될 때만",n:"예정 · 시행 전"};
+const GOV=[
+ {id:"g1",c:"cash",ic:"🎁",n:"첫만남이용권 → 2027 아이맞이지원금",a:"둘째 300만 → 1,200만",f:"y",w:"소득 무관 · 2026 출생 둘째 300만(국민행복카드 포인트) · <b>2027.1.1 이후 출생 둘째 1,200만</b>(분기 4회, 법 개정 마무리 중)",t:"출생신고 후",h:"행복출산 원스톱(정부24, 아빠 가능)",src:"복지부·국회 보도"},
+ {id:"g2",c:"cash",ic:"🍼",n:"부모급여 → 2027 개편",a:"0세 월 100만 · 1세 월 50만",f:"y",w:"소득 무관 · 2027 출생은 아이맞이지원금·아동기본수당 체계로 바뀜(집에서 키우는 0~1세 월 30만 추가 예정)",t:"출생 60일 안 신청(소급)",h:"행복출산 / 복지로",src:"복지부"},
+ {id:"g3",c:"cash",ic:"💳",n:"아동수당 → 2027 아동기본수당",a:"월 10만 → 월 20만",f:"y",w:"소득 무관 · 2026 이전 출생 첫째는 월 10만 계속 · 2027 출생 둘째는 아동기본수당 월 20만(예정)",t:"출생 60일 안",h:"행복출산 / 복지로",src:"복지부·국회 보도"},
+ {id:"g4",c:"preg",ic:"🏥",n:"임신·출산 진료비 바우처",a:"100만 (다태아 140만)",f:"y",w:"소득 무관 · 건강보험 가입 임산부(외국인 가입자 포함)",t:"임신 확인 후 바로",h:"국민행복카드 카드사 전화·앱",tel:"카드사 콜센터",src:"건강보험공단"},
+ {id:"g5",c:"preg",ic:"🚕",n:"서울 임산부 교통비",a:"둘째 80만",f:"y",w:"서울 3개월 이상 거주 · 결혼이민자 가능 · <b>임산부 본인 인증·본인 명의 카드</b>",t:"임신 확인 ~ 출산 후 6개월",h:"탄생육아 몽땅정보통",src:"서울시·자치구 안내"},
+ {id:"g6",c:"preg",ic:"📚",n:"서울 엄마 북돋움 책 꾸러미",a:"책 3권 택배",f:"y",w:"서울 거주 임산부~출산 후 6개월, 다문화 외국인 임산부 가능",t:"교통비 신청 때 같이",h:"몽땅정보통",tel:"서울도서관 02-2133-0224",src:"서울시"},
+ {id:"g7",c:"preg",ic:"💊",n:"보건소 엽산·철분·초기검사",a:"무료",f:"y",w:"주소지 보건소 등록 임산부",t:"엽산 ~12주 · 철분 16주~",h:"보건소 방문",src:"보건소"},
+ {id:"g8",c:"preg",ic:"🛏",n:"서울 산후조리경비",a:"둘째 120만",f:"y",w:"서울 거주 · 소득 무관",t:"출산 후 180일 안 신청",h:"몽땅정보통",src:"서울시"},
+ {id:"g9",c:"preg",ic:"👩‍🍼",n:"산모·신생아 건강관리(산후도우미)",a:"정부지원 바우처",f:"x",w:"건강보험료 합산이 기준중위소득 150% 이하(4인 직장 월 360,410원) · 넘으면 자비(지자체 예외 확인)",t:"출산 40일 전 ~ 출산 후 60일",h:"복지로 / 보건소",src:"복지부"},
+ {id:"g10",c:"preg",ic:"🚑",n:"서울 고위험 임산부 입원 의료비",a:"최대 300만",f:"o",w:"고위험 임신질환으로 입원한 경우 · 소득 무관",t:"해당 시",h:"보건소 문의",src:"서울시"},
+ {id:"g11",c:"preg",ic:"👶",n:"미숙아·선천성 이상아 의료비",a:"최대 2,000만",f:"o",w:"이른둥이로 태어나 입원 치료가 필요한 경우",t:"해당 시",h:"보건소",src:"서울시"},
+ {id:"g12",c:"biz",ic:"🧾",n:"고용보험 미적용자 출산급여 + 서울 추가",a:"150만 + 서울 90만 = 240만",f:"c",w:"1인 자영업자·프리랜서 엄마 · 출산 전 18개월 중 3개월 이상 소득활동 + 출산일에도 활동 중 · 외국인(결혼이민) 자격은 1350 확인 · 서울 90만은 정부 150만 받은 뒤 신청",t:"출산 후 1년 안",h:"고용24 → 서울 추가분은 몽땅정보통",tel:"고용노동부 1350",src:"고용노동부·서울시"},
+ {id:"g13",c:"biz",ic:"👨",n:"서울 1인 자영업자 아빠 출산휴가급여",a:"2026 출생부터 최대 120만",f:"c",w:"아빠가 <b>1인 자영업자·프리랜서</b>일 때(하루 8만 × 최대 15일, 출산 후 120일 안) · 법인 대표는 대상인지 확인 필요",t:"출산 후",h:"몽땅정보통",src:"서울시"},
+ {id:"g14",c:"biz",ic:"🏪",n:"1인 소상공인 육아지원금",a:"미정",f:"n",w:"중기부가 도입 추진(2026 하반기 업무보고) · 요건·금액 미발표",t:"발표 후",h:"중기부·소상공인24",src:"중기부 보도"},
+ {id:"g15",c:"biz",ic:"🚫",n:"육아휴직·배우자 출산휴가 급여(고용보험)",a:"대상 아님",f:"o",w:"고용보험 가입 근로자만 · <b>법인 대표(임원)는 대상 아님</b>",t:"-",h:"-",src:"고용노동부"},
+ {id:"g16",c:"house",ic:"🏡",n:"서울 자녀출산 무주택가구 주거비",a:"월 최대 30만 × 2년 (720만)",f:"x",w:"부부 모두 무주택 · 기준중위소득 180% 이하 · 전세 5억(월세 환산 229만) 이하 · 출생신고 서울 · 공공임대·다른 주거지원 받으면 제외 · 실제 낸 이자·월세만큼",t:"출산 후 1년 안 (상·하반기 모집)",h:"몽땅정보통",src:"서울시"},
+ {id:"g17",c:"house",ic:"🏦",n:"신생아 특례 디딤돌(구입)·버팀목(전세) 대출",a:"구입 1.8~4.5% · 전세 1.3~4.3%",f:"x",w:"출산 2년 안 가구 · 부부합산 연소득 1.3억 이하(맞벌이 2억) · 순자산 디딤돌 5.11억·버팀목 3.45억 이하 (출처마다 차이 — 기금e든든 확인)",t:"출산 후 2년 안",h:"기금e든든 / 은행",src:"주택도시기금 안내(2차 출처)"},
+ {id:"g18",c:"house",ic:"🏢",n:"청약 — 신생아 특공·우선공급",a:"공공·민영",f:"c",w:"2세 미만 자녀 가구 · 민영 신생아 특공 2026.6.15 신설 보도 · 소득기준은 공고문마다(도시근로자 140%, 맞벌이 200% 등)",t:"출산 후 2년 안",h:"청약홈 공고문",src:"보도·청약홈"},
+ {id:"g19",c:"house",ic:"👨‍👩‍👧‍👦",n:"청약 — 다자녀 특별공급(2자녀부터)",a:"공공·민영",f:"c",w:"2자녀 이상으로 완화(지자체·공고별 확인) · 서울 장기전세 2자녀 가점 3점·우선공급",t:"둘째 출생 후",h:"청약홈 / SH",src:"서울시·보도"},
+ {id:"g20",c:"tax",ic:"🧮",n:"출산·입양 세액공제",a:"둘째 50만",f:"y",w:"출산한 해 귀속(2027 출생 → 2028 초 연말정산·5월 종소세) · 재정지원으로 바꾸는 개편 논의 중",t:"출산 다음 해",h:"연말정산 / 종합소득세",src:"국세청"},
+ {id:"g21",c:"tax",ic:"🏥",n:"산후조리원비 의료비 세액공제",a:"1회 200만 한도",f:"y",w:"총급여 상관없이 적용 · 세무사 확인",t:"출산 다음 해",h:"연말정산 / 종소세",src:"국세청"},
+ {id:"g22",c:"tax",ic:"🏢",n:"회사 출산지원금 비과세",a:"전액 비과세(직원)",f:"x",w:"출생 2년 안 2회까지 · <b>지배주주·친족은 제외</b>",t:"-",h:"세무사",src:"소득세법"},
+ {id:"g23",c:"tax",ic:"🚗",n:"다자녀 자동차 취득세 감면",a:"2자녀 감면(한도 있음)",f:"c",w:"출처마다 다름(2자녀 50%·70만 한도 등) · 차 살 때 구청 세무과 확인",t:"차 등록할 때",h:"구청 세무과",src:"보도(2차 출처)"},
+ {id:"g24",c:"tax",ic:"👵",n:"국민연금 출산크레딧",a:"둘째 12개월 가입 인정",f:"y",w:"2026년부터 첫째도 12개월(2026 이후 출생), 50개월 상한 폐지 · 신청 없이 연금 받을 때 반영 · 둘째 15개월 확대 추진 보도",t:"자동",h:"국민연금 1355",src:"복지부"},
+ {id:"g25",c:"care",ic:"🧑‍🍼",n:"아이돌봄서비스",a:"정부지원 시간제",f:"c",w:"정부지원은 기준중위소득 250% 이하 · 넘으면 전액 본인부담(시간당 12,790원)",t:"필요할 때",h:"복지로 / 아이돌봄 앱",src:"성평등가족부(2차 출처)"},
+ {id:"g26",c:"care",ic:"🏫",n:"어린이집 시간제 보육",a:"시간당 지원",f:"y",w:"어린이집 안 다니는 영아 · 병원·볼일 있을 때",t:"필요할 때",h:"아이사랑 앱 예약",src:"복지부"},
+ {id:"g27",c:"care",ic:"👵",n:"서울형 손주돌봄수당",a:"월 30~60만",f:"x",w:"24~36개월 영아 · 조부모·친인척이 돌볼 때 · 중위소득 150% 이하(맞벌이 감면) — 세부는 공고 확인",t:"해당 시",h:"몽땅정보통",src:"2차 출처"},
+ {id:"g28",c:"life",ic:"⚡",n:"출산가구 전기요금 할인",a:"30% (월 최대 1.6만)",f:"y",w:"3년 미만 아이 · 신청한 달부터",t:"지금",h:"한전 123 / 한전ON",src:"한전"},
+ {id:"g29",c:"life",ic:"💳",n:"서울 다둥이 행복카드",a:"공영주차장 50% 등",f:"y",w:"서울 2자녀 이상(막내 18세 이하) · 서울형 키즈카페 무료·공공시설 할인",t:"둘째 출생 후",h:"구청 / 몽땅정보통",tel:"02-2133-5028",src:"서울시"},
+ {id:"g30",c:"life",ic:"🚄",n:"KTX·SRT 다자녀 할인",a:"2자녀 30%",f:"y",w:"다자녀 가족 회원 등록 후 어른 운임 할인",t:"둘째 출생 후",h:"코레일·SRT 앱",src:"보도"},
+ {id:"g31",c:"multi",ic:"🗣",n:"가족센터 방문교육·한국어",a:"무료~소득별",f:"y",w:"결혼이민자 · 한국어·자녀생활 방문교육(입국 5년 이하 등 조건)",t:"언제든",h:"주소지 가족센터",tel:"다누리 1577-1366",src:"다문화가족지원법·지자체"},
+ {id:"g32",c:"multi",ic:"🧒",n:"다문화 자녀 언어발달 지원",a:"무료",f:"y",w:"다문화 가정 자녀 · 언어 평가·교육 (가족센터)",t:"첫째 두 돌 이후 상담",h:"주소지 가족센터",src:"지자체 가족센터"},
+ {id:"g33",c:"multi",ic:"🌐",n:"통번역 (베트남어 등)",a:"무료",f:"y",w:"병원·관공서·학교 상담 통역",t:"필요할 때",h:"가족센터 / 다누리콜",tel:"1577-1366",src:"가족센터"},
+ {id:"g34",c:"multi",ic:"✈️",n:"외가 부모님 방문 비자(F-1-5)",a:"출산 돌봄 체류",f:"c",w:"결혼이민자 부모 초청 · 서류는 출입국 확인",t:"출산 3~4개월 전 준비",h:"본국 한국 공관",tel:"1345",src:"법무부"}
+];
 /* ================= 영양제 (가격: 2026.12 온라인 검색가, 판매처·쿠폰마다 달라요) ================= */
 const SUP=[
  {k:"fol",name:"엽산",from:0,to:12,range:"임신 확인 ~ 12주 (병원 안내 있으면 수유기까지 계속)",free:"보건소 등록하면 <b>무료</b> · 12주까지 최대 3개월분",
@@ -566,6 +633,8 @@ function todayH(){
  const vd=S.visit?(()=>{const d=new Date(S.visit+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${DAYS[d.getDay()]})${S.hosp?" · 병원 "+S.hosp:""}`})():"날짜 정하기";
  const mini=c=>`<span class="mini"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span>`;
  const bd=c=>c.n-c.d>0?`<span class="bd">${c.n-c.d}</span>`:`<span class="bd ok">✓</span>`;
+ {const pg=S.pg||{};const c={todo:0,app:0,get:0};let seen=0;GOV.forEach(g=>{const st=pg[g.id];if(st){seen++;if(c[st]!=null)c[st]++}});
+  h+=`<div class="sec">나라 지원</div><button class="tile wide blue" data-go="gov" style="width:100%"><span class="ic">🏛</span><span class="tx2"><span class="tt">나라·서울 지원사업 ${GOV.length}개</span><br><span class="st">신청할 것 <b style="color:var(--accent)">${c.todo}</b> · 신청함 <b style="color:var(--dad)">${c.app}</b> · 받는 중 <b style="color:var(--ok)">${c.get}</b> · 확인 안 함 <b>${GOV.length-seen}</b></span></span><span style="font-weight:800;color:var(--brand)">›</span></button>`;}
  h+='<div class="sec">무엇을 할까요</div><div class="tiles">';
  if(w==null||cur==="s1"){
   h+=`<button class="tile blue" data-go="phone">${bd(ph)}<span class="ic">📱</span><span class="tt">폰으로 할 일</span><span class="st">교통비·바우처·전기요금·첫째 수당</span>${mini(ph)}</button>`;
@@ -599,8 +668,27 @@ function supH(){
  h+=`<div class="box blue small"><b>같이 먹으면 안 좋은 것</b>: 철분 ↔ 칼슘·우유·녹차·커피 (2시간 띄우기) · 임산부 종합비타민을 먹으면 엽산·비타민D가 이미 들어있어 따로 살 필요 없을 수 있음 — 성분표 확인<br><b>첫째(두 돌 전후)</b>는 따로 영양제보다 소아과 영유아검진 때 물어보기</div><p class="small">${SUPSRC}</p>`;
  return h;
 }
+function govH(){
+ const pg=S.pg||{};const cnt4={todo:0,app:0,get:0,none:0};
+ GOV.forEach(g=>{const st=pg[g.id];if(st==="todo")cnt4.todo++;else if(st==="app")cnt4.app++;else if(st==="get")cnt4.get++;else if(st!=="na")cnt4.none++});
+ const gf=S.gf||"all",gs=S.gs||"";
+ let h=`<div class="sec" style="margin-top:10px">나라·서울 지원사업 ${GOV.length}개 — 우리집 상태 체크</div>`;
+ h+=`<div class="gsum"><button data-gs="none" class="${gs==="none"?"on":""}"><b>${cnt4.none}</b>확인 안 함</button><button data-gs="todo" class="${gs==="todo"?"on":""}"><b style="color:var(--accent)">${cnt4.todo}</b>신청할 것</button><button data-gs="app" class="${gs==="app"?"on":""}"><b style="color:var(--dad)">${cnt4.app}</b>신청함</button><button data-gs="get" class="${gs==="get"?"on":""}"><b style="color:var(--ok)">${cnt4.get}</b>받는 중</button></div>`;
+ h+=`<div class="chips"><button data-gf="all" class="${gf==="all"?"on":""}">전체</button>${Object.entries(GCAT).map(([k,v])=>`<button data-gf="${k}" class="${gf===k?"on":""}">${v}</button>`).join("")}</div>`;
+ let list=GOV.filter(g=>gf==="all"||g.c===gf);
+ if(gs)list=list.filter(g=>{const st=pg[g.id];return gs==="none"?(!st):st===gs});
+ if(gs)h+=`<div class="small" style="margin:-2px 2px 6px">필터: ${{none:"확인 안 함",todo:"신청할 것",app:"신청함",get:"받는 중"}[gs]} · <a href="#gov" data-gs="">필터 풀기</a></div>`;
+ if(!list.length)h+='<div class="empty">해당하는 항목이 없어요</div>';
+ for(const g of list){const st=pg[g.id]||"";
+  h+=`<div class="pg${st?" st-"+st:""}"><div class="h"><span class="ic">${g.ic}</span><span class="nm"><b>${g.n}</b><span class="amt">${g.a}</span><br><span class="fit ${g.f}">${FIT[g.f]}</span><span class="fit o">${GCAT[g.c]}</span></span></div>
+<dl><dt>조건</dt><dd>${g.w}</dd><dt>언제</dt><dd>${g.t}</dd><dt>어디서</dt><dd>${g.h}${g.tel?` · <span class="tel">${g.tel}</span>`:""}</dd></dl>
+<div class="stb">${[["todo","신청할 것"],["app","신청함"],["get","받는 중"],["na","해당 없음"]].map(([k,v])=>`<button data-pg="${g.id}" data-st="${k}" class="${st===k?"on":""}">${v}</button>`).join("")}</div>
+<div class="small" style="margin-top:4px">출처: ${g.src}</div></div>`;}
+ h+=`<div class="box blue small">✅ <b>해당 가능성 높음</b>은 외국인 엄마(결혼이민)·서울 거주·둘째 출산 가정 기준 일반 판단이에요. <b>소득·자산 넘을 수 있음</b>은 소득이 높은 가구면 기준표부터 확인. 2026.12 조사 · 신청 전 공고문 최종 확인. 버튼을 다시 누르면 상태 해제.</div>`;
+ return h;
+}
 function showMain_old(m){S.main=m;document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===m));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m)}
-const MAINS=["today","check","sup","info"];
+const MAINS=["today","check","gov","sup","info"];
 function route(){
  if(PRINT)return;
  const r=(location.hash||"").slice(1)||"today";
@@ -630,7 +718,7 @@ function render(){
  $("#sum").textContent=`전체 ${dn}/${all} 완료`;
  $("#plist").innerHTML=PRINT?PERIODS.map(p=>periodH(p,cur)).join(""):periodH(PERIODS.find(p=>p[0]===S.tab)||PERIODS[0],cur);
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
- $("#today").innerHTML=todayH();$("#supv").innerHTML=supH();
+ $("#today").innerHTML=todayH();$("#supv").innerHTML=supH();$("#govv").innerHTML=govH();
  const r=(location.hash||"").slice(1);if(SUBS[r]){const y=scrollY;$("#subB").innerHTML=SUBS[r][1]();scrollTo(0,y)}
 }
 document.addEventListener("change",e=>{
@@ -640,7 +728,11 @@ document.addEventListener("change",e=>{
  if(tid==="dueIn2"){if(!e.target.value)return;S.due=e.target.value;S.editDue=false;S.tab="";$("#dueIn").value=S.due;save();render();return}
  if(tid==="firstIn2"){S.first=e.target.value;$("#firstIn").value=S.first;save();render();return}const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
+ const a=e.target.closest("a[data-gs]");if(a){e.preventDefault();S.gs="";save();render();return}
  const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.pg){S.pg=S.pg||{};const id=t.dataset.pg,st=t.dataset.st;if(S.pg[id]===st)delete S.pg[id];else S.pg[id]=st;save();const y=scrollY;render();scrollTo(0,y);return}
+ if(t.dataset.gf){S.gf=t.dataset.gf;save();render();return}
+ if(t.dataset.gs!==undefined){S.gs=S.gs===t.dataset.gs?"":t.dataset.gs;save();render();return}
  if(t.dataset.editdue){S.editDue=!S.editDue;render();return}
  if(t.dataset.main){go(t.dataset.main);return}
  if(t.dataset.go!==undefined){go(t.dataset.go,{p:t.dataset.p,sec:t.dataset.sec});return}
