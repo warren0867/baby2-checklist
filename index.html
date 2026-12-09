@@ -123,6 +123,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .inrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .inrow label{flex:1 1 140px;display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:2px;min-width:0}
 .inrow input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0;color:var(--fg)}
+.plr{display:grid;grid-template-columns:22px 84px 1fr;gap:6px;align-items:start;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+.plr:first-of-type{border-top:0}.plr input{margin-top:3px}
+.plr{width:100%;box-sizing:border-box}.plr .tx{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.plr .pd{font-weight:800;color:var(--brand);font-size:12.5px;line-height:1.3}
+.plr .pd i{display:block;font-style:normal;font-weight:700;color:var(--mut);font-size:11.5px}
+.plr.late .pd,.plr.late .pd i{color:#b91c1c}.plr.now .pd i{color:#c2410c}
+.plr.done .tx{text-decoration:line-through;color:var(--mut)}
+.plh{font-size:13px;font-weight:800;margin:12px 2px 2px;color:var(--mut)}
 .warn{background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
 .okm{background:#dcfce7;color:#166534;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
 .sup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -360,6 +368,7 @@ header.mini{display:none}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"📅 언제 뭐 하나 추가: 신청 마감·검사·영양제 시작일을 날짜순으로 — 홈에 다가오는 마감 3개."},
  {d:"2026-12-09",t:"영양제 추천 보강: 오메가3 노르딕 프리네이탈 DHA, 철분 솔가 젠틀아이언 180캡슐 — 성분·가격 쿠팡 기준."},
  {d:"2026-12-09",t:"외부 검수 반영: 12/15 마감 소상공인 아이돌봄·둘째 출산 시 첫째 돌봄지원·백일해·가정방문·유축기·엄마아빠택시·주택 취득세 추가. 바우처 새 등록 시 기존 잔액 소멸, 산후도우미 서울 예외지원(둘째·결혼이민)·보건소 방문 신청, 출산세액공제 2027 폐지안, 출산크레딧·자동차 취득세 법 기준으로 정정. 지원금 카드에 공식 링크, 해당 없음 필터."},
  {d:"2026-12-09",t:"받는 돈 비교표 추가: 지금 제도(2025년생 예시) vs 2027년생 새 제도 — 두 돌까지 총액 비슷(약 2,240만 vs 2,400만), 두 돌 이후 매달 10만 더."},
@@ -420,7 +429,7 @@ const ITEMS=[
  ["c4","s2","check","<b>20~24주</b> 정밀 초음파","",""],
  ["c5","s2","check","<b>24~28주</b> 임신성 당뇨 검사","",""],
  ["c6","s2","check","독감 접종 (유행 시기면 주수 상관없이)","병원과 상의",""],
- ["n3","s2","nutri","<b>철분</b> 시작 (16주~)","보건소 무료(최대 5개월분). 변비 있으면 병원 상담","m"],
+ ["n3","s2","nutri","<b>철분</b> 시작 (16주~)","보건소 무료 또는 사서 먹기 · 초기검사에서 빈혈이면 병원 처방 따르기","m"],
  ["a7","s2","apply","<b>외가 부모님 초청(F-1-5)</b> 준비","부모님이 본국 한국 공관에 신청. 서류는 공관 공지 확인, 일찍 시작","m"],
  ["a8","s2","apply","<b>가족센터</b>(다문화가족지원센터) 등록","병원 통역·출산 교육·방문 부모교육 무료",""],
  ["a9","s2","apply","산후조리 방식 결정 (외가 부모님 / 조리원 / 산후도우미)","조리원은 인기 있는 곳 일찍 마감",""],
@@ -560,9 +569,9 @@ const SUP=[
  {k:"vd",name:"비타민D",from:0,to:66,range:"지금 ~ 수유 끝날 때까지 (병원 상담 후)",free:"",
   why:"뼈·면역. 실내 생활 많으면 부족하기 쉬움",how:"먹을지·용량은 병원과. 수치 확인하고 싶으면 병원에 검사 요청(보건소 기본검사엔 없음)",
   prods:[["종근당건강 비타민D 2000IU (90정)","약 1만","1정 약 115원 · 3개월분 (쿠팡가)"]]},
- {k:"fe",name:"철분",from:16,to:40,range:"16주 ~ 출산 전 (출산 후는 산후검진 때 결정)",free:"보건소 <b>무료</b> · 16주부터 최대 5개월분 → <b>16주에 보건소 다시 방문</b>",
+ {k:"fe",name:"철분",from:16,to:40,range:"16주 ~ 출산 전 (출산 후는 산후검진 때 결정)",free:"보건소 <b>무료</b>(16주부터 최대 5개월분) — 이것 때문에 다시 가기 번거로우면 <b>사서 먹어도 돼요</b>",
   why:"피 양이 늘어 빈혈 오기 쉬움",how:"빈속이나 자기 전. 우유·차·칼슘과 2시간 띄우기. 변비 심하면 병원에서 제품 바꾸기",
-  prods:[["보건소 철분제","무료","5개월분 — 보통 이걸로 충분"],["솔가 젠틀아이언 25mg (180캡슐)","약 3만 (6개월분)","속 편한 킬레이트 철 · 보건소 철분이 안 맞을 때 (쿠팡 2026.12)"],["약국 철분제 (볼그레·훼로바·훼마틴 등)","약국마다","병원·약사가 빈혈 수치 보고 권하는 경우"]]},
+  prods:[["보건소 철분제","무료","16주 이후 방문 시 · 재방문 안 할 거면 아래 제품"],["솔가 젠틀아이언 25mg (180캡슐)","약 3만 (6개월분)","속 편한 킬레이트 철 · 보건소 철분이 안 맞을 때 (쿠팡 2026.12)"],["약국 철분제 (볼그레·훼로바·훼마틴 등)","약국마다","병원·약사가 빈혈 수치 보고 권하는 경우"]]},
  {k:"o3",name:"오메가3 (DHA)",from:16,to:66,range:"입덧 끝난 16주쯤 ~ 수유기",free:"",
   why:"아기 뇌·눈 발달",how:"하루 1캡슐, 식후. 상세페이지에서 rTG 형태·DHA 함량 확인",
   prods:[["노르딕내추럴스 프리네이탈 DHA (180정, 하루 2알)","약 6만 (3개월분)","DHA 480mg·D3 400IU · 임산부용으로 많이 쓰는 고품질 (쿠팡 2026.12)"],["rTG 오메가3 일반 제품 (대웅·데일리원 등, 30캡슐)","월 약 1~2.5만","대웅 3박스 3.1~4.9만 (판매처마다 다름)"],["임산부 전용 표기 제품","약 3.5만/월","비린 맛 적게 만든 편. 비싼 대신 이름만 다른 경우도 많음"],["노르딕내추럴스 프리나탈 DHA","해외직구","미국가 180정 약 42달러 · 국내 품절 잦음"]]},
@@ -650,11 +659,59 @@ function visitH(){
 <div class="freeb">🎒 <b>준비물</b>: 엄마 외국인등록증 · 국민행복카드 · 진료비 지급 신청서 사본 · 산모수첩 · 주민등록등본(정부24 출력) · 엄마 휴대폰<br><span class="small">주차표지가 필요하면 자동차등록증 등 · 통역 필요하면 다누리 1577-1366 전화 통역</span></div>
 <div class="step">${stepItems(["a3","c1"]).map(itemH).join("")}</div>`;
  const d16=dateAtWeek(16);
- vb+=`<div class="step" style="padding:10px 14px"><b>💊 다음 방문 — 16주 이후, 엄마 혼자</b><div class="small" style="margin-top:3px">${d16?`<b>${fmt(d16)}</b>부터 `:""}보건소 다시 가서 철분제 받기 + 2차 기형아검사(병원)</div></div>`;
+ vb+=`<div class="step" style="padding:10px 14px"><b>💊 다음 방문 — 16주 이후, 엄마 혼자</b><div class="small" style="margin-top:3px">${d16?`<b>${fmt(d16)}</b>부터 `:""}철분·오메가3 시작 (보건소 철분 받거나 사서 먹기) + 2차 기형아검사(병원)</div></div>`;
  return vb;
 }
 function firstH(){const its=items("fc");return `<div class="step">${its.map(itemH).join("")}${!S.first?'<div class="inrow"><label>첫째 생일을 넣으면 항목마다 날짜가 붙어요<input type="date" id="firstIn3"></label></div>':""}</div>`}
-const SUBS={phone:["📱 폰으로 할 일",phoneH],visit:["🏥 방문하는 날",visitH],first:["🧒 첫째 챙기기",firstH]};
+// 일정표: [체크 연결 id, 할 일, 시작, 끝]  숫자=임신 주수 · "p30"=출산 후 30일(출산일 없으면 예정일 기준) · "YYYY-MM-DD"=정해진 날짜
+const PLAN=[
+ ["a26","(서울·소상공인 가정) 소상공인 민간 아이돌봄 1차 신청",null,"2026-12-15"],
+ ["k4","카드사: 첫째 바우처 잔액 확인 → 둘째 바우처 등록",null,8],
+ ["a3","보건소 임산부 등록 + 엽산 받기",null,12],
+ ["c1","초기 검사(혈액·소변) — 보건소 무료는 12주 전",null,12],
+ ["c2","1차 기형아 검사 (병원)",11,13],
+ ["pl1","오메가3·철분 주문해 두기 (16주부터 먹을 것)",14,16],
+ ["n3","철분·오메가3 먹기 시작",16,17],
+ ["c3","2차 기형아 검사 (병원)",15,20],
+ ["c4","정밀 초음파",20,24],
+ ["c5","임신성 당뇨 검사",24,28],
+ ["pl2","칼슘·마그네슘 주문 → 28주부터 먹기",26,28],
+ ["c8","백일해(Tdap) 접종 — 아빠·돌봐줄 가족도",27,36],
+ ["a10","산후도우미 신청 (예정일 40일 전부터)",34.3,37],
+ ["c9","GBS 검사 (병원마다)",35,37],
+ ["g3","출산 가방 싸두기",35,37],
+ ["c13","BCG 접종","p0","p28"],
+ ["c14","영유아 건강검진 1차","p14","p35"],
+ ["a14","출생신고","p0","p30"],
+ ["a15","행복출산 원스톱 신청","p0","p60"],
+ ["a18","산후도우미 (아직 안 했으면)","p0","p60"],
+ ["c19","엄마 산후 검진","p35","p49"],
+ ["c15","아기 2개월 예방접종","p56","p70"],
+ ["s7","(서울 거주면) 산후조리경비 신청","p0","p180"],
+ ["b3","(사업자·프리랜서면) 미적용자 출산급여 신청","p0","p365"]
+];
+function planDate(x){if(x==null)return null;if(typeof x==="number")return dateAtWeek(x);
+ if(x[0]==="p"){const b=S.born&&validDate(S.born)?S.born:S.due;if(!b)return null;return new Date(new Date(b+"T00:00").getTime()+(+x.slice(1))*D)}
+ return new Date(x+"T00:00")}
+function planList(){const t0=new Date();t0.setHours(0,0,0,0);
+ return PLAN.map(([id,tx,a,b])=>{const s=planDate(a),e=planDate(b);if(!s&&!e)return null;
+  const done=!!S.done[id],st=done?"done":e&&e<t0?"late":s&&s>t0?"soon":"now";
+  return {id,tx,s,e,st,k:(e||s).getTime(),left:e?Math.round((e-t0)/D):null,til:s?Math.round((s-t0)/D):null}}).filter(Boolean).sort((x,y)=>x.k-y.k)}
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+function planRow(p){const dl=p.s&&p.e?`${md(p.s)}~${md(p.e)}`:p.e?`~${md(p.e)}까지`:`${md(p.s)}부터`;
+ const sub=p.st==="late"?"지났어요":p.st==="now"?(p.left!=null?(p.left===0?"오늘까지":`D-${p.left}`):"지금"):p.st==="soon"?`${p.til}일 후`:"";
+ return `<label class="plr ${p.st}"><input type="checkbox" data-id="${p.id}"${p.st==="done"?" checked":""}><span class="pd">${dl}<i>${sub}</i></span><span class="tx">${p.tx}</span></label>`}
+function planH(){
+ if(!S.due)return '<div class="empty">홈에서 예정일을 넣으면 날짜가 계산돼요</div>';
+ const L=planList(),late=L.filter(p=>p.st==="late"),now=L.filter(p=>p.st==="now"),soon=L.filter(p=>p.st==="soon").sort((x,y)=>(x.s||x.e)-(y.s||y.e)),done=L.filter(p=>p.st==="done");
+ let h='<div class="hint" style="margin:4px 2px 8px">예정일·출산일 기준으로 계산한 날짜예요. 검진 날짜는 병원 예약이 우선 · 체크하면 할 일 목록에도 같이 체크돼요</div>';
+ if(late.length)h+=`<div class="plh" style="color:#b91c1c">⚠️ 날짜 지난 것 ${late.length}</div><div class="step">${late.map(planRow).join("")}</div>`;
+ h+=`<div class="plh">🔥 지금 할 것 ${now.length}</div><div class="step">${now.length?now.map(planRow).join(""):'<div class="empty">지금 마감인 건 없어요</div>'}</div>`;
+ let lastM="";const parts=[];soon.forEach(p=>{const d=p.s||p.e,m=`${d.getFullYear()}.${d.getMonth()+1}월`;if(m!==lastM){parts.push(`</div><div class="plh">📆 ${m}</div><div class="step">`);lastM=m}parts.push(planRow(p))});
+ if(soon.length)h+=`<div>${parts.join("").replace(/^<\/div>/,"")}</div></div>`;
+ if(done.length)h+=`<details style="margin-top:10px"><summary class="plh" style="display:list-item">✅ 끝낸 것 ${done.length}</summary><div class="step">${done.map(planRow).join("")}</div></details>`;
+ return h}
+const SUBS={plan:["📅 언제 뭐 하나",planH],phone:["📱 폰으로 할 일",phoneH],visit:["🏥 방문하는 날",visitH],first:["🧒 첫째 챙기기",firstH]};
 function nextTodo(cur){
  const order=(cur==="s1"||!cur)?PHONE.concat(["a3"]).map(findItem).filter(Boolean).concat(items("s1")):items(cur);
  return order.find(i=>!S.done[i.id]);
@@ -683,6 +740,8 @@ function todayH(){
  h+=`<div class="dash"><div class="dtop"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="dt1"><b>지금 할 일 ${todo.length}개 남음</b><span>${(PERIODS.find(p=>p[0]===(cur||"s1"))||[])[1]} · ${dn}개 끝냄</span></div></div>`+
   (todo.length?todo.slice(0,5).map(row).join(""):'<div class="empty">이 시기 할 일 다 끝났어요 👏</div>')+
   `<button class="seeall" data-go="check" data-p="${cur||"s1"}">${todo.length>5?`나머지 ${todo.length-5}개 + 끝낸 것 보기 ›`:"전체 목록 보기 ›"}</button></div>`;
+ // 1-2) 다가오는 마감 3개
+ if(S.due){const nx=planList().filter(p=>p.st!=="done").slice(0,3);if(nx.length)h+=`<div class="step" style="padding:6px 14px 8px"><div class="plh" style="margin:4px 0 0">📅 다가오는 마감</div>${nx.map(planRow).join("")}<button class="seeall" data-go="plan">언제 뭐 하나 전체 보기 ›</button></div>`}
  // 2) 요약 카드 4개
  const pg=S.pg||{};let gt=0,ga=0,gg=0;GOV.forEach(g=>{const st=pg[g.id];if(st==="todo")gt++;if(st==="app")ga++;if(st==="get")gg++});
  const vd=S.visit?(()=>{const d=new Date(S.visit+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${DAYS[d.getDay()]})`})():"날짜 정하기";
@@ -698,7 +757,7 @@ function todayH(){
 }
 function moreH(){
  const r=(ic,t,d,go)=>`<button class="mrow" data-go="${go}"><span class="ic">${ic}</span><span class="tx"><b>${t}</b><span>${d}</span></span><span class="ar">›</span></button>`;
- return `<div class="sec" style="margin-top:12px">알아두기</div><div class="more">${r("💊","시기별 영양제","무료로 받는 것 · 추천 제품 · 가격대","sup")}${r("💰","받는 돈 한눈에","지금 제도 vs 2027 새 제도","i-money")}${r("🪪","누구 명의로","엄마·아빠 · 원스톱 되나","i-who")}${r("🧾","소득·사업자","산후도우미 기준 · 출산급여 · 세금","i-biz")}${r("🗞","새 소식",LOG[0]?LOG[0].d:"","i-log")}</div>
+ return `<div class="sec" style="margin-top:12px">알아두기</div><div class="more">${r("📅","언제 뭐 하나","신청 마감·검사·영양제 시작일 날짜순","plan")}${r("💊","시기별 영양제","무료로 받는 것 · 추천 제품 · 가격대","sup")}${r("💰","받는 돈 한눈에","지금 제도 vs 2027 새 제도","i-money")}${r("🪪","누구 명의로","엄마·아빠 · 원스톱 되나","i-who")}${r("🧾","소득·사업자","산후도우미 기준 · 출산급여 · 세금","i-biz")}${r("🗞","새 소식",LOG[0]?LOG[0].d:"","i-log")}</div>
 <div class="sec">설정</div><div class="more">${r("📅","날짜 설정","첫째 생일 (예정일·출산일은 홈)","i-date")}${r("💾","기기 옮기기","체크 상태를 다른 폰으로 · 되돌리기","i-sync")}</div>`;
 }
 function firstMonths(){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return m}
