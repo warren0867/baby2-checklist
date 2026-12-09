@@ -7,66 +7,77 @@
 <style>
 :root{--bg:#f6f4f0;--card:#fff;--fg:#1f2328;--mut:#6b6f76;--line:#e4e0d8;--brand:#1f4e79;--accent:#d9822b;--ok:#2f855a;--mom:#be185d;--dad:#1d4ed8;--soft:#fff6ec}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:0 max(14px,env(safe-area-inset-left)) 60px}
-.wrap{max-width:760px;margin:0 auto}
-header{padding:18px 0 6px}
-h1{font-size:22px;margin:0}
-.sub{color:var(--mut);font-size:13px}
-.due{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.due input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
-.now{font-weight:700;color:var(--brand)}
-.bar{height:8px;background:#eee;border-radius:9px;overflow:hidden;flex-basis:100%}
-.bar i{display:block;height:100%;background:var(--accent)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
-nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
-nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
-.stage>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.stage>summary::-webkit-details-marker{display:none}
-.stage .t{font-weight:800;font-size:16px;flex:1}
-.stage .wk{font-size:12px;color:var(--mut)}
-.stage .cnt{font-size:12px;background:#eef2f6;border-radius:10px;padding:1px 8px}
-.stage.cur{border:2px solid var(--accent)}
-.stage.cur .t::after{content:" · 지금 여기";color:var(--accent);font-size:13px}
-.cat{padding:2px 14px 8px}
-.cat h4{margin:10px 0 4px;font-size:13px;color:var(--brand);letter-spacing:.02em}
-.it{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
-.it:first-of-type{border-top:0}
-.it input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ok)}
-.it.done .tx{color:var(--mut);text-decoration:line-through}
-.tx{flex:1;min-width:0;overflow-wrap:anywhere}
-.tx b{font-weight:700}
-.stage,.panel,.due,.wrap{min-width:0;max-width:100%}
 html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:0 max(14px,env(safe-area-inset-left)) 70px}
+.wrap{max-width:760px;margin:0 auto;min-width:0}
+header{padding:16px 0 4px}
+h1{font-size:21px;margin:0}
+.sub{color:var(--mut);font-size:12.5px}
+.main-tabs{display:flex;margin:12px 0 8px;background:#e9e5de;border-radius:12px;padding:4px;position:sticky;top:0;z-index:6}
+.main-tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:9px;border-radius:9px;cursor:pointer;color:var(--mut)}
+.main-tabs button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.set{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:13.5px}
+.set label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.set input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-width:0;width:100%}
+.set .now{grid-column:1/-1;font-weight:700;color:var(--brand)}
+.bar{grid-column:1/-1;height:7px;background:#eee;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;-webkit-overflow-scrolling:touch}
+.ptabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left;line-height:1.25}
+.ptabs button small{display:block;font-size:11px;color:var(--mut)}
+.ptabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ptabs button.on small{color:#cfe0f3}
+.ptabs button.cur{box-shadow:inset 0 -3px 0 var(--accent)}
+.filter{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px;flex-wrap:wrap}
+.filter button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.filter button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.filter .sum{margin-left:auto;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin:8px 0}
+.card.cur{border:2px solid var(--accent)}
+.phead{display:flex;align-items:baseline;gap:8px;padding:8px 0 2px;flex-wrap:wrap}
+.phead b{font-size:16px}
+.phead span{font-size:12px;color:var(--mut)}
+.cat h4{margin:10px 0 2px;font-size:12.5px;color:var(--brand)}
+.it{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);cursor:pointer}
+.cat h4+.it,.cat>.it:first-child{border-top:0}
+.it input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ok)}
+.tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.it.done .tx{color:var(--mut)}
+.it.done .tx>.main{text-decoration:line-through}
 .note{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.when{display:inline-block;font-size:11px;border-radius:6px;padding:0 5px;margin-left:4px;background:#eef2f6;color:var(--brand);font-weight:700}
+.when.late{background:#fee2e2;color:#991b1b}.when.now{background:#fef3c7;color:#92400e}
 .who{display:inline-block;font-size:11px;font-weight:700;border-radius:8px;padding:0 6px;margin-left:4px;vertical-align:1px}
-.who.m{background:#fde2e4;color:var(--mom)}.who.d{background:#dbeafe;color:var(--dad)}
+.who.m{background:#fde2e4;color:var(--mom)}.who.d{background:#dbeafe;color:var(--dad)}.who.g{background:#dcfce7;color:#166534}
 .new{display:inline-block;font-size:10.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:6px;padding:0 5px;margin-left:4px}
-.it .del{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer}
-.add{display:flex;gap:6px;padding:8px 14px 14px}
+.del{border:0;background:none;color:var(--mut);cursor:pointer;flex:none}
+.add{display:flex;gap:6px;padding:8px 0 2px}
 .add input{flex:1;min-width:0;font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px}
 .add select{max-width:34%}
 .add select,.add button,.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px;cursor:pointer}
 .btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
-.panel h3{margin:2px 0 8px;font-size:16px}
+.empty{color:var(--mut);font-size:13.5px;padding:10px 0}
+details.info{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.info>summary{cursor:pointer;padding:12px 14px;font-weight:800;list-style:none}
+details.info>summary::-webkit-details-marker{display:none}
+details.info>summary::after{content:"＋";float:right;color:var(--mut)}
+details.info[open]>summary::after{content:"－"}
+.ib{padding:0 14px 12px}
 .tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:13.3px}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#f3efe8}
-.box{background:var(--soft);border:1px solid #f0c99c;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.box{background:var(--soft);border:1px solid #f0c99c;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14px}
 .box.blue{background:#eef5fc;border-color:#b9d3ee}
-.log li{margin:4px 0}
 .small{font-size:12.5px;color:var(--mut)}
 a{color:var(--brand)}
 textarea{width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
 footer{color:var(--mut);font-size:12px;margin-top:20px}
 @media print{
- body{background:#fff;padding:0;font-size:11pt}
- nav.tabs,.add,.due input,.due .btn,.it .del,#syncPanel,.noprint{display:none!important}
+ body{background:#fff;padding:0;font-size:10.5pt}
+ .main-tabs,.ptabs,.filter,.add,.set,.del,.noprint{display:none!important}
  .view{display:block!important}
- .stage,.panel{break-inside:auto;border-color:#bbb}
- details.stage>*{display:block}
+ .card,details.info{break-inside:auto;border-color:#bbb}
  .it{break-inside:avoid}
 }
 </style>
@@ -76,273 +87,249 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 <div class="sub">외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
-<div class="due">
- <label>출산 예정일 <input type="date" id="dueIn"></label>
- <span id="nowTxt" class="now">예정일을 넣으면 지금 몇 주인지 보여줘요</span>
- <div class="bar"><i id="barI" style="width:0"></i></div>
-</div>
+<nav class="main-tabs"><button data-main="check" class="on">✅ 체크리스트</button><button data-main="info">📘 정보</button></nav>
 
-<nav class="tabs" id="tabs">
- <button data-v="todo" class="on">단계별 할 일</button>
- <button data-v="money">지원금·소득기준</button>
- <button data-v="who">누구 명의로</button>
- <button data-v="news">새 소식</button>
- <button data-v="sync">저장·옮기기</button>
-</nav>
-
-<section class="view" id="v-todo"></section>
-
-<section class="view" id="v-money" hidden>
- <div class="panel">
-  <h3>받는 돈 — 지금 제도 vs 2027년 새 제도</h3>
-  <div class="tbl"><table>
-   <tr><th>항목</th><th>2026년생 (지금 제도)</th><th>2027.1.1 이후 출생 (새 제도)</th></tr>
-   <tr><td>출산 직후</td><td>첫만남이용권 둘째 <b>300만 원</b></td><td>아이맞이지원금 둘째 <b>1,200만 원</b> · 분기별 4회<br><span class="small">지방우대지역 +500만 원</span></td></tr>
-   <tr><td>0~1세 매달</td><td>부모급여 0세 월 100만 · 1세 월 50만</td><td>부모급여는 아이맞이지원금으로 통합<br>집에서 키우는 0~1세 <b>월 30만 추가</b>(아동기본수당 포함 최대 월 50만)</td></tr>
-   <tr><td>아동수당</td><td>월 10만 · 만 9세 미만 (2030년까지 13세 미만으로 매년 확대)</td><td>아동기본수당 <b>월 20만</b>(우대지역 30만) · 절반은 지역상품권 등</td></tr>
-   <tr><td>임신·출산 진료비</td><td colspan="2">국민행복카드 100만 원(다태아 140만) · 분만취약지 +20만 · 출산 후 2년 사용</td></tr>
-  </table></div>
-  <div class="box blue">
-   <b>2027 개편 진행 상황</b><br>
-   · 12/2 국회 본회의 2027년 예산 확정 (지원금 예산 반영)<br>
-   · 12/7 아동수당법 개정안 복지위 통과 → 법사위·본회의 남음<br>
-   · 시행 2027년 7월, <b>1~6월 출생아도 소급</b>: 먼저 기존 제도로 받고 7월 이후 차액 정산 → 일찍 태어나도 손해 없음<br>
-   · 소득기준·외국인 부모 가정 적용 문구는 시행 공고 때 확인
-  </div>
+<section class="view" id="v-check">
+ <div class="set">
+  <label>출산 예정일<input type="date" id="dueIn"></label>
+  <label>첫째 생일<input type="date" id="firstIn"></label>
+  <div class="now" id="nowTxt">예정일·첫째 생일을 넣으면 시기와 날짜를 계산해줘요 (이 기기에만 저장)</div>
+  <div class="bar"><i id="barI" style="width:0"></i></div>
  </div>
- <div class="panel">
-  <h3>소득이 높거나 법인 대표인 경우 따져볼 것</h3>
-  <div class="tbl"><table>
-   <tr><th>항목</th><th>소득 영향</th><th>내용</th></tr>
-   <tr><td>국민행복카드 바우처 · 첫만남이용권/아이맞이지원금 · 부모급여 · 아동수당/아동기본수당 · 보건소 엽산·철분</td><td><span class="who d" style="background:#dcfce7;color:#166534">없음</span></td><td>소득 늘어도 <b>그대로 다 받음</b>. 2027 개편 기사에도 소득기준 언급 없음(시행 공고 때 재확인)</td></tr>
-   <tr><td><b>산후도우미</b>(산모·신생아 건강관리)</td><td><span class="who m">있음</span></td><td>2026 기준 <b>4인 가구 직장가입자: 가구 건보료 본인부담 월 360,410원 이하</b>(장기요양 제외)<br>→ 계산상 가구 월 보수 약 <b>1,000만 원</b> 선<span class="small">(건보료율 기준 역산, 추정)</span><br>· 맞벌이는 적은 쪽 보험료 50%만 합산하는 지자체 안내 있음<br>· <b>여러 곳에서 급여를 받으면 보험료를 모두 합산</b>하는 게 일반적 — 보건소 소득조회로 확정<br>· 넘으면 '라형'(전액 자비)으로 이용 가능, 둘째·다자녀 예외 지원 지자체 있음<br>· 2027년 출산이면 2027 기준표로 다시 판정</td></tr>
-   <tr><td>배우자 출산전후휴가 <b>급여</b> · 육아휴직 <b>급여</b>(6+6)</td><td><span class="who m">고용보험</span></td><td><b>법인 대표이사(임원 등기)는 고용보험 대상이 아니라 급여 못 받음</b> — 휴가를 쓰는 건 본인 회사라 자유지만 정부 급여는 없음<br>엄마가 다른 회사 근로자로 고용보험 180일 이상이면 엄마 쪽은 해당</td></tr>
-   <tr><td>배우자를 본인 법인 직원으로 둔 경우</td><td><span class="who m">주의</span></td><td>대표의 배우자는 근로자성 인정이 까다로움. 실제 근무 없이 출산·육아휴직 급여 받으면 부정수급 — 2026.12 부산지법 사업주·배우자 유죄 판결. <b>근로복지공단·노무사 확인 후에만</b></td></tr>
-   <tr><td>회사가 주는 <b>출산지원금</b></td><td><span class="who m">세금</span></td><td>직원에게 출생 2년 내 2회까지 주면 전액 비과세지만 <b>지배주주와 그 친족은 제외</b> → 본인 법인이 대표 본인·배우자에게 주면 <b>과세</b>. 직원 복지로는 활용 가능</td></tr>
-   <tr><td>연말정산·종소세 공제</td><td>대부분 없음</td><td>자녀세액공제(출산 연도 추가 공제), 산후조리원비 의료비 세액공제(출산 1회 200만 원 한도) — 세무사에게 금액 확인</td></tr>
-  </table></div>
-  <p class="small">확인처: 산후도우미 소득 → 주소지 보건소 · 건보료 납부내역 → 건강보험공단 1577-1000 · 고용보험 → 근로복지공단 1588-0075 · 세금 → 담당 세무사</p>
+ <div class="ptabs" id="ptabs"></div>
+ <div class="filter" id="filter">
+  <button data-f="all" class="on">전체</button><button data-f="todo">안 한 것</button><button data-f="done">한 것</button>
+  <span class="sum" id="sum"></span>
  </div>
- <div class="panel">
-  <h3>소득기준</h3>
-  <div class="tbl"><table>
-   <tr><th>소득 상관없이 받음</th><th>소득기준 있음</th></tr>
-   <tr><td>국민행복카드 바우처 · 첫만남이용권/아이맞이지원금 · 부모급여 · 아동수당/아동기본수당 · 보건소 엽산·철분제 · 출산휴가·육아휴직(고용보험 기준)</td>
-   <td><b>산후도우미(산모·신생아 건강관리)</b>: 기준중위소득 150% 이하가 기본. 월급이 아니라 <b>가구 건강보험료 합산액</b>으로 판정. 넘어도 자비로 이용 가능, 둘째·다자녀 예외 지원하는 지자체 있음<br>
-   <span class="small">2026 둘째 단태아 표준 15일 바우처 총액 219.6만 원(본인부담은 소득 유형별)</span><br>
-   해산급여: 기초생활수급 가구 · 지자체 지원금: 지역마다</td></tr>
-  </table></div>
- </div>
+ <div id="plist"></div>
 </section>
 
-<section class="view" id="v-who" hidden>
- <div class="panel">
-  <h3>원스톱 서비스 — 외국인 엄마 가정</h3>
-  <div class="box"><b>맘편한 임신(임신 중 일괄)</b>: 정부24 대상이 <b>"내국인 임산부"</b> → 엄마 명의 불가. 2026.6.30부터 가족 대리신청이 생겼지만 대상 조건은 그대로라 효과 없음. → <b>바우처·보건소 등록을 따로</b> 하면 받는 건 같음.</div>
-  <div class="box blue"><b>행복출산(출산 후 지원금 일괄)</b>: 신청 자격 "출산자 <b>또는 배우자</b>" → <b>아빠가 정부24로</b>. 출생신고가 전산 반영된 뒤 가능. 주민센터에서 출생신고와 같이 하면 한 번에 끝.</div>
-  <div class="tbl"><table>
-   <tr><th>항목</th><th>명의</th><th>가장 편한 방법</th></tr>
-   <tr><td>국민행복카드 바우처</td><td><span class="who m">엄마</span></td><td>병원 전자송부 → 카드사 앱/콜센터 (안 되면 건보공단 지사, 외국인등록사실증명)</td></tr>
-   <tr><td>보건소 임산부 등록</td><td><span class="who m">엄마</span></td><td>보건소 방문 (외국인등록증·임신확인서)</td></tr>
-   <tr><td>산후도우미</td><td><span class="who d">아빠</span>로 먼저</td><td>복지로 온라인 → 막히면 보건소</td></tr>
-   <tr><td>출생신고</td><td><span class="who d">아빠</span></td><td>병원 온라인 출생신고 / 주민센터</td></tr>
-   <tr><td>행복출산 원스톱</td><td><span class="who d">아빠</span></td><td>정부24 → 원스톱 → 행복출산</td></tr>
-   <tr><td>배우자 출산전후휴가</td><td><span class="who d">아빠</span></td><td>회사 (출산 50일 전 ~ 출산 후 120일, 20일)</td></tr>
-   <tr><td>외가 부모님 초청 F-1-5</td><td><span class="who m">엄마</span>+부모님</td><td>본국 한국 공관에 부모님이 신청</td></tr>
-  </table></div>
-  <p class="small">문의: 정부24 1588-2188 · 보건복지상담 129 · 다누리콜센터(다국어) 1577-1366</p>
- </div>
+<section class="view" id="v-info" hidden>
+
+<details class="info" open><summary>💰 받는 돈 — 지금 제도 vs 2027 새 제도</summary><div class="ib">
+ <div class="tbl"><table>
+  <tr><th>항목</th><th>2026년까지 출생</th><th>2027.1.1 이후 출생 (둘째)</th></tr>
+  <tr><td>출산 직후</td><td>첫만남이용권 첫째 200만 · 둘째 300만</td><td>아이맞이지원금 둘째 <b>1,200만</b> · 분기별 4회<br><span class="small">지방우대지역 +500만</span></td></tr>
+  <tr><td>0~1세 매달</td><td>부모급여 0세 월 100만 · 1세 월 50만</td><td>아이맞이지원금으로 통합 · 집에서 키우는 0~1세 <b>월 30만 추가</b>(아동기본수당 포함 최대 월 50만)</td></tr>
+  <tr><td>아동수당</td><td>월 10만 · 만 9세 미만 (2030년까지 13세 미만으로 매년 확대)<br><b>→ 2026년 이전 출생 첫째는 계속 이 제도</b></td><td>아동기본수당 <b>월 20만</b>(우대지역 30만) · 절반은 지역상품권 등</td></tr>
+  <tr><td>임신·출산 진료비</td><td colspan="2">국민행복카드 100만(다태아 140만) · 분만취약지 +20만 · 출산일부터 2년 사용</td></tr>
+ </table></div>
+ <div class="box blue small"><b>2027 개편 진행 (12/9 기준)</b> · 12/2 예산 확정 · 12/7 아동수당법 개정안 복지위 통과 → 법사위·본회의 남음 · 시행 2027년 7월, <b>1~6월 출생아도 소급</b>(먼저 기존 제도로 받고 차액 정산) · 적용 기준일을 7월 1일로 쓴 글도 있어 최종 공고 확인</div>
+</div></details>
+
+<details class="info"><summary>🧾 소득·사업자 — 법인 대표·개인사업자인 경우</summary><div class="ib">
+ <div class="tbl"><table>
+  <tr><th>항목</th><th>조건</th><th>정리</th></tr>
+  <tr><td>바우처·아이맞이지원금(첫만남)·부모급여·아동수당·엽산철분</td><td><span class="who g">소득 무관</span></td><td>소득 늘어도 그대로 받음</td></tr>
+  <tr><td><b>산후도우미</b></td><td><span class="who m">소득기준</span></td><td>가구 건강보험료 본인부담 합산이 기준중위소득 150% 이하<br>· 2026 <b>4인 직장가입자 월 360,410원</b> / 직장+지역 <b>혼합 4인 374,300원</b> (장기요양 제외, 보건소 기준표)<br>· <b>여러 곳에서 급여</b> 받으면 보험료 모두 합산이 일반적<br>· 배우자가 사업소득으로 <b>지역가입자</b>면 혼합 기준, <b>피부양자</b>면 가입자 보험료만<br>· 넘으면 자비(라형) 이용 가능, 지자체 예외 지원 확인 · 2027 출산이면 2027 기준표로 재판정</td></tr>
+  <tr><td>법인 대표인 아빠 — 배우자 출산휴가 급여 · 육아휴직 급여</td><td><span class="who m">고용보험</span></td><td><b>법인 대표(임원 등기)는 고용보험 대상 아님 → 정부 급여 없음.</b> 쉬는 건 일정 조정으로</td></tr>
+  <tr><td>사업자·프리랜서 엄마 — <b>고용보험 미적용자 출산급여</b></td><td><span class="who g">요건 맞으면 대상</span></td><td><b>150만 원</b>(월 50만×3) · 1인 자영업자·프리랜서 등<br>· 요건: 출산 전 18개월 중 <b>3개월 이상 소득활동</b> + 출산일에도 소득활동 중<br>· 출산일부터 <b>1년 안</b> 고용24 신청 · 외국인(결혼이민) 자격은 고용센터 확인<br>· 배우자 사업장 직원이면 제외 — 본인 사업자는 해당 없음</td></tr>
+  <tr><td>법인이 주는 출산지원금</td><td><span class="who m">세금</span></td><td>직원에게 출생 2년 내 2회까지 비과세지만 <b>지배주주와 친족은 제외</b> → 대표 본인·배우자에게 주면 과세</td></tr>
+  <tr><td>세액공제</td><td>-</td><td>자녀세액공제(출산 연도 추가), 산후조리원비 의료비 세액공제(1회 200만 한도) — 세무사 확인</td></tr>
+ </table></div>
+ <p class="small">확인처: 산후도우미 → 주소지 보건소 · 건보료 → 건강보험공단 1577-1000 · 출산급여 → 고용센터 1350 · 세금 → 세무사</p>
+</div></details>
+
+<details class="info"><summary>🪪 누구 명의로 · 원스톱 되나</summary><div class="ib">
+ <div class="box"><b>맘편한 임신(임신 중 일괄)</b>: 정부24 대상이 <b>"내국인 임산부"</b> → 외국인 엄마 명의 불가. 2026.6.30 가족 대리신청이 생겼지만 대상 조건은 그대로 → <b>바우처·보건소 등록을 따로</b> 하면 받는 건 같음.</div>
+ <div class="box blue"><b>행복출산(출산 후 일괄)</b>: 신청 자격 "출산자 <b>또는 배우자</b>" → <b>아빠가 정부24로</b>. 출생신고가 전산 반영된 뒤 가능 · 주민센터에서 출생신고와 같이 하면 한 번에.</div>
+ <div class="tbl"><table>
+  <tr><th>항목</th><th>명의</th><th>가장 편한 방법</th></tr>
+  <tr><td>국민행복카드 바우처</td><td><span class="who m">엄마</span></td><td>병원 전자송부 → 카드사 앱/콜센터 (안 되면 건보공단 지사)</td></tr>
+  <tr><td>보건소 임산부 등록</td><td><span class="who m">엄마</span></td><td>보건소 방문 (외국인등록증·임신확인서)</td></tr>
+  <tr><td>산후도우미</td><td><span class="who d">아빠</span>로 먼저</td><td>복지로 → 막히면 보건소</td></tr>
+  <tr><td>출생신고 · 행복출산</td><td><span class="who d">아빠</span></td><td>병원 온라인 출생신고 / 주민센터 → 정부24 행복출산</td></tr>
+  <tr><td>미적용자 출산급여</td><td><span class="who m">엄마</span></td><td>고용24 (출산 후 1년 안)</td></tr>
+  <tr><td>외가 부모님 초청 F-1-5</td><td><span class="who m">엄마</span>+부모님</td><td>본국 한국 공관에 부모님이 신청</td></tr>
+ </table></div>
+ <p class="small">문의: 정부24 1588-2188 · 보건복지상담 129 · 다누리콜센터(다국어) 1577-1366</p>
+</div></details>
+
+<details class="info"><summary>🗞 새 소식·업데이트 기록</summary><div class="ib"><ul id="logList" style="padding-left:18px;margin:4px 0"></ul></div></details>
+
+<details class="info noprint"><summary>💾 저장·기기 옮기기</summary><div class="ib">
+ <p class="small">체크·직접 추가한 항목·날짜는 <b>이 기기 브라우저</b>에 저장돼요. 다른 기기로 옮기려면 코드를 복사해 붙여넣으세요.</p>
+ <button class="btn pri" id="expBtn">내 진행 코드 복사</button>
+ <textarea id="code" rows="4" placeholder="다른 기기에서 복사한 코드를 붙여넣기"></textarea>
+ <button class="btn" id="impBtn">붙여넣은 코드로 불러오기</button> <span id="syncMsg" class="small"></span>
+</div></details>
+
 </section>
 
-<section class="view" id="v-news" hidden>
- <div class="panel">
-  <h3>새 소식·업데이트 기록</h3>
-  <ul class="log" id="logList"></ul>
- </div>
-</section>
-
-<section class="view" id="v-sync" hidden>
- <div class="panel" id="syncPanel">
-  <h3>저장·옮기기</h3>
-  <p class="small">체크한 것과 직접 추가한 항목은 <b>이 기기 브라우저</b>에 자동 저장돼요. 폰↔PC로 옮기려면 아래 코드를 복사해서 다른 기기에 붙여넣으세요.</p>
-  <button class="btn pri" id="expBtn">내 진행 코드 복사</button>
-  <textarea id="code" rows="4" placeholder="여기에 다른 기기에서 복사한 코드를 붙여넣기"></textarea>
-  <button class="btn" id="impBtn">붙여넣은 코드로 불러오기</button>
-  <span id="syncMsg" class="small"></span>
- </div>
-</section>
-
-<footer>
- 내용은 조사 시점 기준이며 신청 전 정부24·복지로·보건소에서 최종 확인. 의학 관련(영양제·검사 시기)은 다니는 산부인과 안내가 우선.<br>
- 출처: 베이비뉴스(2027 개편) · 이투데이(복지부 예산) · 정부24 서비스 상세 · 국민콜110 · 보건복지부 임신출산진료비 · 질병관리청 예방접종 일정 · 구로구 보건소(산모신생아)
-</footer>
+<footer>신청 전 정부24·복지로·보건소에서 최종 확인. 영양제·검사·접종 시기는 다니는 병원 안내가 우선.<br>
+출처: 베이비뉴스·이투데이(2027 개편) · 한국일보(아동기본수당 대상) · 정부24 · 국민콜110 · 보건복지부 · 고용노동부 일생활균형(미적용자 출산급여) · 질병관리청 예방접종 · 지자체 보건소(산모신생아)</footer>
 </div>
 
 <script>
-/* ===== 내용 데이터 — 업데이트는 여기만 고치면 됨 ===== */
+/* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
- {d:"2026-12-09",t:"소득 높은 가구·법인 대표 경우 반영: 산후도우미 소득기준(4인 건보료 월 360,410원), 법인 대표는 고용보험 급여 대상 아님, 회사 출산지원금 비과세는 지배주주·친족 제외. 지원금 탭 참고."},
- {d:"2026-12-09",t:"처음 만듦. 2027 아이맞이지원금(둘째 1,200만)·아동기본수당(월 20만) 반영 — 예산 확정, 법 개정 마무리 중."},
- {d:"2026-12-09",t:"맘편한 임신은 '내국인 임산부' 대상이라 외국인 엄마 명의 불가 확인 → 항목별 개별 신청으로 정리. 행복출산은 아빠 명의 가능."},
- {d:"2026-09-18",t:"배우자 출산전후휴가 시행: 출산 50일 전부터 사용, 유산·사산휴가 5일 신설, 임신 중 육아휴직 가능."},
- {d:"2026-06-30",t:"맘편한 임신 가족 대리신청 허용, 해산급여 전국 신청, 미숙아 가정 산후도우미 대상 추가."},
- {d:"2026-03-01",t:"아동수당법 개정: 2026년 만 9세 미만 → 2030년 13세 미만까지 매년 1세씩 확대(1월분 소급)."}
+ {d:"2026-12-09",t:"체크리스트/정보 탭 분리, 시기별 탭·안 한 것/한 것 보기 추가. 첫째 탭(생일 기준 날짜 계산) 추가."},
+ {d:"2026-12-09",t:"사업자·프리랜서 엄마 → 고용보험 미적용자 출산급여 150만 원. 법인 대표 아빠 → 고용보험 급여 없음. 산후도우미 혼합 기준(직장+지역) 추가."},
+ {d:"2026-12-09",t:"2026년 이전 출생 아동은 2027 아동기본수당 대상 아님(기존 아동수당 월 10만 유지)."},
+ {d:"2026-12-09",t:"2027 아이맞이지원금(둘째 1,200만)·아동기본수당(월 20만) 반영 — 예산 확정, 법 개정 마무리 중."},
+ {d:"2026-12-09",t:"맘편한 임신은 '내국인 임산부' 대상 → 외국인 엄마 명의 불가. 행복출산은 아빠 명의 가능."},
+ {d:"2026-09-18",t:"배우자 출산전후휴가: 출산 50일 전부터 사용, 유산·사산휴가 5일 신설."},
+ {d:"2026-06-30",t:"맘편한 임신 가족 대리신청, 해산급여 전국 신청, 미숙아 가정 산후도우미 대상 추가."},
+ {d:"2026-03-01",t:"아동수당법 개정: 2026년 만 9세 미만 → 2030년 13세 미만까지 매년 확대."}
 ];
-// stage: [id, 이름, 시작주, 끝주]  (출산 후는 주수 40+)
-const STAGES=[
+// 시기: [id, 이름, 설명, 시작주, 끝주]  (예정일 기준 임신 주수, 40 이후=출산 후)
+const PERIODS=[
  ["s1","임신 초기","~12주",0,12],
  ["s2","임신 중기","13~27주",13,27],
  ["s3","임신 후기","28~36주",28,36],
- ["s4","출산 직전","37주~출산",37,40],
+ ["s4","출산 직전","37주~",37,40],
  ["s5","출산 후 한 달","0~4주",41,44],
- ["s6","출산 후 2~6개월","1~6개월",45,66]
+ ["s6","출산 후 2~6개월","1~6개월",45,66],
+ ["fc","첫째","생일 기준",-1,-1]
 ];
-const CATS={apply:"신청·서류",check:"검진·접종",nutri:"영양제",gear:"준비물",first:"첫째 챙기기",dad:"아빠"};
-// i: [id, stage, cat, 본문, 메모, 명의(m/d/""), 추가일]
+const CATS={apply:"신청·서류",check:"검진·접종",nutri:"영양제",gear:"준비물",biz:"사업·소득",first:"첫째 챙기기",dad:"아빠"};
+// [id, 시기, 분류, 본문, 메모, 명의 m/d, 추가일]
 const ITEMS=[
- // s1
  ["a1","s1","apply","<b>임신확인서</b> 받기 + 국민행복카드 <b>바우처 전자송부</b> 요청","다니는 산부인과","m"],
  ["a2","s1","apply","<b>국민행복카드 바우처 새로 신청</b> (100만 원)","카드는 그대로, 바우처만 임신마다 새로. 카드사 앱/콜센터 → 안 되면 건보공단 지사","m"],
  ["a3","s1","apply","<b>보건소 임산부 등록</b>","외국인등록증·임신확인서. 방문 전 전화로 결혼이민자 등록 확인","m"],
- ["a4","s1","apply","사는 <b>시·구 임신·출산 지원</b> 확인","교통비·산후조리비·출산축하금 지역마다 다름. 원스톱 안 되니 개별 신청","" ],
+ ["a4","s1","apply","사는 <b>시·구 임신·출산 지원</b> 확인","교통비·산후조리비·출산축하금. 원스톱 안 되니 개별 신청",""],
  ["a5","s1","apply","엄마 <b>체류기간 만료일</b> 확인","출산 전후와 갱신일 겹치면 미리 연장 (하이코리아)","m"],
- ["a6","s1","apply","엄마가 직장 다니면: <b>임신기 근로시간 단축</b>","임신 12주 이내·32주 이후 하루 2시간 단축 (회사 신청)","m"],
- ["c1","s1","check","초기 검사(혈액·소변·초음파)","보건소에서 일부 무료로 받을 수 있음",""],
+ ["a21","s1","biz","<b>건보공단</b>에서 가구 건강보험료 합산 확인","여러 곳 급여는 합산, 지역가입·피부양자 여부 → 산후도우미 기준 넘는지","d","2026-12-09"],
+ ["b1","s1","biz","(사업자면) 엄마 <b>소득활동 기록</b> 유지","미적용자 출산급여 요건: 출산 전 18개월 중 3개월 이상 + 출산일에도 소득활동","m","2026-12-09"],
+ ["d5","s1","biz","(법인 대표면) <b>세무사</b>에게 출산 공제·회사 출산지원금 과세 확인","지배주주·친족은 비과세 제외","d","2026-12-09"],
+ ["c1","s1","check","초기 검사(혈액·소변·초음파)","보건소에서 일부 무료",""],
  ["c2","s1","check","<b>11~13주</b> 1차 기형아 검사(목덜미 투명대)","병원 일정대로",""],
  ["n1","s1","nutri","<b>엽산</b> 매일","보건소 무료(임신 12주까지). 용량은 병원 안내대로","m"],
- ["n2","s1","nutri","철분은 아직 X → 16주부터","초기엔 엽산 위주","m"],
+ ["n2","s1","nutri","철분은 16주부터","초기엔 엽산 위주","m"],
  ["g1","s1","gear","임산부 배지·주차 표지","보건소 등록 때",""],
- ["f1","s1","first","첫째 <b>아동수당</b> 계속 나오는지 확인","2026년부터 만 9세 미만까지",""],
- ["d1","s1","dad","출산 전후 <b>업무 일정</b> 미리 조정","출산 50일 전~출산 후 120일 구간","d"],
- ["d5","s1","dad","<b>세무사</b>에게 출산 관련 공제·회사 출산지원금 과세 확인","지배주주·친족은 회사 출산지원금 비과세 제외","d","2026-12-09"],
- ["a21","s1","apply","<b>건보공단</b>에서 가구 건강보험료 합산액 확인","산후도우미 소득기준(4인 월 360,410원) 넘는지 미리 판단","d","2026-12-09"],
- // s2
+ ["d1","s1","dad","출산 전후 <b>업무 일정</b> 미리 조정","출산 50일 전 ~ 출산 후 120일 구간","d"],
  ["c3","s2","check","<b>15~20주</b> 2차 기형아 검사","",""],
  ["c4","s2","check","<b>20~24주</b> 정밀 초음파","",""],
  ["c5","s2","check","<b>24~28주</b> 임신성 당뇨 검사","",""],
  ["c6","s2","check","독감 접종 (유행 시기면 주수 상관없이)","병원과 상의",""],
- ["n3","s2","nutri","<b>철분</b> 시작 (16주~)","보건소 무료 지급(최대 5개월분). 변비 있으면 병원 상담","m"],
- ["a7","s2","apply","<b>외가 부모님 초청(F-1-5)</b> 준비","외가 부모님이 본국의 한국 공관에 신청. 서류는 공관 공지 확인. 일찍 시작","m"],
+ ["n3","s2","nutri","<b>철분</b> 시작 (16주~)","보건소 무료(최대 5개월분). 변비 있으면 병원 상담","m"],
+ ["a7","s2","apply","<b>외가 부모님 초청(F-1-5)</b> 준비","부모님이 본국 한국 공관에 신청. 서류는 공관 공지 확인, 일찍 시작","m"],
  ["a8","s2","apply","<b>가족센터</b>(다문화가족지원센터) 등록","병원 통역·출산 교육·방문 부모교육 무료",""],
  ["a9","s2","apply","산후조리 방식 결정 (외가 부모님 / 조리원 / 산후도우미)","조리원은 인기 있는 곳 일찍 마감",""],
- ["g2","s2","gear","첫째 때 물건 점검 — 카시트·유모차·아기침대·젖병·옷","물려 쓸 것 / 새로 살 것 나누기",""],
- ["f2","s2","first","출산 입원 기간 <b>첫째 돌봐줄 사람</b> 정하기","어린이집 연장보육·가족·아이돌봄서비스",""],
- ["f3","s2","first","첫째에게 동생 소식 천천히 알려주기","그림책·배 만져보기 등",""],
- // s3
+ ["b2","s2","biz","(사업자면) 엄마 사업 <b>출산 전후 운영 계획</b>","휴업·단축 운영·대신 볼 사람","m","2026-12-09"],
+ ["g2","s2","gear","첫째 물건 점검 — 카시트·유모차·아기침대·젖병·옷","물려 쓸 것 / 새로 살 것",""],
+ ["f2","s2","first","출산 입원 기간 <b>첫째 돌봐줄 사람</b> 정하기","어린이집 연장·가족·아이돌봄서비스",""],
+ ["f3","s2","first","첫째에게 동생 소식 천천히 알려주기","그림책·배 만져보기",""],
  ["c7","s3","check","검진 <b>2주마다</b>","",""],
- ["c8","s3","check","<b>27~36주</b> 백일해(Tdap) 접종","아기 보호용. 아빠·돌봐줄 가족도 권장",""],
+ ["c8","s3","check","<b>27~36주</b> 백일해(Tdap) 접종","아빠·돌봐줄 가족도 권장",""],
  ["c9","s3","check","35~37주 GBS 검사 (병원마다)","",""],
- ["a10","s3","apply","<b>산후도우미(산모·신생아 건강관리)</b> 신청","예정일 40일 전 ~ 출산 후 60일. 소득 높으면 탈락 가능 → 보건소 소득조회 먼저, 넘으면 자비(라형)·지자체 예외 확인","d"],
- ["a11","s3","apply","엄마 직장인이면 <b>출산전후휴가 90일</b> 신청","회사 + 고용24 급여 신청","m"],
- ["d2","s3","dad","<b>출산 전후 일정 비우기</b> (배우자 출산전후휴가 기간 참고)","법인 대표는 고용보험 대상 아니라 정부 휴가급여 없음 → 본인 일정 조정으로","d"],
+ ["a10","s3","apply","<b>산후도우미</b> 신청 (예정일 40일 전~)","소득 기준 넘을 수 있음 → 보건소 소득조회 먼저, 넘으면 자비·지자체 예외","d"],
  ["g3","s3","gear","<b>출산 가방(엄마)</b>: 산모패드·수유브라·수유패드·슬리퍼·세면도구·외국인등록증·산모수첩","",""],
  ["g4","s3","gear","<b>출산 가방(아기)</b>: 배냇저고리·속싸개·신생아 기저귀·손수건·퇴원복","",""],
- ["g5","s3","gear","<b>카시트</b> 차에 설치 (신생아용)","퇴원 날 필요",""],
+ ["g5","s3","gear","신생아용 <b>카시트</b> 설치","퇴원 날 필요",""],
  ["f4","s3","first","첫째에게 줄 '동생이 주는 선물' 준비","",""],
- // s4
  ["c10","s4","check","검진 <b>매주</b>","",""],
- ["c11","s4","check","병원 가야 할 신호(진통 간격·양수·출혈) 병원 기준 메모","병원 안내문대로",""],
+ ["c11","s4","check","병원 갈 신호(진통 간격·양수·출혈) 병원 기준 메모","",""],
  ["a12","s4","apply","출생신고 준비: 아빠 신분증, 엄마 외국인등록번호·국적","","d"],
- ["a13","s4","apply","정부24 로그인(간편인증) 되는지 미리 확인","행복출산 때 필요","d"],
- ["f5","s4","first","첫째 맡길 곳·연락처 최종 확인","밤에 진통 올 때 대비",""],
- // s5
+ ["a13","s4","apply","정부24 간편인증 로그인 확인","행복출산 때 필요","d"],
+ ["f5","s4","first","첫째 맡길 곳·연락처 최종 확인","밤 진통 대비",""],
  ["a14","s5","apply","<b>출생신고</b> (1개월 안)","병원 온라인 출생신고 → 막히면 주민센터(아빠 혼자 가능)","d"],
- ["a15","s5","apply","<b>행복출산 원스톱</b> (출생 후 60일 안)","정부24 → 원스톱 → 행복출산. 지원금·아동수당 한 번에","d"],
- ["a16","s5","apply","아기 <b>건강보험 피부양자</b> 확인","아기 진료비도 국민행복카드 바우처로 결제 가능",""],
- ["a17","s5","apply","지자체 출산지원금·다자녀 혜택 신청","둘째부터 다자녀로 보는 곳 많음",""],
+ ["a15","s5","apply","<b>행복출산 원스톱</b> (출생 후 60일 안)","정부24 → 원스톱 → 행복출산","d"],
+ ["a16","s5","apply","아기 <b>건강보험</b> 등록 확인","아기 진료비도 국민행복카드 바우처로",""],
+ ["a17","s5","apply","지자체 출산지원금·다자녀 혜택","둘째부터 다자녀로 보는 곳 많음",""],
  ["a18","s5","apply","산후도우미 아직이면 <b>출산 후 60일</b> 안에","","d"],
- ["c12","s5","check","신생아 선천성 대사이상·청각 선별검사","출산 병원에서",""],
- ["c13","s5","check","<b>BCG</b>(생후 4주 안) · <b>B형간염 2차</b>(1개월)","",""],
+ ["b3","s5","biz","(사업자·프리랜서면) 엄마 <b>고용보험 미적용자 출산급여</b> 150만 원 신청","고용24, 출산일부터 1년 안. 소득 증빙(세금 신고 자료) 준비","m","2026-12-09"],
+ ["c12","s5","check","신생아 선천성 대사이상·청각 선별검사","출산 병원",""],
+ ["c13","s5","check","<b>BCG</b>(4주 안) · <b>B형간염 2차</b>(1개월)","",""],
  ["c14","s5","check","<b>영유아 건강검진 1차</b> (생후 14~35일)","무료",""],
- ["n4","s5","nutri","엄마 철분·영양제 계속 먹을지 산후 검진 때 상담","","m"],
- ["d3","s5","dad","배우자 출산전후휴가 사용 (남은 날 출산 후 120일 안)","","d"],
+ ["n4","s5","nutri","엄마 철분·영양제 계속 여부 산후 검진 때 상담","","m"],
  ["f6","s5","first","동생 만나는 날 <b>첫째 먼저 안아주기</b>","첫째 전용 시간 매일 조금씩",""],
- // s6
  ["c15","s6","check","<b>2개월</b> 예방접종 1차 (DTaP·폴리오·Hib·폐렴구균·로타)","",""],
  ["c16","s6","check","<b>4개월</b> 예방접종 2차","",""],
  ["c17","s6","check","<b>6개월</b> 예방접종 3차 + B형간염 3차, 독감(6개월~)","",""],
  ["c18","s6","check","<b>영유아 건강검진 2차</b> (생후 4~6개월)","",""],
  ["c19","s6","check","엄마 산후 검진 (출산 후 6주 전후)","","m"],
- ["a19","s6","apply","<b>아이맞이지원금</b> 분기 지급 들어오는지 확인 (2027년생)","1~6월생은 7월 이후 차액 정산 확인",""],
- ["a20","s6","apply","국민행복카드 바우처 잔액 확인","출산일부터 2년 안에 사용",""],
- ["d4","s6","dad","육아휴직 급여(6+6) 해당 여부 확인","법인 대표는 대상 아님. 엄마가 고용보험 근로자면 엄마만 해당","d"],
+ ["a19","s6","apply","<b>아이맞이지원금</b> 분기 지급 확인 (2027년생)","1~6월생은 7월 이후 차액 정산 확인",""],
+ ["a20","s6","apply","둘째 바우처 잔액 확인","출산일부터 2년 안",""],
  ["f7","s6","first","첫째 어린이집·일상 리듬 다시 맞추기","",""]
 ];
+// 첫째 탭: [id, 본문, 메모, 시작개월, 끝개월]  (첫째 생일 기준)
+const FIRST=[
+ ["k1","<b>아동수당 월 10만 원</b> 들어오는지 확인","매월 25일 입금 · 복지로 '나의 복지서비스'에서 지급 내역 확인 · 2026년 이전 출생은 2027 아동기본수당 대상 아님",0,108],
+ ["k2","<b>부모급여(1세) 월 50만 원</b> 받는 중인지 확인","12~23개월. 두 돌 되면 끝 → 이후 가정양육수당/보육료로 바뀌는지 복지로 확인",12,24],
+ ["k3","<b>첫만남이용권 200만 원 잔액</b> 다 쓰기","출생일부터 2년 안 (2024년 이후 출생아)",18,24],
+ ["k4","첫째 때 <b>임신·출산 진료비 바우처 잔액</b> 쓰기","출산일부터 2년 안, 첫째 진료비로 사용 가능. 둘째 바우처와 별개",18,24],
+ ["k5","<b>DTaP 4차</b> 예방접종","15~18개월",15,18],
+ ["k6","<b>영유아 건강검진 4차</b>","18~24개월, 무료",18,24],
+ ["k7","<b>영유아 구강검진 1차</b>","18~29개월, 무료",18,29],
+ ["k8","<b>일본뇌염</b> 접종 일정 확인","12~35개월 사이, 백신 종류별 일정은 접종 기관 안내",12,35],
+ ["k9","<b>독감</b> 예방접종 (매년 가을)","6개월~ 매년",6,108],
+ ["k10","<b>영유아 건강검진 5차</b>","30~36개월",30,36],
+ ["k11","<b>영유아 구강검진 2차</b>","30~41개월",30,41],
+ ["k12","동생 태어난 뒤 <b>어린이집·보육 시간</b> 다시 정하기","시간제·종일반, 등하원 사람",0,108]
+];
 
-/* ===== 상태 (이 기기 저장) ===== */
+/* ================= 상태 ================= */
 const KEY="baby2-v1";
-let S={due:"",done:{},custom:[]};
+let S={due:"",first:"",done:{},custom:[],tab:"",f:"all"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const PRINT=location.search.includes("print");
-window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 $("#asof").textContent=ASOF;
-
-function curWeek(){
- if(!S.due)return null;
- const due=new Date(S.due+"T00:00"),now=new Date();
- const days=Math.floor((now-(due-280*864e5))/864e5);
- return days/7;
+const D=864e5;
+const fmt=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x};
+function week(){if(!S.due)return null;const due=new Date(S.due+"T00:00");return (Date.now()-(due-280*D))/D/7}
+function curP(w){if(w==null)return null;for(const p of PERIODS)if(p[3]>=0&&w<p[4]+1)return p[0];return "s6"}
+function pRange(p){if(!S.due||p[3]<0)return "";const start=new Date(S.due+"T00:00")-280*D;return fmt(new Date(start+p[3]*7*D))+"~"+fmt(new Date(start+(p[4]+1)*7*D-D))}
+function items(pid){
+ if(pid==="fc"){
+  const b=S.first?new Date(S.first+"T00:00"):null,now=new Date();
+  return FIRST.map(a=>{const it={id:a[0],cat:"first",tx:a[1],note:a[2],who:""};
+   if(b){const s=addM(b,a[3]),e=addM(b,a[4]);if(a[4]<100)it.when=fmt(s)+"~"+fmt(e);it.st=now>e?"late":now>=s?"now":"";it.sort=+s}else it.sort=a[3];
+   return it}).sort((x,y)=>x.sort-y.sort).concat(S.custom.filter(c=>c.st==="fc"));
+ }
+ return ITEMS.filter(a=>a[1]===pid).map(a=>({id:a[0],cat:a[2],tx:a[3],note:a[4],who:a[5],add:a[6]})).concat(S.custom.filter(c=>c.st===pid));
 }
-function stageOf(w){if(w==null)return null;for(const s of STAGES)if(w<s[4]+1)return s[0];return "s6"}
+function itemH(i){
+ const wh=i.who==="m"?'<span class="who m">엄마</span>':i.who==="d"?'<span class="who d">아빠</span>':"";
+ const nw=i.add&&(Date.now()-new Date(i.add))<14*D?'<span class="new">NEW</span>':"";
+ const wn=i.when?`<span class="when ${i.st||""}">${i.st==="now"?"지금 ":i.st==="late"?"지남 ":""}${i.when}</span>`:"";
+ return `<label class="it${S.done[i.id]?" done":""}"><input type="checkbox" data-id="${i.id}" ${S.done[i.id]?"checked":""}><span class="tx"><span class="main">${i.tx}</span>${wh}${nw}${wn}${i.note?`<span class="note">${i.note}</span>`:""}</span>${i.mine?`<button class="del" data-del="${i.id}">✕</button>`:""}</label>`;
+}
+function periodH(p,cur){
+ let its=items(p[0]);const total=its.length,dn=its.filter(i=>S.done[i.id]).length;
+ if(!PRINT){if(S.f==="todo")its=its.filter(i=>!S.done[i.id]);if(S.f==="done")its=its.filter(i=>S.done[i.id]);}
+ let h=`<div class="card${p[0]===cur?" cur":""}"><div class="phead"><b>${p[1]}</b><span>${p[2]} ${pRange(p)}</span><span style="margin-left:auto">${dn}/${total}</span></div>`;
+ if(!its.length)h+=`<div class="empty">${S.f==="done"?"아직 체크한 게 없어요":"다 했어요 👏"}</div>`;
+ if(p[0]==="fc"){h+=`<div class="cat">${its.map(itemH).join("")}</div>`;if(!S.first&&!PRINT)h+='<div class="empty">위에 첫째 생일을 넣으면 항목마다 날짜가 붙어요</div>'}
+ else for(const c in CATS){const ci=its.filter(i=>i.cat===c);if(ci.length)h+=`<div class="cat"><h4>${CATS[c]}</h4>${ci.map(itemH).join("")}</div>`}
+ h+=`<div class="add noprint"><input placeholder="직접 추가" data-st="${p[0]}">${p[0]==="fc"?"":`<select data-st="${p[0]}">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>`}<button data-addst="${p[0]}">추가</button></div></div>`;
+ return h;
+}
 function render(){
- const w=curWeek(),cur=stageOf(w);
- if(w!=null){
-  const wk=Math.floor(w);
-  $("#nowTxt").textContent= wk<=40? `지금 임신 ${wk}주 ${Math.floor((w-wk)*7)}일 · D-${Math.max(0,Math.ceil(280-w*7))}` : `출산 후 ${Math.floor((w-40)*7)}일째`;
-  $("#barI").style.width=Math.min(100,Math.max(0,w/40*100))+"%";
- }
- const all=ITEMS.map(a=>({id:a[0],st:a[1],cat:a[2],tx:a[3],note:a[4],who:a[5],add:a[6]})).concat(S.custom);
- let h="";
- for(const s of STAGES){
-  const its=all.filter(i=>i.st===s[0]);
-  const dn=its.filter(i=>S.done[i.id]).length;
-  h+=`<details class="stage${s[0]===cur?" cur":""}" ${PRINT||(!cur&&s[0]==="s1")||s[0]===cur?"open":""}><summary><span class="t">${s[1]}</span><span class="wk">${s[2]}</span><span class="cnt">${dn}/${its.length}</span></summary>`;
-  for(const c in CATS){
-   const ci=its.filter(i=>i.cat===c);if(!ci.length)continue;
-   h+=`<div class="cat"><h4>${CATS[c]}</h4>`;
-   for(const i of ci){
-    const wh=i.who==="m"?'<span class="who m">엄마</span>':i.who==="d"?'<span class="who d">아빠</span>':"";
-    const nw=i.add&&(Date.now()-new Date(i.add))<14*864e5?'<span class="new">NEW</span>':"";
-    h+=`<label class="it${S.done[i.id]?" done":""}"><input type="checkbox" data-id="${i.id}" ${S.done[i.id]?"checked":""}><span class="tx">${i.tx}${wh}${nw}${i.note?`<span class="note">${i.note}</span>`:""}</span>${i.mine?`<button class="del" data-del="${i.id}" title="삭제">✕</button>`:""}</label>`;
-   }
-   h+="</div>";
-  }
-  h+=`<div class="add"><input placeholder="직접 추가 (예: 아기띠 세탁)" data-st="${s[0]}"><select data-st="${s[0]}">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><button data-addst="${s[0]}">추가</button></div></details>`;
- }
- $("#v-todo").innerHTML=h;
+ const w=week(),cur=curP(w);
+ const t=[];
+ if(w!=null){const wk=Math.floor(w);t.push(wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일 · D-${Math.max(0,Math.ceil(280-w*7))}`:`출산 후 ${Math.floor((w-40)*7)}일째`);$("#barI").style.width=Math.min(100,Math.max(0,w/40*100))+"%"}
+ if(S.first){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;t.push(`첫째 ${m}개월`)}
+ if(t.length)$("#nowTxt").textContent=t.join(" · ");
+ if(!S.tab)S.tab=cur||"s1";
+ $("#ptabs").innerHTML=PERIODS.map(p=>{const its=items(p[0]),dn=its.filter(i=>S.done[i.id]).length;return `<button data-p="${p[0]}" class="${p[0]===S.tab?"on":""} ${p[0]===cur?"cur":""}">${p[1]}<small>${dn}/${its.length}${p[0]===cur?" · 지금":""}</small></button>`}).join("");
+ document.querySelectorAll("#filter button").forEach(b=>b.classList.toggle("on",b.dataset.f===S.f));
+ let all=0,dn=0;PERIODS.forEach(p=>{const its=items(p[0]);all+=its.length;dn+=its.filter(i=>S.done[i.id]).length});
+ $("#sum").textContent=`전체 ${dn}/${all} 완료`;
+ $("#plist").innerHTML=PRINT?PERIODS.map(p=>periodH(p,cur)).join(""):periodH(PERIODS.find(p=>p[0]===S.tab)||PERIODS[0],cur);
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
 }
-document.addEventListener("change",e=>{
- const id=e.target.dataset&&e.target.dataset.id;
- if(id){S.done[id]=e.target.checked||undefined;if(!e.target.checked)delete S.done[id];save();render()}
-});
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
- const t=e.target;
- if(t.dataset.addst){
-  const st=t.dataset.addst,inp=document.querySelector(`.add input[data-st="${st}"]`),sel=document.querySelector(`.add select[data-st="${st}"]`);
-  const v=inp.value.trim();if(!v)return;
-  S.custom.push({id:"u"+Date.now(),st,cat:sel.value,tx:v.replace(/[<>]/g,""),note:"",who:"",mine:1});save();render();
- }
- if(t.dataset.del){S.custom=S.custom.filter(i=>i.id!==t.dataset.del);delete S.done[t.dataset.del];save();render()}
- if(t.dataset.v){
-  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===t));
-  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.v);
- }
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.main){document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b===t));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.main);scrollTo(0,0)}
+ if(t.dataset.p){S.tab=t.dataset.p;save();render()}
+ if(t.dataset.f){S.f=t.dataset.f;save();render()}
+ if(t.dataset.addst){const st=t.dataset.addst,inp=document.querySelector(`.add input[data-st="${st}"]`),sel=document.querySelector(`.add select[data-st="${st}"]`);const v=inp.value.trim();if(!v)return;S.custom.push({id:"u"+Date.now(),st,cat:sel?sel.value:"first",tx:v.replace(/[<>]/g,""),note:"",who:"",mine:1});save();render()}
+ if(t.dataset.del){e.preventDefault();S.custom=S.custom.filter(i=>i.id!==t.dataset.del);delete S.done[t.dataset.del];save();render()}
 });
-$("#dueIn").value=S.due||"";
-$("#dueIn").addEventListener("change",e=>{S.due=e.target.value;save();render()});
-$("#expBtn").onclick=()=>{
- const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
- $("#code").value=code;$("#code").select();
- (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요");
-};
-$("#impBtn").onclick=()=>{
- try{const o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))));S={due:"",done:{},custom:[],...o};save();$("#dueIn").value=S.due||"";render();$("#syncMsg").textContent="불러왔어요"}
- catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요"}
-};
+$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";
+$("#dueIn").addEventListener("change",e=>{S.due=e.target.value;S.tab="";save();render()});
+$("#firstIn").addEventListener("change",e=>{S.first=e.target.value;save();render()});
+$("#expBtn").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#code").value=code;$("#code").select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요")};
+$("#impBtn").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))));S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...o};save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러왔어요"}catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요"}};
+if(PRINT)document.querySelectorAll("details").forEach(d=>d.open=true);
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 render();
 </script>
 </body></html>
