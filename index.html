@@ -140,7 +140,45 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
 .mon div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mut)}
 .mon b{display:block;font-size:16px;color:var(--fg)}
-@media print{.main-tabs{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
+.ringw{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+.ring{--p:0;flex:none;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),#e8e4dc 0);display:grid;place-items:center}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1.05;text-align:center}
+.ring span small{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
+.stats{flex:1;min-width:0;display:grid;gap:6px}
+.stat{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.stat:last-child{border:0}
+.stat b{font-size:15px}
+.nextc{display:block;width:100%;text-align:left;font:inherit;background:linear-gradient(135deg,#fff6ec,#fde7cf);border:1.5px solid #f0c99c;border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer;color:var(--fg)}
+.nextc .lb{font-size:11.5px;font-weight:800;color:#92400e;letter-spacing:.03em}
+.nextc .tt{font-size:16px;font-weight:800;margin:2px 0}
+.nextc .ds{font-size:12.5px;color:var(--mut)}
+.nextc .go{float:right;font-size:13px;font-weight:800;color:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;cursor:pointer;min-height:112px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .08s}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:28px;line-height:1}
+.tile .tt{font-weight:800;font-size:15px}
+.tile .st{font-size:12px;color:var(--mut);line-height:1.35}
+.tile .bd{position:absolute;top:10px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.tile .bd.ok{background:var(--ok)}
+.tile .mini{width:100%;height:5px;background:#eee;border-radius:5px;overflow:hidden;margin-top:auto}
+.tile .mini i{display:block;height:100%;background:var(--ok)}
+.tile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.tile.wide .tx2{flex:1;min-width:0}
+.tile.blue{background:#eef5fc;border-color:#b9d3ee}
+.tile.pink{background:#fdf2f6;border-color:#f6c9d8}
+.tile.green{background:#f0fdf4;border-color:#bbf7d0}
+.prow{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;width:100%;font:inherit;font-size:13px;background:none;border:0;border-top:1px dashed var(--line);padding:8px 2px;cursor:pointer;text-align:left;color:var(--fg)}
+.prow:first-child{border-top:0}
+.prow .pb{height:8px;background:#eee;border-radius:8px;overflow:hidden}
+.prow .pb i{display:block;height:100%;background:var(--ok)}
+.prow.cur .pn{color:var(--accent);font-weight:800}
+.prow .pc{text-align:right;color:var(--mut);font-size:12px}
+.subhd{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:10px;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px;margin-top:-4px}
+.subhd b{font-size:18px}
+.back{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;cursor:pointer;color:var(--brand)}
+.bigbtn{display:block;width:100%;font:inherit;font-weight:800;font-size:15px;padding:12px;border-radius:14px;border:0;background:var(--brand);color:#fff;cursor:pointer;margin:10px 0}
+@media print{.main-tabs{display:none!important}#v-sub{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
  .main-tabs,.ptabs,.filter,.add,.set,.del,.noprint{display:none!important}
@@ -158,6 +196,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>오늘</button><button data-main="check"><i>✅</i>할 일</button><button data-main="sup"><i>💊</i>영양제</button><button data-main="info"><i>📘</i>정보</button></nav>
 
 <section class="view" id="v-today"><div id="today"></div></section>
+<section class="view" id="v-sub" hidden><div class="subhd"><button class="back" data-go="">‹ 홈</button><b id="subT"></b></div><div id="subB"></div></section>
 
 <section class="view" id="v-check" hidden>
  <div class="set">
@@ -178,7 +217,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <section class="view" id="v-info" hidden>
 
-<details class="info" open><summary>💰 받는 돈 — 지금 제도 vs 2027 새 제도</summary><div class="ib">
+<details class="info" id="i-money" open><summary>💰 받는 돈 — 지금 제도 vs 2027 새 제도</summary><div class="ib">
  <div class="tbl"><table>
   <tr><th>항목</th><th>2026년까지 출생</th><th>2027.1.1 이후 출생 (둘째)</th></tr>
   <tr><td>출산 직후</td><td>첫만남이용권 첫째 200만 · 둘째 300만</td><td>아이맞이지원금 둘째 <b>1,200만</b> · 분기별 4회<br><span class="small">지방우대지역 +500만</span></td></tr>
@@ -189,7 +228,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  <div class="box blue small"><b>2027 개편 진행 (12/9 기준)</b> · 12/2 예산 확정 · 12/7 아동수당법 개정안 복지위 통과 → 법사위·본회의 남음 · 시행 2027년 7월, <b>1~6월 출생아도 소급</b>(먼저 기존 제도로 받고 차액 정산) · 적용 기준일을 7월 1일로 쓴 글도 있어 최종 공고 확인</div>
 </div></details>
 
-<details class="info"><summary>🧾 소득·사업자 — 법인 대표·개인사업자인 경우</summary><div class="ib">
+<details class="info" id="i-biz"><summary>🧾 소득·사업자 — 법인 대표·개인사업자인 경우</summary><div class="ib">
  <div class="tbl"><table>
   <tr><th>항목</th><th>조건</th><th>정리</th></tr>
   <tr><td>바우처·아이맞이지원금(첫만남)·부모급여·아동수당·엽산철분</td><td><span class="who g">소득 무관</span></td><td>소득 늘어도 그대로 받음</td></tr>
@@ -202,7 +241,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  <p class="small">확인처: 산후도우미 → 주소지 보건소 · 건보료 → 건강보험공단 1577-1000 · 출산급여 → 고용센터 1350 · 세금 → 세무사</p>
 </div></details>
 
-<details class="info"><summary>🪪 누구 명의로 · 원스톱 되나</summary><div class="ib">
+<details class="info" id="i-who"><summary>🪪 누구 명의로 · 원스톱 되나</summary><div class="ib">
  <div class="box"><b>맘편한 임신(임신 중 일괄)</b>: 정부24 대상이 <b>"내국인 임산부"</b> → 외국인 엄마 명의 불가. 2026.6.30 가족 대리신청이 생겼지만 대상 조건은 그대로 → <b>바우처·보건소 등록을 따로</b> 하면 받는 건 같음.</div>
  <div class="box blue"><b>행복출산(출산 후 일괄)</b>: 신청 자격 "출산자 <b>또는 배우자</b>" → <b>아빠가 정부24로</b>. 출생신고가 전산 반영된 뒤 가능 · 주민센터에서 출생신고와 같이 하면 한 번에.</div>
  <div class="tbl"><table>
@@ -217,9 +256,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  <p class="small">문의: 정부24 1588-2188 · 보건복지상담 129 · 다누리콜센터(다국어) 1577-1366</p>
 </div></details>
 
-<details class="info"><summary>🗞 새 소식·업데이트 기록</summary><div class="ib"><ul id="logList" style="padding-left:18px;margin:4px 0"></ul></div></details>
+<details class="info" id="i-log"><summary>🗞 새 소식·업데이트 기록</summary><div class="ib"><ul id="logList" style="padding-left:18px;margin:4px 0"></ul></div></details>
 
-<details class="info noprint"><summary>💾 저장·기기 옮기기</summary><div class="ib">
+<details class="info noprint" id="i-sync"><summary>💾 저장·기기 옮기기</summary><div class="ib">
  <p class="small">체크·직접 추가한 항목·날짜는 <b>이 기기 브라우저</b>에 저장돼요. 다른 기기로 옮기려면 코드를 복사해 붙여넣으세요.</p>
  <button class="btn pri" id="expBtn">내 진행 코드 복사</button>
  <textarea id="code" rows="4" placeholder="다른 기기에서 복사한 코드를 붙여넣기"></textarea>
@@ -236,6 +275,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"홈을 버튼형 대시보드로: 전체 진행률 원그래프·다음 할 일·버튼 타일·시기별 진행 막대. 버튼 누르면 화면 이동, ‹ 홈으로 돌아오기."},
  {d:"2026-12-09",t:"앱처럼 바꿈: 아래 탭(오늘·할 일·영양제·정보). 오늘 탭에 3단계 동선과 방문하는 날 시간표, 영양제 탭에 시기별 추천 제품·가격대."},
  {d:"2026-12-09",t:"보건소 가는 날을 병원 정기검진 날과 묶기: 오전 보건소, 오후 초음파. 바우처는 그 전에 등록해 검진비에 바로 쓰기."},
  {d:"2026-12-09",t:"임신 초기 동선 정리: 온라인·전화로 먼저 끝내고(교통비·바우처·전기요금·첫째 수당), 반차엔 보건소만."},
@@ -441,44 +481,76 @@ function findItem(id){
 function weekAt(dateStr){if(!S.due||!dateStr)return null;const due=new Date(S.due+"T00:00");return (new Date(dateStr+"T00:00")-(due-280*D))/D/7}
 function dateAtWeek(w){if(!S.due)return null;return new Date(new Date(S.due+"T00:00")-280*D+w*7*D)}
 const DAYS="일월화수목금토";
+const PHONE=["a4","a2","k13","k0","a21","a5"];
+const stepItems=ids=>ids.map(findItem).filter(Boolean);
+function cnt(list){return {n:list.length,d:list.filter(i=>S.done[i.id]).length}}
+function phoneH(){return `<div class="hint" style="margin:4px 2px 8px">출근 전·점심시간에 폰으로. 바우처는 <b>병원 가는 날 전에</b> 등록해야 그날 진료비에 바로 써요</div><div class="step">${stepItems(PHONE).map(itemH).join("")}</div>`}
+function visitH(){
+ const vw=weekAt(S.visit);let vb=`<div class="step"><div class="inrow"><label>방문하는 날<input type="date" id="visitIn" value="${S.visit||""}"></label><label>병원 예약 시간<input type="time" id="hospIn" value="${S.hosp||""}"></label></div>`;
+ if(S.visit){const d=new Date(S.visit+"T00:00");
+  vb+= vw!=null&&vw>=12?`<div class="warn">이날은 임신 ${Math.floor(vw)}주 — 엽산·초기검사는 12주 전이 좋아요. 날짜를 앞당겨 보세요</div>`:`<div class="okm">${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]})${vw!=null?` · 임신 ${Math.floor(vw)}주`:""} — 하루에 다 끝나요</div>`;}
+ const ht=S.hosp||"오후";
+ vb+=`<ul class="tl">
+<li><span class="tm">전날</span><span><span class="pl">전화 2통 + 예약</span><span class="dt">보건소: 결혼이민자 임산부 등록·초기검사 되는지, 준비물 · 병원: 보건소 혈액검사와 겹치는 검사 빼달라고 · 첫째 <b>시간제 보육 예약</b>(아이사랑 앱)</span></span></li>
+<li><span class="tm">08:50</span><span><span class="pl">첫째 시간제 보육 맡기기</span><span class="dt">자리 없으면 아빠가 데리고 다니며 밖에서 대기</span></span></li>
+<li><span class="tm">09:20</span><span><span class="pl">보건소 모자보건실</span><span class="dt">임산부 등록 · 엽산 · 배지·주차표지 · 초기 혈액·소변검사 (<b>오전 11시 전 도착</b>)</span></span></li>
+<li><span class="tm">점심</span><span><span class="pl">쉬기</span><span class="dt">폰으로 할 일 남았으면 이때</span></span></li>
+<li><span class="tm">${ht}</span><span><span class="pl">산부인과 정기검진·초음파</span><span class="dt"><b>국민행복카드로 결제</b> · 다음 검진(기형아검사) 예약</span></span></li>
+<li><span class="tm">하원</span><span><span class="pl">첫째 데리러</span><span class="dt">병원 예약은 이른 오후로 잡으면 여유</span></span></li></ul></div>
+<div class="freeb">🎒 <b>준비물</b>: 엄마 외국인등록증 · 국민행복카드 · 진료비 지급 신청서 사본 · 산모수첩 · 주민등록등본(정부24 출력) · 엄마 휴대폰<br><span class="small">교통비 온라인이 막혔으면 이날 아침 9시 동주민센터 먼저 → 보건소</span></div>
+<div class="step">${stepItems(["a3","c1"]).map(itemH).join("")}</div>`;
+ const d16=dateAtWeek(16);
+ vb+=`<div class="step" style="padding:10px 14px"><b>💊 다음 방문 — 16주 이후, 엄마 혼자</b><div class="small" style="margin-top:3px">${d16?`<b>${fmt(d16)}</b>부터 `:""}보건소 다시 가서 철분제 받기 + 2차 기형아검사(병원)</div></div>`;
+ return vb;
+}
+function firstH(){const its=items("fc");return `<div class="step">${its.map(itemH).join("")}${!S.first?'<div class="empty">홈에서 첫째 생일을 넣으면 항목마다 날짜가 붙어요</div>':""}</div>`}
+const SUBS={phone:["📱 폰으로 할 일",phoneH],visit:["🏥 방문하는 날",visitH],first:["🧒 첫째 챙기기",firstH]};
+function nextTodo(cur){
+ const order=(cur==="s1"||!cur)?PHONE.concat(["a3"]).map(findItem).filter(Boolean).concat(items("s1")):items(cur);
+ return order.find(i=>!S.done[i.id]);
+}
 function todayH(){
  const w=week(),cur=curP(w);let h="";
  if(w!=null){const wk=Math.floor(w);
   h+=`<div class="hero"><div class="wk">${wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일<small>D-${Math.max(0,Math.ceil(280-w*7))}</small>`:`출산 후 ${Math.floor((w-40)*7)}일째`}</div>`+
-   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""}${S.first?" · 첫째 "+firstMonths()+"개월":""}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
+   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""}${S.first?" · 첫째 "+firstMonths()+"개월":""} · 예정일 ${fmt(new Date(S.due+"T00:00"))}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
  }else{
   h+=`<div class="hero"><div class="wk" style="font-size:20px">예정일을 넣어주세요</div><div class="sub2">넣으면 주수·날짜·할 일을 맞춰 보여줘요 (이 기기에만 저장)</div><div class="inrow"><label style="color:#cfe0f3">출산 예정일<input type="date" id="dueIn2"></label><label style="color:#cfe0f3">첫째 생일<input type="date" id="firstIn2"></label></div></div>`;
  }
- if(w==null||cur==="s1"){
-  const step=(n,ids,title,hint,body)=>{const all=ids.length&&ids.every(id=>S.done[id]);return `<div class="step"><h3><span class="n${all?" ok":""}">${all?"✓":n}</span>${title}</h3>${hint?`<div class="hint">${hint}</div>`:""}${ids.map(id=>{const it=findItem(id);return it?itemH(it):""}).join("")}${body||""}</div>`};
-  h+='<div class="sec">지금 할 일 — 3단계면 끝</div>';
-  h+=step(1,["a4","a2","k13","k0","a21","a5"],"📱 폰으로 — 방문 없이","출근 전·점심시간에. 바우처는 <b>병원 가는 날 전에</b> 등록해야 그날 진료비에 바로 써요");
-  // visit day
-  const vw=weekAt(S.visit);let vb=`<div class="inrow"><label>방문하는 날<input type="date" id="visitIn" value="${S.visit||""}"></label><label>병원 예약 시간<input type="time" id="hospIn" value="${S.hosp||""}"></label></div>`;
-  if(S.visit){const d=new Date(S.visit+"T00:00");
-   vb+= vw!=null&&vw>=12?`<div class="warn">이날은 임신 ${Math.floor(vw)}주 — 엽산·초기검사는 12주 전이 좋아요. 날짜를 앞당겨 보세요</div>`:`<div class="okm">${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]})${vw!=null?` · 임신 ${Math.floor(vw)}주`:""} — 하루에 다 끝나요</div>`;}
-  const ht=S.hosp||"오후";
-  vb+=`<ul class="tl">
-<li><span class="tm">전날</span><span><span class="pl">전화 2통 + 예약</span><span class="dt">보건소: 결혼이민자 임산부 등록·초기검사 되는지, 준비물 · 병원: 보건소 혈액검사와 겹치는 검사 빼달라고 · 첫째 <b>시간제 보육 예약</b>(아이사랑 앱)</span></span></li>
-<li><span class="tm">08:50</span><span><span class="pl">첫째 시간제 보육 맡기기</span><span class="dt">자리 없으면 아빠가 데리고 다니며 밖에서 대기</span></span></li>
-<li><span class="tm">09:20</span><span><span class="pl">보건소 모자보건실</span><span class="dt">임산부 등록 · 엽산 · 배지·주차표지 · 초기 혈액·소변검사 (<b>오전 11시 전 도착</b>)</span></span></li>
-<li><span class="tm">점심</span><span><span class="pl">쉬기</span><span class="dt">1단계 남은 거 있으면 이때 폰으로</span></span></li>
-<li><span class="tm">${ht}</span><span><span class="pl">산부인과 정기검진·초음파</span><span class="dt"><b>국민행복카드로 결제</b> · 다음 검진(기형아검사) 예약</span></span></li>
-<li><span class="tm">하원</span><span><span class="pl">첫째 데리러</span><span class="dt">병원 예약은 이른 오후로 잡으면 여유</span></span></li></ul>
-<div class="freeb">🎒 <b>준비물</b>: 엄마 외국인등록증 · 국민행복카드 · 진료비 지급 신청서 사본 · 산모수첩 · 주민등록등본(정부24 출력) · 엄마 휴대폰<br><span class="small">교통비 온라인이 막혔으면 이날 아침 9시 동주민센터 먼저 → 보건소</span></div>`;
-  h+=step(2,["a3"],"🏥 하루 날 잡기 — 보건소 + 병원","오전 보건소, 오후 산부인과. 회사 하루만 빼면 끝",vb);
-  const d16=dateAtWeek(16);
-  h+=step(3,[],"💊 16주 이후 — 엄마 혼자",`${d16?`<b>${fmt(d16)}</b>부터 `:""}보건소 다시 가서 철분제 받기 + 2차 기형아검사(병원) · 이 무렵 오메가3 시작`);
- }else{
-  const its=items(cur).filter(i=>!S.done[i.id]);
-  h+=`<div class="sec">지금 할 일 — ${(PERIODS.find(p=>p[0]===cur)||[])[1]}</div><div class="step">${its.length?its.slice(0,6).map(itemH).join(""):'<div class="empty">이 시기 할 일 다 했어요 👏</div>'}${its.length>6?`<div class="small" style="padding:6px 0">외 ${its.length-6}개는 ✅ 할 일 탭에</div>`:""}</div>`;
- }
- // supplements now
+ // dashboard
+ let all=0,dn=0;const rows=PERIODS.map(p=>{const c=cnt(items(p[0]));all+=c.n;dn+=c.d;return [p,c]});
+ const pct=all?Math.round(dn/all*100):0;
+ const cp=rows.find(r=>r[0][0]===(cur||"s1")),fcR=rows.find(r=>r[0][0]==="fc");
+ const left=all-dn;
+ h+=`<div class="ringw"><div class="ring" style="--p:${pct}"><span>${pct}%<small>전체 완료</small></span></div><div class="stats">
+<div class="stat"><span>완료</span><b>${dn} / ${all}</b></div>
+<div class="stat"><span>${cp[0][1]} (지금)</span><b>${cp[1].d} / ${cp[1].n}</b></div>
+<div class="stat"><span>첫째</span><b>${fcR[1].d} / ${fcR[1].n}</b></div></div></div>`;
+ const nx=nextTodo(cur);
+ if(nx){const tgt=PHONE.includes(nx.id)?"phone":nx.id==="a3"?"visit":"check";
+  h+=`<button class="nextc" data-go="${tgt}"><span class="go">바로가기 ›</span><div class="lb">다음 할 일</div><div class="tt">${nx.tx.replace(/<[^>]+>/g,"")}</div><div class="ds">${(nx.note||"").replace(/<[^>]+>/g,"").slice(0,60)}</div></button>`;}
+ // tiles
+ const ph=cnt(stepItems(PHONE)),vi=cnt(stepItems(["a3","c1"])),fc=fcR[1];
  const nowS=w==null?[]:SUP.filter(x=>w>=x.from&&w<x.to+1);
- if(nowS.length)h+=`<div class="sec">지금 먹을 영양제</div><div class="step" style="padding:10px 14px">${nowS.map(x=>`<b>${x.name}</b>${x.free?' <span class="who g">보건소 무료</span>':""}`).join(" · ")}<div class="small" style="margin-top:4px">추천 제품·가격은 💊 영양제 탭</div></div>`;
- // first child urgent
- if(S.first){const shown=(w==null||cur==="s1")?["k0","k13"]:[];const fi=items("fc").filter(i=>!S.done[i.id]&&!shown.includes(i.id)&&(i.st==="now"||i.st==="late")).slice(0,4);
-  if(fi.length)h+=`<div class="sec">첫째 — 지금 챙길 것</div><div class="step">${fi.map(itemH).join("")}</div>`;}
+ const vd=S.visit?(()=>{const d=new Date(S.visit+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${DAYS[d.getDay()]})${S.hosp?" · 병원 "+S.hosp:""}`})():"날짜 정하기";
+ const mini=c=>`<span class="mini"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span>`;
+ const bd=c=>c.n-c.d>0?`<span class="bd">${c.n-c.d}</span>`:`<span class="bd ok">✓</span>`;
+ h+='<div class="sec">무엇을 할까요</div><div class="tiles">';
+ if(w==null||cur==="s1"){
+  h+=`<button class="tile blue" data-go="phone">${bd(ph)}<span class="ic">📱</span><span class="tt">폰으로 할 일</span><span class="st">교통비·바우처·전기요금·첫째 수당</span>${mini(ph)}</button>`;
+  h+=`<button class="tile pink" data-go="visit">${bd(vi)}<span class="ic">🏥</span><span class="tt">방문하는 날</span><span class="st">${vd}<br>보건소 → 병원 시간표</span>${mini(vi)}</button>`;
+ }
+ h+=`<button class="tile green" data-go="sup"><span class="ic">💊</span><span class="tt">영양제</span><span class="st">${nowS.length?"지금: "+nowS.map(x=>x.name).join("·"):"시기별 추천·가격"}</span></button>`;
+ h+=`<button class="tile" data-go="first">${bd(fc)}<span class="ic">🧒</span><span class="tt">첫째 챙기기</span><span class="st">${S.first?firstMonths()+"개월 · 수당·검진·접종":"생일 넣으면 날짜 계산"}</span>${mini(fc)}</button>`;
+ h+=`<button class="tile" data-go="check" data-p="${cur||"s1"}">${bd(cp[1])}<span class="ic">✅</span><span class="tt">이번 시기 할 일</span><span class="st">${cp[0][1]} 전체 목록</span>${mini(cp[1])}</button>`;
+ h+=`<button class="tile" data-go="info" data-sec="i-money"><span class="ic">💰</span><span class="tt">받는 돈</span><span class="st">지금 제도 vs 2027 새 제도</span></button>`;
+ h+=`<button class="tile" data-go="info" data-sec="i-who"><span class="ic">🪪</span><span class="tt">누구 명의로</span><span class="st">엄마·아빠 · 원스톱 되나</span></button>`;
+ h+=`<button class="tile" data-go="info" data-sec="i-biz"><span class="ic">🧾</span><span class="tt">소득·사업자</span><span class="st">산후도우미 기준·출산급여</span></button>`;
+ h+=`<button class="tile wide" data-go="info" data-sec="i-log"><span class="ic">🗞</span><span class="tx2"><span class="tt">새 소식</span><br><span class="st">${LOG[0]?LOG[0].d+" · "+LOG[0].t.slice(0,40)+"…":""}</span></span></button>`;
+ h+='</div>';
+ // period progress
+ h+='<div class="sec">시기별 진행</div><div class="step" style="padding:4px 12px">'+rows.map(([p,c])=>`<button class="prow${p[0]===cur?" cur":""}" data-go="check" data-p="${p[0]}"><span class="pn">${p[1]}${p[0]===cur?" ●":""}</span><span class="pb"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span><span class="pc">${c.d}/${c.n}</span></button>`).join("")+'</div>';
+ h+=`<div class="small" style="text-align:center;margin:10px 0">남은 할 일 ${left}개 · 체크는 이 기기에 저장 (📘 정보 → 기기 옮기기)</div>`;
  return h;
 }
 function firstMonths(){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return m}
@@ -496,7 +568,24 @@ function supH(){
  h+=`<div class="box blue small"><b>같이 먹으면 안 좋은 것</b>: 철분 ↔ 칼슘·우유·녹차·커피 (2시간 띄우기) · 임산부 종합비타민을 먹으면 엽산·비타민D가 이미 들어있어 따로 살 필요 없을 수 있음 — 성분표 확인<br><b>첫째(두 돌 전후)</b>는 따로 영양제보다 소아과 영유아검진 때 물어보기</div><p class="small">${SUPSRC}</p>`;
  return h;
 }
-function showMain(m){S.main=m;document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===m));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m)}
+function showMain_old(m){S.main=m;document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===m));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m)}
+const MAINS=["today","check","sup","info"];
+function route(){
+ if(PRINT)return;
+ const r=(location.hash||"").slice(1)||"today";
+ const isSub=!!SUBS[r];
+ const m=isSub?"sub":(MAINS.includes(r)?r:"today");
+ document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m);
+ document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===(isSub?"today":m)));
+ if(isSub){$("#subT").textContent=SUBS[r][0];$("#subB").innerHTML=SUBS[r][1]()}
+}
+function go(r,opt){opt=opt||{};if(opt.p){S.tab=opt.p;save()}
+ const h=r&&r!=="today"?"#"+r:"";
+ if(location.hash!==h){if(h)location.hash=h;else history.pushState("",document.title,location.pathname+location.search);}
+ render();route();scrollTo(0,0);
+ if(opt.sec){const d=document.getElementById(opt.sec);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),30)}}
+}
+window.addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 function render(){
  const w=week(),cur=curP(w);
  const t=[];
@@ -511,6 +600,7 @@ function render(){
  $("#plist").innerHTML=PRINT?PERIODS.map(p=>periodH(p,cur)).join(""):periodH(PERIODS.find(p=>p[0]===S.tab)||PERIODS[0],cur);
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
  $("#today").innerHTML=todayH();$("#supv").innerHTML=supH();
+ const r=(location.hash||"").slice(1);if(SUBS[r]){const y=scrollY;$("#subB").innerHTML=SUBS[r][1]();scrollTo(0,y)}
 }
 document.addEventListener("change",e=>{
  const tid=e.target.id;
@@ -520,7 +610,8 @@ document.addEventListener("change",e=>{
  if(tid==="firstIn2"){S.first=e.target.value;$("#firstIn").value=S.first;save();render();return}const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
- if(t.dataset.main){showMain(t.dataset.main);save();scrollTo(0,0)}
+ if(t.dataset.main){go(t.dataset.main);return}
+ if(t.dataset.go!==undefined){go(t.dataset.go,{p:t.dataset.p,sec:t.dataset.sec});return}
  if(t.dataset.p){S.tab=t.dataset.p;save();render()}
  if(t.dataset.f){S.f=t.dataset.f;save();render()}
  if(t.dataset.addst){const st=t.dataset.addst,inp=document.querySelector(`.add input[data-st="${st}"]`),sel=document.querySelector(`.add select[data-st="${st}"]`);const v=inp.value.trim();if(!v)return;S.custom.push({id:"u"+Date.now(),st,cat:sel?sel.value:"first",tx:v.replace(/[<>]/g,""),note:"",who:"",mine:1});save();render()}
@@ -532,7 +623,7 @@ $("#firstIn").addEventListener("change",e=>{S.first=e.target.value;save();render
 $("#expBtn").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#code").value=code;$("#code").select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요")};
 $("#impBtn").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))));S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...o};save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러왔어요"}catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요"}};
 if(PRINT)document.querySelectorAll("details").forEach(d=>d.open=true);
-if(!PRINT)showMain(S.main||"today");
+route();
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 render();
 </script>
