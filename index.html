@@ -80,6 +80,8 @@ details.how[open]>summary::before{content:"▾ "}
 .empty{color:var(--mut);font-size:13.5px;padding:10px 0}
 details.info{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
 details.info>summary{cursor:pointer;padding:12px 14px;font-weight:800;list-style:none}
+#v-info:not(.pr) details.info>summary{display:none}
+#v-info details.info .ib{padding-top:12px}
 details.info>summary::-webkit-details-marker{display:none}
 details.info>summary::after{content:"＋";float:right;color:var(--mut)}
 details.info[open]>summary::after{content:"－"}
@@ -225,6 +227,24 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 .stb button.on[data-st=app]{background:var(--dad);border-color:var(--dad);color:#fff}
 .stb button.on[data-st=get]{background:var(--ok);border-color:var(--ok);color:#fff}
 .stb button.on[data-st=na]{background:#9ca3af;border-color:#9ca3af;color:#fff}
+header.mini{display:none}
+.card2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.qc{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-width:0}
+.qc:active{transform:scale(.98)}
+.qc .lb{font-size:12px;color:var(--mut);font-weight:700}
+.qc .vl{font-size:17px;font-weight:800;line-height:1.25}
+.qc .ds{font-size:12px;color:var(--mut);line-height:1.35}
+.more{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 0}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;cursor:pointer;color:var(--fg)}
+.mrow:first-child{border-top:0}
+.mrow .ic{font-size:22px;width:28px;text-align:center}
+.mrow .tx{flex:1;min-width:0}.mrow .tx b{display:block;font-size:15px}.mrow .tx span{font-size:12.5px;color:var(--mut)}
+.mrow .ar{color:var(--mut);font-size:18px}
+.seeall{display:block;width:100%;font:inherit;font-weight:700;font-size:13.5px;color:var(--brand);background:none;border:0;border-top:1px solid var(--line);padding:10px 0 2px;cursor:pointer}
+.pg details{margin-top:6px}
+.pg details>summary{font-size:12.5px;color:var(--brand);font-weight:700;cursor:pointer;list-style:none}
+.pg details>summary::-webkit-details-marker{display:none}
+.pg details>summary::before{content:"▸ "}.pg details[open]>summary::before{content:"▾ "}
 @media print{.main-tabs{display:none!important}#v-sub{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
@@ -240,17 +260,14 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 <div class="sub">출산·육아·주거·세금·다문화 · 외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
-<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>오늘</button><button data-main="check"><i>✅</i>할 일</button><button data-main="gov"><i>🏛</i>나라지원</button><button data-main="sup"><i>💊</i>영양제</button><button data-main="info"><i>📘</i>정보</button></nav>
+<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>홈</button><button data-main="check"><i>✅</i>할 일</button><button data-main="gov"><i>🏛</i>지원금</button><button data-main="more"><i>☰</i>더보기</button></nav>
 
 <section class="view" id="v-today"><div id="today"></div></section>
-<section class="view" id="v-sub" hidden><div class="subhd"><button class="back" data-go="">‹ 홈</button><b id="subT"></b></div><div id="subB"></div></section>
+<section class="view" id="v-sub" hidden><div class="subhd"><button class="back" data-back="1">‹ 뒤로</button><b id="subT"></b></div><div id="subB"></div></section>
 
 <section class="view" id="v-check" hidden>
- <div class="set">
-  <label>출산 예정일<input type="date" id="dueIn"></label>
-  <div class="now" id="nowTxt" style="grid-column:auto">예정일·첫째 생일을 넣으면 시기와 날짜를 계산해줘요 (이 기기에만 저장)</div>
-  <div class="bar"><i id="barI" style="width:0"></i></div>
- </div>
+ <div class="set" hidden><input type="date" id="dueIn"><div id="nowTxt"></div><div class="bar"><i id="barI"></i></div></div>
+ <div class="sec" style="margin-top:10px">시기를 고르세요</div>
  <div class="ptabs" id="ptabs"></div>
  <div class="filter" id="filter">
   <button data-f="all" class="on">전체</button><button data-f="todo">안 한 것</button><button data-f="done">한 것</button>
@@ -261,9 +278,12 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 
 <section class="view" id="v-gov" hidden><div id="govv"></div></section>
 
-<section class="view" id="v-sup" hidden><div id="supv"></div></section>
+<section class="view noprint" id="v-more" hidden><div id="morev"></div></section>
+
+<section class="view" id="v-sup" hidden><div class="subhd noprint"><button class="back" data-back="1">‹ 뒤로</button><b>💊 시기별 영양제</b></div><div id="supv"></div></section>
 
 <section class="view" id="v-info" hidden>
+<div class="subhd noprint"><button class="back" data-back="1">‹ 뒤로</button><b id="infoT"></b></div>
 
 <details class="info" id="i-money" open><summary>💰 받는 돈 — 지금 제도 vs 2027 새 제도</summary><div class="ib">
  <div class="tbl"><table>
@@ -316,7 +336,7 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 
 </section>
 
-<footer>신청 전 정부24·복지로·보건소에서 최종 확인. 영양제·검사·접종 시기는 다니는 병원 안내가 우선.<br>
+<footer id="foot" hidden>신청 전 정부24·복지로·보건소에서 최종 확인. 영양제·검사·접종 시기는 다니는 병원 안내가 우선.<br>
 출처: 베이비뉴스·이투데이(2027 개편) · 한국일보(아동기본수당 대상) · 정부24 · 국민콜110 · 보건복지부 · 고용노동부 일생활균형(미적용자 출산급여) · 질병관리청 예방접종 · 지자체 보건소(산모신생아)</footer>
 </div>
 
@@ -324,6 +344,7 @@ details.dn[open]>summary .arr::after{content:"접기 ▴"}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"화면 정리: 아래 탭 4개(홈·할 일·지원금·더보기). 홈은 지금 할 일 5개 + 요약 카드 4개만. 영양제·정보는 더보기 안으로. 지원금 카드는 조건을 접어서 짧게."},
  {d:"2026-12-09",t:"나라지원 탭 신설: 현금·임신출산·주거대출·세금·돌봄·일사업자·다문화·생활할인 34개 사업, 사업마다 신청할 것/신청함/받는 중/해당 없음 체크. 서울 1인 자영업자 출산급여 +90만, 무주택 출산가구 주거비 월 30만, 신생아 특례대출·특공, 출산크레딧 등."},
  {d:"2026-12-09",t:"서울 엄마 북돋움(책 꾸러미) 추가. 교통비는 임산부 본인 인증·본인 명의 카드로만 지급 — 배우자 카드로 등록했으면 수정."},
  {d:"2026-12-09",t:"대시보드를 체크리스트로: 해야 할 것/끝낸 것을 이름으로 보여주고 바로 체크. 예정일은 홈에서 ✏️ 수정, 첫째 생일은 고정(정보 탭에서만 변경)."},
@@ -603,55 +624,46 @@ function nextTodo(cur){
  const order=(cur==="s1"||!cur)?PHONE.concat(["a3"]).map(findItem).filter(Boolean).concat(items("s1")):items(cur);
  return order.find(i=>!S.done[i.id]);
 }
-function todayH(){
- const w=week(),cur=curP(w);let h="";
- if(w!=null){const wk=Math.floor(w);
-  h+=`<div class="hero"><div class="wk">${wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일<small>D-${Math.max(0,Math.ceil(280-w*7))}</small>`:`출산 후 ${Math.floor((w-40)*7)}일째`}</div>`+
-   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""} · 둘째 예정일 <b>${fmt(new Date(S.due+"T00:00"))}</b><button class="edit" data-editdue="1">✏️ 수정</button>${S.editDue?`<br><input type="date" id="dueIn2" value="${S.due}">`:""}</div><div class="sub2">${S.first?`첫째 ${fmt(new Date(S.first+"T00:00"))}생 · <b>${firstMonths()}개월</b>`:`첫째 생일 <input type="date" id="firstIn2">`}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
- }else{
-  h+=`<div class="hero"><div class="wk" style="font-size:20px">예정일을 넣어주세요</div><div class="sub2">넣으면 주수·날짜·할 일을 맞춰 보여줘요 (이 기기에만 저장)</div><div class="inrow"><label style="color:#cfe0f3">출산 예정일<input type="date" id="dueIn2"></label><label style="color:#cfe0f3">첫째 생일<input type="date" id="firstIn2"></label></div></div>`;
- }
- // dashboard: 해야 할 것 / 완료한 것
- let all=0,dn=0;const rows=PERIODS.map(p=>{const c=cnt(items(p[0]));all+=c.n;dn+=c.d;return [p,c]});
- const cp=rows.find(r=>r[0][0]===(cur||"s1")),fcR=rows.find(r=>r[0][0]==="fc");
+function focusList(cur){
  const seen=new Set(),focus=[];
  const push=(it,tg,cl)=>{if(it&&!seen.has(it.id)){seen.add(it.id);focus.push({...it,tg,cl})}};
  if(!cur||cur==="s1"){PHONE.forEach(id=>push(findItem(id),"📱 폰","")); ["a3","c1"].forEach(id=>push(findItem(id),"🏥 방문일","v"));}
  items(cur||"s1").forEach(it=>push(it,CATS[it.cat]||"",""));
- items("fc").filter(i=>i.st==="now"||i.st==="late").forEach(it=>push(it,"🧒 첫째","f"));
- const todo=focus.filter(i=>!S.done[i.id]),done=focus.filter(i=>S.done[i.id]);
- const pct=focus.length?Math.round(done.length/focus.length*100):0;
- const strip=t=>t.replace(/<[^>]+>/g,"");
- const row=(i,k)=>`<label class="dl${S.done[i.id]?" done":""}${k===0&&!S.done[i.id]?" first":""}"><input type="checkbox" data-id="${i.id}"${S.done[i.id]?" checked":""}><span class="t">${strip(i.tx)}</span>${i.tg?`<span class="tg ${i.cl}">${i.tg}</span>`:""}</label>`;
- h+=`<div class="dash"><div class="dtop"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="dt1"><b>지금 할 일 ${todo.length}개 남음</b><span>${cp[0][1]}${(!cur||cur==="s1")?" + 폰으로 할 일":""}${S.first?" + 첫째":""} · ${done.length}개 끝냄</span></div></div>`;
- h+=`<div class="dh todo"><span>⬜ 해야 할 것</span><span>${todo.length}</span></div>`+(todo.length?todo.map(row).join(""):'<div class="empty">지금 할 일은 다 끝났어요 👏</div>');
- h+=`<details class="dn"${done.length&&done.length<=3?" open":""}><summary class="dh dn"><span>✅ 끝낸 것 ${done.length}</span><span class="arr"></span></summary>${done.length?done.map(row).join(""):'<div class="empty">아직 없어요 — 위에서 끝낸 걸 체크하세요</div>'}</details>`;
- h+=`<div class="small" style="margin-top:6px">전체(출산 후까지) ${dn}/${all} 완료 · 체크를 잘못 눌렀으면 다시 눌러서 해제</div></div>`;
- // tiles
- const ph=cnt(stepItems(PHONE)),vi=cnt(stepItems(["a3","c1"])),fc=fcR[1];
- const nowS=w==null?[]:SUP.filter(x=>w>=x.from&&w<x.to+1);
- const vd=S.visit?(()=>{const d=new Date(S.visit+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${DAYS[d.getDay()]})${S.hosp?" · 병원 "+S.hosp:""}`})():"날짜 정하기";
- const mini=c=>`<span class="mini"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span>`;
- const bd=c=>c.n-c.d>0?`<span class="bd">${c.n-c.d}</span>`:`<span class="bd ok">✓</span>`;
- {const pg=S.pg||{};const c={todo:0,app:0,get:0};let seen=0;GOV.forEach(g=>{const st=pg[g.id];if(st){seen++;if(c[st]!=null)c[st]++}});
-  h+=`<div class="sec">나라 지원</div><button class="tile wide blue" data-go="gov" style="width:100%"><span class="ic">🏛</span><span class="tx2"><span class="tt">나라·서울 지원사업 ${GOV.length}개</span><br><span class="st">신청할 것 <b style="color:var(--accent)">${c.todo}</b> · 신청함 <b style="color:var(--dad)">${c.app}</b> · 받는 중 <b style="color:var(--ok)">${c.get}</b> · 확인 안 함 <b>${GOV.length-seen}</b></span></span><span style="font-weight:800;color:var(--brand)">›</span></button>`;}
- h+='<div class="sec">무엇을 할까요</div><div class="tiles">';
- if(w==null||cur==="s1"){
-  h+=`<button class="tile blue" data-go="phone">${bd(ph)}<span class="ic">📱</span><span class="tt">폰으로 할 일</span><span class="st">교통비·바우처·전기요금·첫째 수당</span>${mini(ph)}</button>`;
-  h+=`<button class="tile pink" data-go="visit">${bd(vi)}<span class="ic">🏥</span><span class="tt">방문하는 날</span><span class="st">${vd}<br>보건소 → 병원 시간표</span>${mini(vi)}</button>`;
+ return focus;
+}
+function todayH(){
+ const w=week(),cur=curP(w);let h="";
+ if(w!=null){const wk=Math.floor(w);
+  h+=`<div class="hero"><div class="wk">${wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일<small>D-${Math.max(0,Math.ceil(280-w*7))}</small>`:`출산 후 ${Math.floor((w-40)*7)}일째`}</div>`+
+   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""} · 예정일 <b>${fmt(new Date(S.due+"T00:00"))}</b><button class="edit" data-editdue="1">✏️ 수정</button>${S.editDue?`<br><input type="date" id="dueIn2" value="${S.due}">`:""}</div><div class="sub2">${S.first?`첫째 ${fmt(new Date(S.first+"T00:00"))}생 · <b>${firstMonths()}개월</b>`:`첫째 생일 <input type="date" id="firstIn2">`}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
+ }else{
+  h+=`<div class="hero"><div class="wk" style="font-size:20px">예정일을 넣어주세요</div><div class="sub2">주수·날짜·할 일을 맞춰 보여줘요 (이 기기에만 저장)</div><div class="inrow"><label style="color:#cfe0f3">출산 예정일<input type="date" id="dueIn2"></label><label style="color:#cfe0f3">첫째 생일<input type="date" id="firstIn2"></label></div></div>`;
  }
- h+=`<button class="tile green" data-go="sup"><span class="ic">💊</span><span class="tt">영양제</span><span class="st">${nowS.length?"지금: "+nowS.map(x=>x.name).join("·"):"시기별 추천·가격"}</span></button>`;
- h+=`<button class="tile" data-go="first">${bd(fc)}<span class="ic">🧒</span><span class="tt">첫째 챙기기</span><span class="st">${S.first?firstMonths()+"개월 · 수당·검진·접종":"생일 넣으면 날짜 계산"}</span>${mini(fc)}</button>`;
- h+=`<button class="tile" data-go="check" data-p="${cur||"s1"}">${bd(cp[1])}<span class="ic">✅</span><span class="tt">이번 시기 할 일</span><span class="st">${cp[0][1]} 전체 목록</span>${mini(cp[1])}</button>`;
- h+=`<button class="tile" data-go="info" data-sec="i-money"><span class="ic">💰</span><span class="tt">받는 돈</span><span class="st">지금 제도 vs 2027 새 제도</span></button>`;
- h+=`<button class="tile" data-go="info" data-sec="i-who"><span class="ic">🪪</span><span class="tt">누구 명의로</span><span class="st">엄마·아빠 · 원스톱 되나</span></button>`;
- h+=`<button class="tile" data-go="info" data-sec="i-biz"><span class="ic">🧾</span><span class="tt">소득·사업자</span><span class="st">산후도우미 기준·출산급여</span></button>`;
- h+=`<button class="tile wide" data-go="info" data-sec="i-log"><span class="ic">🗞</span><span class="tx2"><span class="tt">새 소식</span><br><span class="st">${LOG[0]?LOG[0].d+" · "+LOG[0].t.slice(0,40)+"…":""}</span></span></button>`;
- h+='</div>';
- // period progress
- h+='<div class="sec">시기별 진행</div><div class="step" style="padding:4px 12px">'+rows.map(([p,c])=>`<button class="prow${p[0]===cur?" cur":""}" data-go="check" data-p="${p[0]}"><span class="pn">${p[1]}${p[0]===cur?" ●":""}</span><span class="pb"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span><span class="pc">${c.d}/${c.n}</span></button>`).join("")+'</div>';
- h+=`<div class="small" style="text-align:center;margin:10px 0">체크는 이 기기에 저장 (📘 정보 → 기기 옮기기)</div>`;
+ // 1) 지금 할 일 (최대 5개)
+ const focus=focusList(cur),todo=focus.filter(i=>!S.done[i.id]),dn=focus.length-todo.length;
+ const pct=focus.length?Math.round(dn/focus.length*100):0;
+ const strip=t=>t.replace(/<[^>]+>/g,"");
+ const row=(i,k)=>`<label class="dl${S.done[i.id]?" done":""}${k===0?" first":""}"><input type="checkbox" data-id="${i.id}"${S.done[i.id]?" checked":""}><span class="t">${strip(i.tx)}</span>${i.tg?`<span class="tg ${i.cl}">${i.tg}</span>`:""}</label>`;
+ h+=`<div class="dash"><div class="dtop"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="dt1"><b>지금 할 일 ${todo.length}개 남음</b><span>${(PERIODS.find(p=>p[0]===(cur||"s1"))||[])[1]} · ${dn}개 끝냄</span></div></div>`+
+  (todo.length?todo.slice(0,5).map(row).join(""):'<div class="empty">이 시기 할 일 다 끝났어요 👏</div>')+
+  `<button class="seeall" data-go="check" data-p="${cur||"s1"}">${todo.length>5?`나머지 ${todo.length-5}개 + 끝낸 것 보기 ›`:"전체 목록 보기 ›"}</button></div>`;
+ // 2) 요약 카드 4개
+ const pg=S.pg||{};let gt=0,ga=0,gg=0;GOV.forEach(g=>{const st=pg[g.id];if(st==="todo")gt++;if(st==="app")ga++;if(st==="get")gg++});
+ const vd=S.visit?(()=>{const d=new Date(S.visit+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${DAYS[d.getDay()]})`})():"날짜 정하기";
+ const nowS=w==null?[]:SUP.filter(x=>w>=x.from&&w<x.to+1);
+ const fcLeft=S.first?items("fc").filter(i=>!S.done[i.id]&&(i.st==="now"||i.st==="late")).length:0;
+ h+=`<div class="card2">`;
+ if(!cur||cur==="s1")h+=`<button class="qc" data-go="visit"><span class="lb">🏥 방문하는 날</span><span class="vl">${vd}</span><span class="ds">${S.hosp?"병원 "+S.hosp+" · ":""}보건소 → 병원 시간표</span></button>`;
+ h+=`<button class="qc" data-go="gov"><span class="lb">🏛 지원금</span><span class="vl">신청할 것 ${gt}</span><span class="ds">신청함 ${ga} · 받는 중 ${gg} · 전체 ${GOV.length}개</span></button>`;
+ h+=`<button class="qc" data-go="sup"><span class="lb">💊 지금 영양제</span><span class="vl">${nowS.length?nowS.map(x=>x.name).join(" · "):"-"}</span><span class="ds">추천 제품·가격</span></button>`;
+ h+=`<button class="qc" data-go="first"><span class="lb">🧒 첫째</span><span class="vl">${S.first?`챙길 것 ${fcLeft}`:"생일 넣기"}</span><span class="ds">${S.first?firstMonths()+"개월 · 수당·검진·접종":""}</span></button>`;
+ h+=`</div>`;
  return h;
+}
+function moreH(){
+ const r=(ic,t,d,go)=>`<button class="mrow" data-go="${go}"><span class="ic">${ic}</span><span class="tx"><b>${t}</b><span>${d}</span></span><span class="ar">›</span></button>`;
+ return `<div class="sec" style="margin-top:12px">알아두기</div><div class="more">${r("💊","시기별 영양제","무료로 받는 것 · 추천 제품 · 가격대","sup")}${r("💰","받는 돈 한눈에","지금 제도 vs 2027 새 제도","i-money")}${r("🪪","누구 명의로","엄마·아빠 · 원스톱 되나","i-who")}${r("🧾","소득·사업자","산후도우미 기준 · 출산급여 · 세금","i-biz")}${r("🗞","새 소식",LOG[0]?LOG[0].d:"","i-log")}</div>
+<div class="sec">설정</div><div class="more">${r("💾","기기 옮기기 · 첫째 생일","체크 상태를 다른 폰으로","i-sync")}</div>`;
 }
 function firstMonths(){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return m}
 function supH(){
@@ -672,7 +684,7 @@ function govH(){
  const pg=S.pg||{};const cnt4={todo:0,app:0,get:0,none:0};
  GOV.forEach(g=>{const st=pg[g.id];if(st==="todo")cnt4.todo++;else if(st==="app")cnt4.app++;else if(st==="get")cnt4.get++;else if(st!=="na")cnt4.none++});
  const gf=S.gf||"all",gs=S.gs||"";
- let h=`<div class="sec" style="margin-top:10px">나라·서울 지원사업 ${GOV.length}개 — 우리집 상태 체크</div>`;
+ let h=`<div class="sec" style="margin-top:10px">나라·서울 지원금 ${GOV.length}개 — 버튼으로 상태 표시</div>`;
  h+=`<div class="gsum"><button data-gs="none" class="${gs==="none"?"on":""}"><b>${cnt4.none}</b>확인 안 함</button><button data-gs="todo" class="${gs==="todo"?"on":""}"><b style="color:var(--accent)">${cnt4.todo}</b>신청할 것</button><button data-gs="app" class="${gs==="app"?"on":""}"><b style="color:var(--dad)">${cnt4.app}</b>신청함</button><button data-gs="get" class="${gs==="get"?"on":""}"><b style="color:var(--ok)">${cnt4.get}</b>받는 중</button></div>`;
  h+=`<div class="chips"><button data-gf="all" class="${gf==="all"?"on":""}">전체</button>${Object.entries(GCAT).map(([k,v])=>`<button data-gf="${k}" class="${gf===k?"on":""}">${v}</button>`).join("")}</div>`;
  let list=GOV.filter(g=>gf==="all"||g.c===gf);
@@ -681,22 +693,25 @@ function govH(){
  if(!list.length)h+='<div class="empty">해당하는 항목이 없어요</div>';
  for(const g of list){const st=pg[g.id]||"";
   h+=`<div class="pg${st?" st-"+st:""}"><div class="h"><span class="ic">${g.ic}</span><span class="nm"><b>${g.n}</b><span class="amt">${g.a}</span><br><span class="fit ${g.f}">${FIT[g.f]}</span><span class="fit o">${GCAT[g.c]}</span></span></div>
-<dl><dt>조건</dt><dd>${g.w}</dd><dt>언제</dt><dd>${g.t}</dd><dt>어디서</dt><dd>${g.h}${g.tel?` · <span class="tel">${g.tel}</span>`:""}</dd></dl>
 <div class="stb">${[["todo","신청할 것"],["app","신청함"],["get","받는 중"],["na","해당 없음"]].map(([k,v])=>`<button data-pg="${g.id}" data-st="${k}" class="${st===k?"on":""}">${v}</button>`).join("")}</div>
-<div class="small" style="margin-top:4px">출처: ${g.src}</div></div>`;}
+<details${PRINT?" open":""}><summary>조건 · 언제 · 어디서</summary><dl><dt>조건</dt><dd>${g.w}</dd><dt>언제</dt><dd>${g.t}</dd><dt>어디서</dt><dd>${g.h}${g.tel?` · <span class="tel">${g.tel}</span>`:""}</dd><dt>출처</dt><dd class="small">${g.src}</dd></dl></details></div>`;}
  h+=`<div class="box blue small">✅ <b>해당 가능성 높음</b>은 외국인 엄마(결혼이민)·서울 거주·둘째 출산 가정 기준 일반 판단이에요. <b>소득·자산 넘을 수 있음</b>은 소득이 높은 가구면 기준표부터 확인. 2026.12 조사 · 신청 전 공고문 최종 확인. 버튼을 다시 누르면 상태 해제.</div>`;
  return h;
 }
-function showMain_old(m){S.main=m;document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===m));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m)}
-const MAINS=["today","check","gov","sup","info"];
+const MAINS=["today","check","gov","more"];
+const INFO_T={"i-money":"💰 받는 돈 한눈에","i-who":"🪪 누구 명의로","i-biz":"🧾 소득·사업자","i-log":"🗞 새 소식","i-sync":"💾 기기 옮기기 · 첫째 생일"};
 function route(){
  if(PRINT)return;
  const r=(location.hash||"").slice(1)||"today";
- const isSub=!!SUBS[r];
- const m=isSub?"sub":(MAINS.includes(r)?r:"today");
+ let m,tab;
+ if(SUBS[r]){m="sub";tab="today";$("#subT").textContent=SUBS[r][0];$("#subB").innerHTML=SUBS[r][1]()}
+ else if(r==="sup"){m="sup";tab="more"}
+ else if(INFO_T[r]){m="info";tab="more";$("#infoT").textContent=INFO_T[r];document.querySelectorAll("#v-info details.info").forEach(d=>{const on=d.id===r;d.hidden=!on;if(on)d.open=true})}
+ else {m=MAINS.includes(r)?r:"today";tab=m}
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m);
- document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===(isSub?"today":m)));
- if(isSub){$("#subT").textContent=SUBS[r][0];$("#subB").innerHTML=SUBS[r][1]()}
+ document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===tab));
+ document.querySelector("header").hidden=m!=="today";
+ $("#foot").hidden=m!=="more";
 }
 function go(r,opt){opt=opt||{};if(opt.p){S.tab=opt.p;save()}
  const h=r&&r!=="today"?"#"+r:"";
@@ -718,7 +733,7 @@ function render(){
  $("#sum").textContent=`전체 ${dn}/${all} 완료`;
  $("#plist").innerHTML=PRINT?PERIODS.map(p=>periodH(p,cur)).join(""):periodH(PERIODS.find(p=>p[0]===S.tab)||PERIODS[0],cur);
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
- $("#today").innerHTML=todayH();$("#supv").innerHTML=supH();$("#govv").innerHTML=govH();
+ $("#today").innerHTML=todayH();$("#morev").innerHTML=moreH();$("#supv").innerHTML=supH();$("#govv").innerHTML=govH();
  const r=(location.hash||"").slice(1);if(SUBS[r]){const y=scrollY;$("#subB").innerHTML=SUBS[r][1]();scrollTo(0,y)}
 }
 document.addEventListener("change",e=>{
@@ -733,6 +748,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.pg){S.pg=S.pg||{};const id=t.dataset.pg,st=t.dataset.st;if(S.pg[id]===st)delete S.pg[id];else S.pg[id]=st;save();const y=scrollY;render();scrollTo(0,y);return}
  if(t.dataset.gf){S.gf=t.dataset.gf;save();render();return}
  if(t.dataset.gs!==undefined){S.gs=S.gs===t.dataset.gs?"":t.dataset.gs;save();render();return}
+ if(t.dataset.back){if(history.length>1)history.back();else go("today");return}
  if(t.dataset.editdue){S.editDue=!S.editDue;render();return}
  if(t.dataset.main){go(t.dataset.main);return}
  if(t.dataset.go!==undefined){go(t.dataset.go,{p:t.dataset.p,sec:t.dataset.sec});return}
@@ -746,7 +762,7 @@ $("#dueIn").addEventListener("change",e=>{S.due=e.target.value;S.tab="";save();r
 $("#firstIn").addEventListener("change",e=>{S.first=e.target.value;save();render()});
 $("#expBtn").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#code").value=code;$("#code").select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요")};
 $("#impBtn").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))));S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...o};save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러왔어요"}catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요"}};
-if(PRINT)document.querySelectorAll("details").forEach(d=>d.open=true);
+if(PRINT){document.querySelectorAll("details").forEach(d=>d.open=true);document.getElementById("v-info").classList.add("pr");document.getElementById("foot").hidden=false}
 route();
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 render();
