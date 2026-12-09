@@ -361,7 +361,7 @@ header.mini{display:none}
 <details class="info" id="i-log"><summary>🗞 새 소식·업데이트 기록</summary><div class="ib"><ul id="logList" style="padding-left:18px;margin:4px 0"></ul></div></details>
 
 <details class="info noprint" id="i-date"><summary>📅 날짜 설정</summary><div class="ib">
- <div class="inrow"><label>첫째 생일 (한 번 넣으면 고정 — 바꿀 때만 여기서)<input type="date" id="firstIn"></label></div>
+ <div class="small">첫째 생일은 고정 (2025.4.15)</div><input type="hidden" id="firstIn">
  <p class="small">둘째 예정일·출산일은 홈 맨 위 ✏️ 날짜 버튼에서 바꿔요. 날짜는 이 기기에만 저장돼요.</p>
 </div></details>
 
@@ -509,7 +509,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
-const APPV="2026-12-09d";
+const APPV="2026-12-09e";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
@@ -627,9 +627,12 @@ const SUPSRC='⚠️ 먹을지·용량은 산부인과·약사와 정하기(보�
 const KEY="baby2-v1";
 let S={due:"",first:"",done:{},custom:[],tab:"",f:"all",visit:"",hosp:"",main:"today"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+// 우리 집 기본값: 첫째 생일 고정, 둘째 예정일은 기본값(✏️로 수정 가능)
+const FIRST_FIXED="2025-04-15",DUE_DEFAULT="2027-08-10";
+S.first=FIRST_FIXED;if(!S.due)S.due=DUE_DEFAULT;
 const validDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return false;const d=new Date(v+"T00:00");if(isNaN(d))return false;const [y,m,dd]=v.split("-").map(Number);if(d.getFullYear()!==y||d.getMonth()+1!==m||d.getDate()!==dd)return false;return y>=2015&&y<=2035};
 function applySetup(){const h=location.hash.slice(1);if(!/(^|&)(due|first|born)=/.test(h))return false;const q=new URLSearchParams(h);let ch=[];
- for(const k of ["due","first","born"]){const v=q.get(k);if(v!=null){if(validDate(v)){S[k]=v;ch.push(k)}}}
+ for(const k of ["due","born"]){const v=q.get(k);if(v!=null){if(validDate(v)){S[k]=v;ch.push(k)}}}
  try{localStorage.setItem("baby2-v1",JSON.stringify(S))}catch(e){}
  history.replaceState("",document.title,location.pathname+location.search);
  if(ch.length)setTimeout(()=>toast("날짜를 저장했어요: "+ch.map(k=>({due:"예정일 ",first:"첫째 생일 ",born:"출산일 "}[k])+S[k]).join(", ")),50);else setTimeout(()=>toast("링크의 날짜 형식이 올바르지 않아요"),50);
@@ -892,8 +895,7 @@ document.addEventListener("change",e=>{
  if(tid==="hospIn"){S.hosp=e.target.value;save();render();return}
  if(tid==="bornIn"){S.born=validDate(e.target.value)?e.target.value:"";S.editDue=false;S.tab="";save();render();toast(S.born?"출산일 기준으로 산후 일정을 보여줘요":"출산일을 지웠어요");return}
  if(tid==="dueIn2"){if(!validDate(e.target.value)){toast("날짜를 확인해 주세요");return}S.due=e.target.value;S.editDue=false;S.tab="";$("#dueIn").value=S.due;save();render();return}
- if(tid==="firstIn3"){if(!validDate(e.target.value))return;S.first=e.target.value;$("#firstIn").value=S.first;save();render();route();return}
- if(tid==="firstIn2"){S.first=e.target.value;$("#firstIn").value=S.first;save();render();return}const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
+ const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
  const a=e.target.closest("a[data-gs]");if(a){e.preventDefault();S.gs="";save();render();return}
  const t=e.target.closest("button");if(!t)return;
@@ -917,12 +919,12 @@ async function checkNew(){try{const t=await freshHtml();if(!t)return;const m=t.m
 if(!PRINT&&location.protocol.startsWith("http")){setTimeout(checkNew,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkNew()})}
 $("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";
 $("#dueIn").addEventListener("change",e=>{S.due=e.target.value;S.tab="";save();render()});
-$("#firstIn").addEventListener("change",e=>{if(e.target.value&&!validDate(e.target.value)){toast("날짜를 확인해 주세요");return}S.first=e.target.value;save();render()});
+
 $("#expBtn").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#code").value=code;$("#code").select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요")};
 let pendingImp=null;
 $("#impBtn").onclick=()=>{
  if(pendingImp){try{localStorage.setItem(KEY+"-bak",JSON.stringify(S))}catch(e){}
-  S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...pendingImp};pendingImp=null;save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#impBtn").textContent="붙여넣은 코드로 불러오기";$("#syncMsg").textContent="불러왔어요 (이전 상태는 백업해 둠 — 아래 '되돌리기')";$("#undoBtn").hidden=false;return}
+  S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...pendingImp};pendingImp=null;S.first=FIRST_FIXED;if(!S.due)S.due=DUE_DEFAULT;save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#impBtn").textContent="붙여넣은 코드로 불러오기";$("#syncMsg").textContent="불러왔어요 (이전 상태는 백업해 둠 — 아래 '되돌리기')";$("#undoBtn").hidden=false;return}
  let o;try{o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))))}catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요 — 아무것도 바뀌지 않았어요";return}
  const okObj=x=>x&&typeof x==="object"&&!Array.isArray(x);
  if(!okObj(o)||(o.done!=null&&!okObj(o.done))||(o.pg!=null&&!okObj(o.pg))||(o.custom!=null&&!Array.isArray(o.custom))||(o.due&&!validDate(o.due))||(o.first&&!validDate(o.first))){$("#syncMsg").textContent="형식이 맞지 않는 코드예요 — 아무것도 바뀌지 않았어요";return}
@@ -930,7 +932,7 @@ $("#impBtn").onclick=()=>{
  $("#syncMsg").textContent=`예정일 ${o.due||"-"} · 첫째 ${o.first||"-"} · 체크 ${nd}개 · 지원금 상태 ${np}개 — 이 기기 내용을 덮어써요. 맞으면 한 번 더 누르세요`;
  $("#impBtn").textContent="덮어쓰기 확인";
 };
-$("#undoBtn").onclick=()=>{try{const b=JSON.parse(localStorage.getItem(KEY+"-bak")||"null");if(b){S=b;save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러오기 전으로 되돌렸어요";$("#undoBtn").hidden=true}}catch(e){}};
+$("#undoBtn").onclick=()=>{try{const b=JSON.parse(localStorage.getItem(KEY+"-bak")||"null");if(b){S=b;S.first=FIRST_FIXED;if(!S.due)S.due=DUE_DEFAULT;save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러오기 전으로 되돌렸어요";$("#undoBtn").hidden=true}}catch(e){}};
 if(PRINT){document.querySelectorAll("details").forEach(d=>d.open=true);document.getElementById("v-info").classList.add("pr");document.getElementById("foot").hidden=false}
 route();
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
