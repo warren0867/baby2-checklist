@@ -179,6 +179,7 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"임신 초기 동선 정리: 온라인·전화로 먼저 끝내고(교통비·바우처·전기요금·첫째 수당), 반차엔 보건소만."},
  {d:"2026-12-09",t:"정정: 서울 임산부 교통비는 2026.7.1부터 임신 주수 제한 폐지 → 지금 바로 신청 가능, 신청기한 출산 후 6개월."},
  {d:"2026-12-09",t:"주민센터에서 할 일 정리(12주 후 교통비+첫째 수당 확인 한 번에), 출산가구 전기요금 30% 할인(첫째 3년 미만이면 지금 신청), 다둥이 행복카드 추가."},
  {d:"2026-12-09",t:"반차 동선에서 동주민센터 제외 — 외국인 엄마는 주민센터 일괄 신청(맘편한 임신) 불가, 지금 할 일은 보건소·카드사로 충분. 주민센터는 12주 후 서울 교통비 신청 때."},
@@ -347,7 +348,7 @@ function periodH(p,cur){
  let its=items(p[0]);const total=its.length,dn=its.filter(i=>S.done[i.id]).length;
  if(!PRINT){if(S.f==="todo")its=its.filter(i=>!S.done[i.id]);if(S.f==="done")its=its.filter(i=>S.done[i.id]);}
  let h=`<div class="card${p[0]===cur?" cur":""}"><div class="phead"><b>${p[1]}</b><span>${p[2]} ${pRange(p)}</span><span style="margin-left:auto">${dn}/${total}</span></div>`;
- if(p[0]==="s1")h+=`<div class="route"><b>🚗 반차 한 번에 끝내기</b> <span class="small">— 서울 교통비는 전날 밤 몽땅정보통에서 온라인으로 먼저. 막히면 아침 9시 동주민센터부터 (교통비+외국인등록사실증명)</span> <span class="small">(진료비 지급 신청서 받은 뒤, 12주 전에)</span><ol><li><b>(온라인 교통비 막혔으면) 09:00 동주민센터</b></li><li><b>보건소 (11시 전 도착)</b> — 임산부 등록·엽산·배지·초기검사 (등본은 정부24에서 미리 출력)</li><li><b>검사 대기 중 카드사 전화</b> — 바우처 신청. 병원이 준 <b>임신·출산 진료비 지급 신청서</b> 들고 가기 (종이면 제출 방법 물어보기)</li></ol><span class="small">전날: 보건소에 외국인 등록·준비물 전화 확인, 첫째 시간제 보육 예약 · 저녁에 집에서: 건보료 조회·체류기간·교통비 교육 미리 듣기</span></div>`;
+ if(p[0]==="s1")h+=`<div class="route"><b>📱 집에서 온라인·전화로 먼저 (방문 X)</b><ol><li><b>서울 임산부 교통비</b> — 몽땅정보통 교육 → 신청 (엄마 휴대폰 인증)</li><li><b>국민행복카드 바우처</b> — 카드사 전화 (종이 진료비 지급 신청서면 제출 방법 문의)</li><li><b>전기요금 30% 할인</b> — 한전 123 (첫째 3년 미만)</li><li><b>첫째 수당 신청 상태</b> — 복지로 신청현황</li><li>건보료 조회(The건강보험) · 체류기간(하이코리아)</li></ol><b>🏥 그다음 반차 하루 — 보건소만 (임신 12주 전, 오전 11시 전 도착)</b><ol><li>임산부 등록 · 엽산 · 배지·주차표지 · 초기 혈액·소변검사</li><li>준비물: 엄마 외국인등록증 · 진료비 지급 신청서 사본 · 산모수첩 · 등본(정부24 출력)</li></ol><span class="small">동주민센터는 교통비 온라인이 막힐 때만 — 그날 아침 9시에 들렀다 보건소로. 다음 방문: 16주에 보건소(철분·2차 검사, 엄마 혼자 가능)</span></div>`;
  if(!its.length)h+=`<div class="empty">${S.f==="done"?"아직 체크한 게 없어요":"다 했어요 👏"}</div>`;
  if(p[0]==="fc"){h+=`<div class="cat">${its.map(itemH).join("")}</div>`;if(!S.first&&!PRINT)h+='<div class="empty">위에 첫째 생일을 넣으면 항목마다 날짜가 붙어요</div>'}
  else for(const c in CATS){const ci=its.filter(i=>i.cat===c);if(ci.length)h+=`<div class="cat"><h4>${CATS[c]}</h4>${ci.map(itemH).join("")}</div>`}
