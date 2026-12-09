@@ -178,6 +178,29 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .subhd b{font-size:18px}
 .back{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;cursor:pointer;color:var(--brand)}
 .bigbtn{display:block;width:100%;font:inherit;font-weight:800;font-size:15px;padding:12px;border-radius:14px;border:0;background:var(--brand);color:#fff;cursor:pointer;margin:10px 0}
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.dtop{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.dtop .ring{width:64px;height:64px}.dtop .ring span{width:50px;height:50px;font-size:15px}
+.dtop .dt1{flex:1;min-width:0}
+.dtop .dt1 b{font-size:16px;display:block}
+.dtop .dt1 span{font-size:12.5px;color:var(--mut)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;margin:10px 0 2px}
+.dh.todo{color:var(--accent)}.dh.dn{color:var(--ok)}
+.dl{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.dl:first-of-type{border-top:0}
+.dl input{width:22px;height:22px;flex:none;accent-color:var(--ok);margin:0}
+.dl .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.dl .tg{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:1px 7px;background:#eef2f6;color:var(--brand)}
+.dl .tg.v{background:#fdf2f6;color:var(--mom)}.dl .tg.f{background:#fef3c7;color:#92400e}
+.dl.done .t{color:var(--mut);text-decoration:line-through}
+.dl.first{background:#fff6ec;margin:0 -8px;padding-left:10px;padding-right:10px;border-radius:10px;border-top-color:transparent}
+.dl.first .t{font-weight:800}
+details.dn>summary{list-style:none;cursor:pointer}
+details.dn>summary::-webkit-details-marker{display:none}
+details.dn>summary .arr::after{content:"펼치기 ▾";font-size:12px;color:var(--mut);font-weight:600}
+details.dn[open]>summary .arr::after{content:"접기 ▴"}
+.edit{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;font:inherit;font-size:12px;padding:1px 8px;margin-left:4px;cursor:pointer}
+.hero input[type=date]{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:0;margin-top:6px}
 @media print{.main-tabs{display:none!important}#v-sub{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
@@ -201,8 +224,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 <section class="view" id="v-check" hidden>
  <div class="set">
   <label>출산 예정일<input type="date" id="dueIn"></label>
-  <label>첫째 생일<input type="date" id="firstIn"></label>
-  <div class="now" id="nowTxt">예정일·첫째 생일을 넣으면 시기와 날짜를 계산해줘요 (이 기기에만 저장)</div>
+  <div class="now" id="nowTxt" style="grid-column:auto">예정일·첫째 생일을 넣으면 시기와 날짜를 계산해줘요 (이 기기에만 저장)</div>
   <div class="bar"><i id="barI" style="width:0"></i></div>
  </div>
  <div class="ptabs" id="ptabs"></div>
@@ -258,7 +280,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <details class="info" id="i-log"><summary>🗞 새 소식·업데이트 기록</summary><div class="ib"><ul id="logList" style="padding-left:18px;margin:4px 0"></ul></div></details>
 
-<details class="info noprint" id="i-sync"><summary>💾 저장·기기 옮기기</summary><div class="ib">
+<details class="info noprint" id="i-sync"><summary>💾 저장·기기 옮기기 · 첫째 생일</summary><div class="ib">
+ <div class="inrow"><label>첫째 생일 (한 번 넣으면 고정 — 바꿀 때만 여기서)<input type="date" id="firstIn"></label></div>
  <p class="small">체크·직접 추가한 항목·날짜는 <b>이 기기 브라우저</b>에 저장돼요. 다른 기기로 옮기려면 코드를 복사해 붙여넣으세요.</p>
  <button class="btn pri" id="expBtn">내 진행 코드 복사</button>
  <textarea id="code" rows="4" placeholder="다른 기기에서 복사한 코드를 붙여넣기"></textarea>
@@ -275,6 +298,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"대시보드를 체크리스트로: 해야 할 것/끝낸 것을 이름으로 보여주고 바로 체크. 예정일은 홈에서 ✏️ 수정, 첫째 생일은 고정(정보 탭에서만 변경)."},
  {d:"2026-12-09",t:"홈을 버튼형 대시보드로: 전체 진행률 원그래프·다음 할 일·버튼 타일·시기별 진행 막대. 버튼 누르면 화면 이동, ‹ 홈으로 돌아오기."},
  {d:"2026-12-09",t:"앱처럼 바꿈: 아래 탭(오늘·할 일·영양제·정보). 오늘 탭에 3단계 동선과 방문하는 날 시간표, 영양제 탭에 시기별 추천 제품·가격대."},
  {d:"2026-12-09",t:"보건소 가는 날을 병원 정기검진 날과 묶기: 오전 보건소, 오후 초음파. 바우처는 그 전에 등록해 검진비에 바로 쓰기."},
@@ -435,6 +459,7 @@ const SUPSRC='가격 출처: 쿠팡·11번가·SSG·신라면세점 상품 페�
 const KEY="baby2-v1";
 let S={due:"",first:"",done:{},custom:[],tab:"",f:"all",visit:"",hosp:"",main:"today"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+(()=>{const h=location.hash.slice(1);if(/(^|&)(due|first)=/.test(h)){const q=new URLSearchParams(h);const ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"");if(ok(q.get("due")))S.due=q.get("due");if(ok(q.get("first")))S.first=q.get("first");try{localStorage.setItem("baby2-v1",JSON.stringify(S))}catch(e){}history.replaceState("",document.title,location.pathname)}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const PRINT=location.search.includes("print");
@@ -513,22 +538,26 @@ function todayH(){
  const w=week(),cur=curP(w);let h="";
  if(w!=null){const wk=Math.floor(w);
   h+=`<div class="hero"><div class="wk">${wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일<small>D-${Math.max(0,Math.ceil(280-w*7))}</small>`:`출산 후 ${Math.floor((w-40)*7)}일째`}</div>`+
-   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""}${S.first?" · 첫째 "+firstMonths()+"개월":""} · 예정일 ${fmt(new Date(S.due+"T00:00"))}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
+   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""} · 둘째 예정일 <b>${fmt(new Date(S.due+"T00:00"))}</b><button class="edit" data-editdue="1">✏️ 수정</button>${S.editDue?`<br><input type="date" id="dueIn2" value="${S.due}">`:""}</div><div class="sub2">${S.first?`첫째 ${fmt(new Date(S.first+"T00:00"))}생 · <b>${firstMonths()}개월</b>`:`첫째 생일 <input type="date" id="firstIn2">`}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
  }else{
   h+=`<div class="hero"><div class="wk" style="font-size:20px">예정일을 넣어주세요</div><div class="sub2">넣으면 주수·날짜·할 일을 맞춰 보여줘요 (이 기기에만 저장)</div><div class="inrow"><label style="color:#cfe0f3">출산 예정일<input type="date" id="dueIn2"></label><label style="color:#cfe0f3">첫째 생일<input type="date" id="firstIn2"></label></div></div>`;
  }
- // dashboard
+ // dashboard: 해야 할 것 / 완료한 것
  let all=0,dn=0;const rows=PERIODS.map(p=>{const c=cnt(items(p[0]));all+=c.n;dn+=c.d;return [p,c]});
- const pct=all?Math.round(dn/all*100):0;
  const cp=rows.find(r=>r[0][0]===(cur||"s1")),fcR=rows.find(r=>r[0][0]==="fc");
- const left=all-dn;
- h+=`<div class="ringw"><div class="ring" style="--p:${pct}"><span>${pct}%<small>전체 완료</small></span></div><div class="stats">
-<div class="stat"><span>완료</span><b>${dn} / ${all}</b></div>
-<div class="stat"><span>${cp[0][1]} (지금)</span><b>${cp[1].d} / ${cp[1].n}</b></div>
-<div class="stat"><span>첫째</span><b>${fcR[1].d} / ${fcR[1].n}</b></div></div></div>`;
- const nx=nextTodo(cur);
- if(nx){const tgt=PHONE.includes(nx.id)?"phone":nx.id==="a3"?"visit":"check";
-  h+=`<button class="nextc" data-go="${tgt}"><span class="go">바로가기 ›</span><div class="lb">다음 할 일</div><div class="tt">${nx.tx.replace(/<[^>]+>/g,"")}</div><div class="ds">${(nx.note||"").replace(/<[^>]+>/g,"").slice(0,60)}</div></button>`;}
+ const seen=new Set(),focus=[];
+ const push=(it,tg,cl)=>{if(it&&!seen.has(it.id)){seen.add(it.id);focus.push({...it,tg,cl})}};
+ if(!cur||cur==="s1"){PHONE.forEach(id=>push(findItem(id),"📱 폰","")); ["a3","c1"].forEach(id=>push(findItem(id),"🏥 방문일","v"));}
+ items(cur||"s1").forEach(it=>push(it,CATS[it.cat]||"",""));
+ items("fc").filter(i=>i.st==="now"||i.st==="late").forEach(it=>push(it,"🧒 첫째","f"));
+ const todo=focus.filter(i=>!S.done[i.id]),done=focus.filter(i=>S.done[i.id]);
+ const pct=focus.length?Math.round(done.length/focus.length*100):0;
+ const strip=t=>t.replace(/<[^>]+>/g,"");
+ const row=(i,k)=>`<label class="dl${S.done[i.id]?" done":""}${k===0&&!S.done[i.id]?" first":""}"><input type="checkbox" data-id="${i.id}"${S.done[i.id]?" checked":""}><span class="t">${strip(i.tx)}</span>${i.tg?`<span class="tg ${i.cl}">${i.tg}</span>`:""}</label>`;
+ h+=`<div class="dash"><div class="dtop"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="dt1"><b>지금 할 일 ${todo.length}개 남음</b><span>${cp[0][1]}${(!cur||cur==="s1")?" + 폰으로 할 일":""}${S.first?" + 첫째":""} · ${done.length}개 끝냄</span></div></div>`;
+ h+=`<div class="dh todo"><span>⬜ 해야 할 것</span><span>${todo.length}</span></div>`+(todo.length?todo.map(row).join(""):'<div class="empty">지금 할 일은 다 끝났어요 👏</div>');
+ h+=`<details class="dn"${done.length&&done.length<=3?" open":""}><summary class="dh dn"><span>✅ 끝낸 것 ${done.length}</span><span class="arr"></span></summary>${done.length?done.map(row).join(""):'<div class="empty">아직 없어요 — 위에서 끝낸 걸 체크하세요</div>'}</details>`;
+ h+=`<div class="small" style="margin-top:6px">전체(출산 후까지) ${dn}/${all} 완료 · 체크를 잘못 눌렀으면 다시 눌러서 해제</div></div>`;
  // tiles
  const ph=cnt(stepItems(PHONE)),vi=cnt(stepItems(["a3","c1"])),fc=fcR[1];
  const nowS=w==null?[]:SUP.filter(x=>w>=x.from&&w<x.to+1);
@@ -550,7 +579,7 @@ function todayH(){
  h+='</div>';
  // period progress
  h+='<div class="sec">시기별 진행</div><div class="step" style="padding:4px 12px">'+rows.map(([p,c])=>`<button class="prow${p[0]===cur?" cur":""}" data-go="check" data-p="${p[0]}"><span class="pn">${p[1]}${p[0]===cur?" ●":""}</span><span class="pb"><i style="width:${c.n?c.d/c.n*100:0}%"></i></span><span class="pc">${c.d}/${c.n}</span></button>`).join("")+'</div>';
- h+=`<div class="small" style="text-align:center;margin:10px 0">남은 할 일 ${left}개 · 체크는 이 기기에 저장 (📘 정보 → 기기 옮기기)</div>`;
+ h+=`<div class="small" style="text-align:center;margin:10px 0">체크는 이 기기에 저장 (📘 정보 → 기기 옮기기)</div>`;
  return h;
 }
 function firstMonths(){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return m}
@@ -606,10 +635,11 @@ document.addEventListener("change",e=>{
  const tid=e.target.id;
  if(tid==="visitIn"){S.visit=e.target.value;save();render();return}
  if(tid==="hospIn"){S.hosp=e.target.value;save();render();return}
- if(tid==="dueIn2"){S.due=e.target.value;S.tab="";$("#dueIn").value=S.due;save();render();return}
+ if(tid==="dueIn2"){if(!e.target.value)return;S.due=e.target.value;S.editDue=false;S.tab="";$("#dueIn").value=S.due;save();render();return}
  if(tid==="firstIn2"){S.first=e.target.value;$("#firstIn").value=S.first;save();render();return}const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.editdue){S.editDue=!S.editDue;render();return}
  if(t.dataset.main){go(t.dataset.main);return}
  if(t.dataset.go!==undefined){go(t.dataset.go,{p:t.dataset.p,sec:t.dataset.sec});return}
  if(t.dataset.p){S.tab=t.dataset.p;save();render()}
