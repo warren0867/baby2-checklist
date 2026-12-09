@@ -88,6 +88,53 @@ th{background:#f3efe8}
 a{color:var(--brand)}
 textarea{width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
 footer{color:var(--mut);font-size:12px;margin-top:20px}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.main-tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:0;background:var(--card);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -2px 10px rgba(0,0,0,.05)}
+.main-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;padding:5px 2px;border-radius:10px}
+.main-tabs button i{font-style:normal;font-size:21px;line-height:1.1}
+.main-tabs button.on{background:#eef2f6;color:var(--brand);box-shadow:none}
+.hero{background:var(--brand);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0}
+.hero .wk{font-size:30px;font-weight:800;line-height:1.1}
+.hero .wk small{font-size:15px;font-weight:600;opacity:.85;margin-left:6px}
+.hero .sub2{font-size:13px;opacity:.85;margin-top:4px}
+.hero .bar{background:rgba(255,255,255,.25);margin-top:10px}
+.hero .bar i{background:#fbbf77}
+.hero button{margin-top:8px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;font:inherit;font-size:12.5px;padding:4px 10px;cursor:pointer}
+.sec{font-size:13px;font-weight:800;color:var(--mut);margin:18px 2px 6px;letter-spacing:.02em}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 8px;margin:8px 0}
+.step h3{font-size:15.5px;margin:10px 0 2px;display:flex;align-items:center;gap:8px}
+.step h3 .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+.step h3 .n.ok{background:var(--ok)}
+.step .hint{font-size:12.5px;color:var(--mut);margin:0 0 4px 32px}
+.tl{list-style:none;margin:6px 0 4px;padding:0}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.tl li:first-child{border-top:0}
+.tl .tm{font-weight:800;color:var(--brand);font-size:13px}
+.tl .pl{font-weight:700}
+.tl .dt{display:block;font-size:12.5px;color:var(--mut)}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.inrow label{flex:1 1 140px;display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:2px;min-width:0}
+.inrow input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0;color:var(--fg)}
+.warn{background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
+.okm{background:#dcfce7;color:#166534;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
+.sup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.sup.cur{border:2px solid var(--accent)}
+.sup .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sup .top b{font-size:16px}
+.sup .top .rg{font-size:12.5px;color:var(--mut)}
+.sup .top .tag{margin-left:auto;font-size:11.5px;font-weight:800;border-radius:8px;padding:1px 8px;background:#eef2f6;color:var(--brand)}
+.sup .top .tag.now{background:#fef3c7;color:#92400e}
+.sup .top .tag.free{background:#dcfce7;color:#166534}
+.sup p{margin:6px 0;font-size:13.5px}
+.prod{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13.5px;border-top:1px dashed var(--line);padding:6px 0}
+.prod .pr{font-weight:800;white-space:nowrap;text-align:right}
+.prod .pn{min-width:0;overflow-wrap:anywhere}
+.prod .pm{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.freeb{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 10px;font-size:13px;margin:6px 0}
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.mon div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mut)}
+.mon b{display:block;font-size:16px;color:var(--fg)}
+@media print{.main-tabs{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
  .main-tabs,.ptabs,.filter,.add,.set,.del,.noprint{display:none!important}
@@ -102,9 +149,11 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 <div class="sub">외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
-<nav class="main-tabs"><button data-main="check" class="on">✅ 체크리스트</button><button data-main="info">📘 정보</button></nav>
+<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>오늘</button><button data-main="check"><i>✅</i>할 일</button><button data-main="sup"><i>💊</i>영양제</button><button data-main="info"><i>📘</i>정보</button></nav>
 
-<section class="view" id="v-check">
+<section class="view" id="v-today"><div id="today"></div></section>
+
+<section class="view" id="v-check" hidden>
  <div class="set">
   <label>출산 예정일<input type="date" id="dueIn"></label>
   <label>첫째 생일<input type="date" id="firstIn"></label>
@@ -118,6 +167,8 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
  </div>
  <div id="plist"></div>
 </section>
+
+<section class="view" id="v-sup" hidden><div id="supv"></div></section>
 
 <section class="view" id="v-info" hidden>
 
@@ -179,6 +230,7 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"앱처럼 바꿈: 아래 탭(오늘·할 일·영양제·정보). 오늘 탭에 3단계 동선과 방문하는 날 시간표, 영양제 탭에 시기별 추천 제품·가격대."},
  {d:"2026-12-09",t:"보건소 가는 날을 병원 정기검진 날과 묶기: 오전 보건소, 오후 초음파. 바우처는 그 전에 등록해 검진비에 바로 쓰기."},
  {d:"2026-12-09",t:"임신 초기 동선 정리: 온라인·전화로 먼저 끝내고(교통비·바우처·전기요금·첫째 수당), 반차엔 보건소만."},
  {d:"2026-12-09",t:"정정: 서울 임산부 교통비는 2026.7.1부터 임신 주수 제한 폐지 → 지금 바로 신청 가능, 신청기한 출산 후 6개월."},
@@ -314,9 +366,28 @@ const HOW={
  b3:{when:"출산 후 ~ 1년 안",where:"고용24 온라인 / 고용센터",tel:[["고용노동부 상담","1350"]],bring:"주민등록등본(아기 등재)·사업소득 증빙(세금 신고 자료)",steps:["먼저 1350에 '결혼이민자 1인 사업자 출산급여 대상인지' 확인","고용24 → 고용보험 미적용자 출산급여 신청","150만 원 입금 확인"]},
  s7:{when:"출산 후 180일 안",where:"서울맘케어 / 몽땅정보통",steps:["(서울 거주면) 서울형 산후조리경비: 둘째 120만 원 바우처","산후도우미 본인부담·산후 마사지 등에 사용","출생일부터 1년 되는 달 말까지 사용"]}
 };
+/* ================= 영양제 (가격: 2026.12 온라인 검색가, 판매처·쿠폰마다 달라요) ================= */
+const SUP=[
+ {k:"fol",name:"엽산",from:0,to:12,range:"임신 확인 ~ 12주 (병원 안내 있으면 수유기까지 계속)",free:"보건소 등록하면 <b>무료</b> · 12주까지 최대 3개월분",
+  why:"아기 신경관 형성. 초기에 가장 중요",how:"하루 1알, 같은 시간. 용량은 병원 안내대로",
+  prods:[["보건소 엽산제","무료","등록 때 받기 — 보통 이걸로 충분"],["솔가 엽산 400 (100정)","약 1.4~1.5만","1정 약 150원 · 3달 넘게 먹음 (쿠팡·면세점가)"],["활성(메틸)엽산 제품","1~3만대","흡수 고민될 때. 병원에 먼저 물어보기"]]},
+ {k:"vd",name:"비타민D",from:0,to:66,range:"지금 ~ 수유 끝날 때까지",free:"",
+  why:"뼈·면역. 실내 생활 많으면 부족하기 쉬움",how:"하루 1알. 초기 혈액검사에 수치 나오면 용량은 병원 기준",
+  prods:[["종근당건강 비타민D 2000IU (90정)","약 1만","1정 약 115원 · 3개월분 (쿠팡가)"]]},
+ {k:"fe",name:"철분",from:16,to:40,range:"16주 ~ 출산 전 (출산 후는 산후검진 때 결정)",free:"보건소 <b>무료</b> · 16주부터 최대 5개월분 → <b>16주에 보건소 다시 방문</b>",
+  why:"피 양이 늘어 빈혈 오기 쉬움",how:"빈속이나 자기 전. 우유·차·칼슘과 2시간 띄우기. 변비 심하면 병원에서 제품 바꾸기",
+  prods:[["보건소 철분제","무료","5개월분 — 보통 이걸로 충분"],["솔가 젠틀아이언 25mg (90캡슐)","약 1.5~2만","속 편한 편이라 많이 씀 (11번가가)"],["약국 철분제 (볼그레·훼로바·훼마틴 등)","약국마다","병원·약사가 빈혈 수치 보고 권하는 경우"]]},
+ {k:"o3",name:"오메가3 (DHA)",from:16,to:66,range:"입덧 끝난 16주쯤 ~ 수유기",free:"",
+  why:"아기 뇌·눈 발달",how:"하루 1캡슐, 식후. 상세페이지에서 rTG 형태·DHA 함량 확인",
+  prods:[["rTG 오메가3 일반 제품 (대웅·데일리원 등, 30캡슐)","약 1.6~2.5만/월","대웅 초임계 rTG 3박스 약 4.9만"],["임산부 전용 표기 제품","약 3.5만/월","비린 맛 적게 만든 편. 비싼 대신 이름만 다른 경우도 많음"],["노르딕내추럴스 프리나탈 DHA","해외직구","미국가 180정 약 42달러 · 국내 품절 잦음"]]},
+ {k:"ca",name:"칼슘·마그네슘",from:28,to:66,range:"28주쯤 ~ 수유기 (다리에 쥐 나면 더 일찍)",free:"",
+  why:"아기 뼈 + 엄마 다리 쥐 예방",how:"철분과 2시간 띄우기 (같이 먹으면 흡수 방해). 우유·멸치 등 음식으로 먼저",
+  prods:[["임산부용 칼마디 (맘스포뮬러 등, 30일분)","약 2.9만","칼슘·마그네슘·비타민D·K2 — 비타민D 따로 먹으면 중복 확인"],["일반 칼슘앤마그네슘 (종근당 등)","3박스 약 4.9만","9개월분이라 월 5천 원대"]]}
+];
+const SUPSRC='가격 출처: 쿠팡·11번가·SSG·신라면세점 상품 페이지 검색가(2026.12) · 보건소 지원: 각 구 보건소 안내(구마다 수량 조금 다름) · 복용법은 산부인과 안내가 우선';
 /* ================= 상태 ================= */
 const KEY="baby2-v1";
-let S={due:"",first:"",done:{},custom:[],tab:"",f:"all"};
+let S={due:"",first:"",done:{},custom:[],tab:"",f:"all",visit:"",hosp:"",main:"today"};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -349,13 +420,77 @@ function periodH(p,cur){
  let its=items(p[0]);const total=its.length,dn=its.filter(i=>S.done[i.id]).length;
  if(!PRINT){if(S.f==="todo")its=its.filter(i=>!S.done[i.id]);if(S.f==="done")its=its.filter(i=>S.done[i.id]);}
  let h=`<div class="card${p[0]===cur?" cur":""}"><div class="phead"><b>${p[1]}</b><span>${p[2]} ${pRange(p)}</span><span style="margin-left:auto">${dn}/${total}</span></div>`;
- if(p[0]==="s1")h+=`<div class="route"><b>📱 집에서 온라인·전화로 먼저 (방문 X)</b><ol><li><b>서울 임산부 교통비</b> — 몽땅정보통 교육 → 신청 (엄마 휴대폰 인증)</li><li><b>국민행복카드 바우처</b> — 카드사 전화 (종이 진료비 지급 신청서면 제출 방법 문의)</li><li><b>전기요금 30% 할인</b> — 한전 123 (첫째 3년 미만)</li><li><b>첫째 수당 신청 상태</b> — 복지로 신청현황</li><li>건보료 조회(The건강보험) · 체류기간(하이코리아)</li></ol><b>🏥 그다음 하루 날 잡기 — 오전 보건소, 오후 병원 검진 (임신 12주 전, 보건소 오전 11시 전 도착)</b><ol><li>임산부 등록 · 엽산 · 배지·주차표지 · 초기 혈액·소변검사</li><li>오후엔 산부인과 정기검진(초음파) — 같은 날로 예약해 한 번에. 혈액검사 받은 건 병원에 말해 중복 피하기</li><li>준비물: 엄마 외국인등록증 · 진료비 지급 신청서 사본 · 산모수첩 · 등본(정부24 출력)</li></ol><span class="small">동주민센터는 교통비 온라인이 막힐 때만 — 그날 아침 9시에 들렀다 보건소로. 다음 방문: 16주에 보건소(철분·2차 검사, 엄마 혼자 가능)</span></div>`;
+ if(p[0]==="s1"&&!PRINT)h+=`<div class="route">동선은 <b>🏠 오늘</b> 탭에 3단계로 정리돼 있어요.</div>`;
  if(!its.length)h+=`<div class="empty">${S.f==="done"?"아직 체크한 게 없어요":"다 했어요 👏"}</div>`;
  if(p[0]==="fc"){h+=`<div class="cat">${its.map(itemH).join("")}</div>`;if(!S.first&&!PRINT)h+='<div class="empty">위에 첫째 생일을 넣으면 항목마다 날짜가 붙어요</div>'}
  else for(const c in CATS){const ci=its.filter(i=>i.cat===c);if(ci.length)h+=`<div class="cat"><h4>${CATS[c]}</h4>${ci.map(itemH).join("")}</div>`}
  h+=`<div class="add noprint"><input placeholder="직접 추가" data-st="${p[0]}">${p[0]==="fc"?"":`<select data-st="${p[0]}">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>`}<button data-addst="${p[0]}">추가</button></div></div>`;
  return h;
 }
+function findItem(id){
+ const a=ITEMS.find(x=>x[0]===id);if(a)return {id:a[0],cat:a[2],tx:a[3],note:a[4],who:a[5],add:a[6]};
+ const f=FIRST.find(x=>x[0]===id);if(f)return {id:f[0],cat:"first",tx:f[1],note:f[2],who:""};
+ return null;
+}
+function weekAt(dateStr){if(!S.due||!dateStr)return null;const due=new Date(S.due+"T00:00");return (new Date(dateStr+"T00:00")-(due-280*D))/D/7}
+function dateAtWeek(w){if(!S.due)return null;return new Date(new Date(S.due+"T00:00")-280*D+w*7*D)}
+const DAYS="일월화수목금토";
+function todayH(){
+ const w=week(),cur=curP(w);let h="";
+ if(w!=null){const wk=Math.floor(w);
+  h+=`<div class="hero"><div class="wk">${wk<=40?`임신 ${wk}주 ${Math.floor((w-wk)*7)}일<small>D-${Math.max(0,Math.ceil(280-w*7))}</small>`:`출산 후 ${Math.floor((w-40)*7)}일째`}</div>`+
+   `<div class="sub2">${(PERIODS.find(p=>p[0]===cur)||[])[1]||""}${S.first?" · 첫째 "+firstMonths()+"개월":""}</div><div class="bar"><i style="width:${Math.min(100,Math.max(0,w/40*100))}%"></i></div></div>`;
+ }else{
+  h+=`<div class="hero"><div class="wk" style="font-size:20px">예정일을 넣어주세요</div><div class="sub2">넣으면 주수·날짜·할 일을 맞춰 보여줘요 (이 기기에만 저장)</div><div class="inrow"><label style="color:#cfe0f3">출산 예정일<input type="date" id="dueIn2"></label><label style="color:#cfe0f3">첫째 생일<input type="date" id="firstIn2"></label></div></div>`;
+ }
+ if(w==null||cur==="s1"){
+  const step=(n,ids,title,hint,body)=>{const all=ids.length&&ids.every(id=>S.done[id]);return `<div class="step"><h3><span class="n${all?" ok":""}">${all?"✓":n}</span>${title}</h3>${hint?`<div class="hint">${hint}</div>`:""}${ids.map(id=>{const it=findItem(id);return it?itemH(it):""}).join("")}${body||""}</div>`};
+  h+='<div class="sec">지금 할 일 — 3단계면 끝</div>';
+  h+=step(1,["a4","a2","k13","k0","a21","a5"],"📱 폰으로 — 방문 없이","출근 전·점심시간에. 바우처는 <b>병원 가는 날 전에</b> 등록해야 그날 진료비에 바로 써요");
+  // visit day
+  const vw=weekAt(S.visit);let vb=`<div class="inrow"><label>방문하는 날<input type="date" id="visitIn" value="${S.visit||""}"></label><label>병원 예약 시간<input type="time" id="hospIn" value="${S.hosp||""}"></label></div>`;
+  if(S.visit){const d=new Date(S.visit+"T00:00");
+   vb+= vw!=null&&vw>=12?`<div class="warn">이날은 임신 ${Math.floor(vw)}주 — 엽산·초기검사는 12주 전이 좋아요. 날짜를 앞당겨 보세요</div>`:`<div class="okm">${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]})${vw!=null?` · 임신 ${Math.floor(vw)}주`:""} — 하루에 다 끝나요</div>`;}
+  const ht=S.hosp||"오후";
+  vb+=`<ul class="tl">
+<li><span class="tm">전날</span><span><span class="pl">전화 2통 + 예약</span><span class="dt">보건소: 결혼이민자 임산부 등록·초기검사 되는지, 준비물 · 병원: 보건소 혈액검사와 겹치는 검사 빼달라고 · 첫째 <b>시간제 보육 예약</b>(아이사랑 앱)</span></span></li>
+<li><span class="tm">08:50</span><span><span class="pl">첫째 시간제 보육 맡기기</span><span class="dt">자리 없으면 아빠가 데리고 다니며 밖에서 대기</span></span></li>
+<li><span class="tm">09:20</span><span><span class="pl">보건소 모자보건실</span><span class="dt">임산부 등록 · 엽산 · 배지·주차표지 · 초기 혈액·소변검사 (<b>오전 11시 전 도착</b>)</span></span></li>
+<li><span class="tm">점심</span><span><span class="pl">쉬기</span><span class="dt">1단계 남은 거 있으면 이때 폰으로</span></span></li>
+<li><span class="tm">${ht}</span><span><span class="pl">산부인과 정기검진·초음파</span><span class="dt"><b>국민행복카드로 결제</b> · 다음 검진(기형아검사) 예약</span></span></li>
+<li><span class="tm">하원</span><span><span class="pl">첫째 데리러</span><span class="dt">병원 예약은 이른 오후로 잡으면 여유</span></span></li></ul>
+<div class="freeb">🎒 <b>준비물</b>: 엄마 외국인등록증 · 국민행복카드 · 진료비 지급 신청서 사본 · 산모수첩 · 주민등록등본(정부24 출력) · 엄마 휴대폰<br><span class="small">교통비 온라인이 막혔으면 이날 아침 9시 동주민센터 먼저 → 보건소</span></div>`;
+  h+=step(2,["a3"],"🏥 하루 날 잡기 — 보건소 + 병원","오전 보건소, 오후 산부인과. 회사 하루만 빼면 끝",vb);
+  const d16=dateAtWeek(16);
+  h+=step(3,[],"💊 16주 이후 — 엄마 혼자",`${d16?`<b>${fmt(d16)}</b>부터 `:""}보건소 다시 가서 철분제 받기 + 2차 기형아검사(병원) · 이 무렵 오메가3 시작`);
+ }else{
+  const its=items(cur).filter(i=>!S.done[i.id]);
+  h+=`<div class="sec">지금 할 일 — ${(PERIODS.find(p=>p[0]===cur)||[])[1]}</div><div class="step">${its.length?its.slice(0,6).map(itemH).join(""):'<div class="empty">이 시기 할 일 다 했어요 👏</div>'}${its.length>6?`<div class="small" style="padding:6px 0">외 ${its.length-6}개는 ✅ 할 일 탭에</div>`:""}</div>`;
+ }
+ // supplements now
+ const nowS=w==null?[]:SUP.filter(x=>w>=x.from&&w<x.to+1);
+ if(nowS.length)h+=`<div class="sec">지금 먹을 영양제</div><div class="step" style="padding:10px 14px">${nowS.map(x=>`<b>${x.name}</b>${x.free?' <span class="who g">보건소 무료</span>':""}`).join(" · ")}<div class="small" style="margin-top:4px">추천 제품·가격은 💊 영양제 탭</div></div>`;
+ // first child urgent
+ if(S.first){const shown=(w==null||cur==="s1")?["k0","k13"]:[];const fi=items("fc").filter(i=>!S.done[i.id]&&!shown.includes(i.id)&&(i.st==="now"||i.st==="late")).slice(0,4);
+  if(fi.length)h+=`<div class="sec">첫째 — 지금 챙길 것</div><div class="step">${fi.map(itemH).join("")}</div>`;}
+ return h;
+}
+function firstMonths(){const b=new Date(S.first+"T00:00"),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return m}
+function supH(){
+ const w=week();let h='<div class="sec" style="margin-top:10px">시기별 영양제 — 무료부터 챙기고, 사는 건 1~2개만</div>';
+ h+=`<div class="freeb">🆓 <b>보건소 무료</b>: 엽산(임신 확인~12주) → 철분(16주~ 최대 5개월분). 이 둘은 사지 말고 받기</div>`;
+ h+=`<div class="mon"><div>~15주<b>월 약 3~4천원</b>비타민D만 사면 됨</div><div>16~27주<b>월 약 2~4만원</b>+ 오메가3</div><div>28주~수유기<b>월 약 2.5~7만원</b>+ 칼마디</div></div>`;
+ for(const x of SUP){
+  const isNow=w!=null&&w>=x.from&&w<x.to+1,past=w!=null&&w>=x.to+1;
+  let dr="";if(S.due){const a=dateAtWeek(x.from),b=x.to>=66?null:dateAtWeek(x.to+1);dr=` · ${x.from?fmt(a):"지금"}~${b?fmt(new Date(b-D)):""}`}
+  h+=`<div class="sup${isNow?" cur":""}"><div class="top"><b>${x.name}</b><span class="rg">${x.range}${dr}</span><span class="tag${isNow?" now":x.free?" free":""}">${isNow?"지금 먹기":past?"끝":x.free?"무료 있음":"나중에"}</span></div>`+
+   `${x.free?`<div class="freeb">${x.free}</div>`:""}<p><b>왜</b> ${x.why}<br><b>어떻게</b> ${x.how}</p>`+
+   x.prods.map(p=>`<div class="prod"><span class="pn">${p[0]}</span><span class="pr">${p[1]}</span><span class="pm">${p[2]}</span></div>`).join("")+`</div>`;
+ }
+ h+=`<div class="box blue small"><b>같이 먹으면 안 좋은 것</b>: 철분 ↔ 칼슘·우유·녹차·커피 (2시간 띄우기) · 임산부 종합비타민을 먹으면 엽산·비타민D가 이미 들어있어 따로 살 필요 없을 수 있음 — 성분표 확인<br><b>첫째(두 돌 전후)</b>는 따로 영양제보다 소아과 영유아검진 때 물어보기</div><p class="small">${SUPSRC}</p>`;
+ return h;
+}
+function showMain(m){S.main=m;document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===m));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m)}
 function render(){
  const w=week(),cur=curP(w);
  const t=[];
@@ -369,11 +504,17 @@ function render(){
  $("#sum").textContent=`전체 ${dn}/${all} 완료`;
  $("#plist").innerHTML=PRINT?PERIODS.map(p=>periodH(p,cur)).join(""):periodH(PERIODS.find(p=>p[0]===S.tab)||PERIODS[0],cur);
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
+ $("#today").innerHTML=todayH();$("#supv").innerHTML=supH();
 }
-document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
+document.addEventListener("change",e=>{
+ const tid=e.target.id;
+ if(tid==="visitIn"){S.visit=e.target.value;save();render();return}
+ if(tid==="hospIn"){S.hosp=e.target.value;save();render();return}
+ if(tid==="dueIn2"){S.due=e.target.value;S.tab="";$("#dueIn").value=S.due;save();render();return}
+ if(tid==="firstIn2"){S.first=e.target.value;$("#firstIn").value=S.first;save();render();return}const id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
- if(t.dataset.main){document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b===t));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+t.dataset.main);scrollTo(0,0)}
+ if(t.dataset.main){showMain(t.dataset.main);save();scrollTo(0,0)}
  if(t.dataset.p){S.tab=t.dataset.p;save();render()}
  if(t.dataset.f){S.f=t.dataset.f;save();render()}
  if(t.dataset.addst){const st=t.dataset.addst,inp=document.querySelector(`.add input[data-st="${st}"]`),sel=document.querySelector(`.add select[data-st="${st}"]`);const v=inp.value.trim();if(!v)return;S.custom.push({id:"u"+Date.now(),st,cat:sel?sel.value:"first",tx:v.replace(/[<>]/g,""),note:"",who:"",mine:1});save();render()}
@@ -385,6 +526,7 @@ $("#firstIn").addEventListener("change",e=>{S.first=e.target.value;save();render
 $("#expBtn").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#code").value=code;$("#code").select();(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$("#syncMsg").textContent="복사했어요",()=>$("#syncMsg").textContent="위 코드를 길게 눌러 복사하세요")};
 $("#impBtn").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#code").value.trim()))));S={due:"",first:"",done:{},custom:[],tab:"",f:"all",...o};save();$("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";render();$("#syncMsg").textContent="불러왔어요"}catch(e){$("#syncMsg").textContent="코드가 올바르지 않아요"}};
 if(PRINT)document.querySelectorAll("details").forEach(d=>d.open=true);
+if(!PRINT)showMain(S.main||"today");
 window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
 render();
 </script>
