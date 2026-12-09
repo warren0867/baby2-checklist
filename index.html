@@ -3,6 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="둘째 맞이">
+<meta name="theme-color" content="#1f4e79">
 <title>둘째 맞이 체크리스트</title>
 <style>
 :root{--bg:#f6f4f0;--card:#fff;--fg:#1f2328;--mut:#6b6f76;--line:#e4e0d8;--brand:#1f4e79;--accent:#d9822b;--ok:#2f855a;--mom:#be185d;--dad:#1d4ed8;--soft:#fff6ec}
@@ -10,7 +16,7 @@
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:0 max(14px,env(safe-area-inset-left)) 70px}
 .wrap{max-width:760px;margin:0 auto;min-width:0}
-header{padding:16px 0 4px}
+header{padding:calc(16px + env(safe-area-inset-top)) 0 4px}
 h1{font-size:21px;margin:0}
 .sub{color:var(--mut);font-size:12.5px}
 .main-tabs{display:flex;margin:12px 0 8px;background:#e9e5de;border-radius:12px;padding:4px;position:sticky;top:0;z-index:6}
