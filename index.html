@@ -18,6 +18,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,
 .wrap{max-width:760px;margin:0 auto;min-width:0}
 header{padding:calc(16px + env(safe-area-inset-top)) 0 4px}
 h1{font-size:21px;margin:0}
+.hrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rl{font:inherit;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.rl.new{background:#fff3e0;border-color:#d9822b;color:#c2410c}
 .sub{color:var(--mut);font-size:12.5px}
 .main-tabs{display:flex;margin:12px 0 8px;background:#e9e5de;border-radius:12px;padding:4px;position:sticky;top:0;z-index:6}
 .main-tabs button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:9px;border-radius:9px;cursor:pointer;color:var(--mut)}
@@ -265,7 +268,7 @@ header.mini{display:none}
 </style>
 </head><body><div class="wrap">
 <header>
-<h1>우리집 나라지원 체크</h1>
+<div class="hrow"><h1>우리집 나라지원 체크</h1><button id="reloadBtn" class="rl noprint" aria-label="새로고침">🔄 새로고침</button></div>
 <div class="sub">출산·육아·주거·세금·다문화 · 외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
@@ -494,6 +497,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
+const APPV="2026-12-09c";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
@@ -882,6 +886,12 @@ document.addEventListener("click",e=>{
  if(t.dataset.addst){const st=t.dataset.addst,inp=document.querySelector(`.add input[data-st="${st}"]`),sel=document.querySelector(`.add select[data-st="${st}"]`);const v=inp.value.trim();if(!v)return;S.custom.push({id:"u"+Date.now(),st,cat:sel?sel.value:"first",tx:v.replace(/[<>]/g,""),note:"",who:"",mine:1});save();render()}
  if(t.dataset.del){e.preventDefault();S.custom=S.custom.filter(i=>i.id!==t.dataset.del);delete S.done[t.dataset.del];save();render()}
 });
+// 새로고침: 캐시 무시하고 최신 버전 받아서 다시 열기 (주소는 그대로)
+async function freshHtml(){const r=await fetch(location.pathname,{cache:"no-store"});return r.ok?r.text():null}
+document.getElementById("reloadBtn").addEventListener("click",async e=>{e.target.textContent="⏳ 받는 중";
+ try{await fetch(location.pathname,{cache:"reload"})}catch(_){}location.reload()});
+async function checkNew(){try{const t=await freshHtml();if(!t)return;const m=t.match(/const APPV="([^"]+)"/);if(m&&m[1]!==APPV){const b=document.getElementById("reloadBtn");b.classList.add("new");b.textContent="🔄 새 버전 있어요"}}catch(_){}}
+if(!PRINT&&location.protocol.startsWith("http")){setTimeout(checkNew,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkNew()})}
 $("#dueIn").value=S.due||"";$("#firstIn").value=S.first||"";
 $("#dueIn").addEventListener("change",e=>{S.due=e.target.value;S.tab="";save();render()});
 $("#firstIn").addEventListener("change",e=>{if(e.target.value&&!validDate(e.target.value)){toast("날짜를 확인해 주세요");return}S.first=e.target.value;save();render()});
