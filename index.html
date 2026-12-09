@@ -134,6 +134,17 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .plr.late .pd,.plr.late .pd i{color:#b91c1c}.plr.now .pd i{color:#c2410c}
 .plr.done .tx{text-decoration:line-through;color:var(--mut)}
 .step details.how{margin:-4px 0 6px 28px}
+.plbig{font-size:15px;font-weight:800;margin:16px 2px 6px}
+details.chap{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+details.chap.cur{border:2px solid #d9822b}
+details.chap>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:11px 14px}
+details.chap>summary::-webkit-details-marker{display:none}
+details.chap>summary::after{content:"▸";margin-left:auto;color:var(--mut)}
+details.chap[open]>summary::after{content:"▾"}
+details.chap>summary span{font-size:12.5px;color:var(--mut)}
+details.chap>summary em{font-style:normal;font-size:12px;font-weight:800;color:var(--brand)}
+details.chap.cur>summary em{color:#c2410c}
+details.chap .step{border:0;margin:0;border-top:1px solid var(--line);border-radius:0}
 .plh{font-size:13px;font-weight:800;margin:12px 2px 2px;color:var(--mut)}
 .warn{background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
 .okm{background:#dcfce7;color:#166534;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
@@ -372,6 +383,7 @@ header.mini{display:none}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"언제 뭐 하나를 시기별 챕터로: 출산 전(초기·중기·후기·막달) / 출산 후(첫 달·2~6개월), 지금 시기는 펼쳐서 표시."},
  {d:"2026-12-09",t:"언제 뭐 하나에 항목별 신청 방법(준비물·단계·전화·공고 링크) 추가 — 소상공인 아이돌봄·첫째 돌봄 사전신청 공고 기준."},
  {d:"2026-12-09",t:"📅 언제 뭐 하나 추가: 신청 마감·검사·영양제 시작일을 날짜순으로 — 홈에 다가오는 마감 3개."},
  {d:"2026-12-09",t:"영양제 추천 보강: 오메가3 노르딕 프리네이탈 DHA, 철분 솔가 젠틀아이언 180캡슐 — 성분·가격 쿠팡 기준."},
@@ -497,7 +509,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
-const APPV="2026-12-09c";
+const APPV="2026-12-09d";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
@@ -728,20 +740,31 @@ function planDate(x){if(x==null)return null;if(typeof x==="number")return dateAt
 function planList(){const t0=new Date();t0.setHours(0,0,0,0);
  return PLAN.map(([id,tx,a,b])=>{const s=planDate(a),e=planDate(b);if(!s&&!e)return null;
   const done=!!S.done[id],st=done?"done":e&&e<t0?"late":s&&s>t0?"soon":"now";
-  return {id,tx,s,e,st,k:(e||s).getTime(),left:e?Math.round((e-t0)/D):null,til:s?Math.round((s-t0)/D):null}}).filter(Boolean).sort((x,y)=>x.k-y.k)}
+  return {raw:[id,tx,a,b],id,tx,s,e,st,k:(e||s).getTime(),left:e?Math.round((e-t0)/D):null,til:s?Math.round((s-t0)/D):null}}).filter(Boolean).sort((x,y)=>x.k-y.k)}
 const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
 function planRow(p,full){const dl=p.s&&p.e?`${md(p.s)}~${md(p.e)}`:p.e?`~${md(p.e)}까지`:`${md(p.s)}부터`;
  const sub=p.st==="late"?"지났어요":p.st==="now"?(p.left!=null?(p.left===0?"오늘까지":`D-${p.left}`):"지금"):p.st==="soon"?`${p.til}일 후`:"";
  return `<label class="plr ${p.st}"><input type="checkbox" data-id="${p.id}"${p.st==="done"?" checked":""}><span class="pd">${dl}<i>${sub}</i></span><span class="tx">${p.tx}</span></label>${full?howBox(p.id,"신청·준비 방법 보기"):""}`}
 function planH(){
  if(!S.due)return '<div class="empty">홈에서 예정일을 넣으면 날짜가 계산돼요</div>';
- const L=planList(),late=L.filter(p=>p.st==="late"),now=L.filter(p=>p.st==="now").sort((x,y)=>(x.e?x.e.getTime():9e15)-(y.e?y.e.getTime():9e15)),soon=L.filter(p=>p.st==="soon").sort((x,y)=>(x.s||x.e)-(y.s||y.e)),done=L.filter(p=>p.st==="done");
- let h='<div class="hint" style="margin:4px 2px 8px">예정일·출산일 기준으로 계산한 날짜예요. 검진 날짜는 병원 예약이 우선 · 체크하면 할 일 목록에도 같이 체크돼요</div>';
- if(late.length)h+=`<div class="plh" style="color:#b91c1c">⚠️ 날짜 지난 것 ${late.length}</div><div class="step">${late.map(p=>planRow(p,1)).join("")}</div>`;
- h+=`<div class="plh">🔥 지금 할 것 ${now.length}</div><div class="step">${now.length?now.map(p=>planRow(p,1)).join(""):'<div class="empty">지금 마감인 건 없어요</div>'}</div>`;
- let lastM="";const parts=[];soon.forEach(p=>{const d=p.s||p.e,m=`${d.getFullYear()}.${d.getMonth()+1}월`;if(m!==lastM){parts.push(`</div><div class="plh">📆 ${m}</div><div class="step">`);lastM=m}parts.push(planRow(p,1))});
- if(soon.length)h+=`<div>${parts.join("").replace(/^<\/div>/,"")}</div></div>`;
- if(done.length)h+=`<details style="margin-top:10px"><summary class="plh" style="display:list-item">✅ 끝낸 것 ${done.length}</summary><div class="step">${done.map(p=>planRow(p,1)).join("")}</div></details>`;
+ const L=planList(),cw=week();
+ const chap=p=>{const a=p.raw[2]!=null?p.raw[2]:p.raw[3];
+  if(typeof a==="string"&&a[0]==="p")return (+a.slice(1))<=35?"s5":"s6";
+  const w=typeof a==="number"?a:weekAt(a);return w<13?"s1":w<28?"s2":w<37?"s3":"s4"};
+ const late=L.filter(p=>p.st==="late").length;
+ let h='<div class="hint" style="margin:4px 2px 8px">예정일·출산일 기준 날짜예요. 검진은 병원 예약이 우선 · 체크하면 할 일 목록에도 같이 체크돼요</div>';
+ if(late)h+=`<div class="warn">⚠️ 날짜 지난 것 ${late}개 — 빨간 날짜를 확인하세요</div>`;
+ let part="";
+ PERIODS.filter(x=>x[0]!=="fc").forEach(P=>{
+  const its=L.filter(p=>chap(p)===P[0]).sort((x,y)=>(x.e?+x.e:9e15)-(y.e?+y.e:9e15)||(x.s||0)-(y.s||0));if(!its.length)return;
+  const pp=P[3]>40?"after":"before";
+  if(pp!==part){part=pp;h+=`<div class="plbig">${pp==="before"?"🤰 출산 전":"👶 출산 후"}</div>`}
+  const isCur=cw!=null&&cw>=P[3]&&cw<P[4]+1;
+  const left=its.filter(p=>p.st!=="done").length;
+  let rng="";if(pp==="before"){const a=dateAtWeek(P[3]),b=dateAtWeek(P[4]+1);if(a&&b)rng=`${md(a)}~${md(new Date(b-D))}`}
+  else{const b=S.born&&validDate(S.born)?S.born:S.due,base=new Date(b+"T00:00"),a=new Date(+base+(P[0]==="s5"?0:36)*D),e=new Date(+base+(P[0]==="s5"?35:183)*D);rng=`${md(a)}~${md(e)}`}
+  h+=`<details class="chap${isCur?" cur":""}"${isCur||PRINT||(late&&its.some(p=>p.st==="late"))?" open":""}><summary><b>${P[1]}</b><span>${P[2]} · ${rng}</span><em>${isCur?"지금 · ":""}${left?`남은 것 ${left}`:"다 함 ✓"}</em></summary><div class="step">${its.map(p=>planRow(p,1)).join("")}</div></details>`;
+ });
  return h}
 const SUBS={plan:["📅 언제 뭐 하나",planH],phone:["📱 폰으로 할 일",phoneH],visit:["🏥 방문하는 날",visitH],first:["🧒 첫째 챙기기",firstH]};
 function nextTodo(cur){
