@@ -44,6 +44,19 @@ h1{font-size:21px;margin:0}
 .tx{flex:1;min-width:0;overflow-wrap:anywhere}
 .it.done .tx{color:var(--mut)}
 .it.done .tx>.main{text-decoration:line-through}
+.itw{border-top:1px dashed var(--line)}
+.cat h4+.itw,.cat>.itw:first-child{border-top:0}
+.itw .it{border-top:0}
+details.how{margin:-2px 0 8px 30px;font-size:13px}
+details.how>summary{cursor:pointer;color:var(--brand);font-weight:700;font-size:12.5px;list-style:none}
+details.how>summary::-webkit-details-marker{display:none}
+details.how>summary::before{content:"▸ "}
+details.how[open]>summary::before{content:"▾ "}
+.howb{background:#f8f6f2;border-radius:10px;padding:8px 10px;margin-top:4px}
+.howb ol{margin:4px 0 4px 18px;padding:0}.howb li{margin:2px 0}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:2px 0 4px}
+.meta dt{color:var(--mut)}.meta dd{margin:0}
+.tel{display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border:1px solid #b9d3ee;border-radius:12px;background:#eef5fc;color:var(--brand);text-decoration:none;font-weight:700;font-size:12.5px}
 .note{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
 .when{display:inline-block;font-size:11px;border-radius:6px;padding:0 5px;margin-left:4px;background:#eef2f6;color:var(--brand);font-weight:700}
 .when.late{background:#fee2e2;color:#991b1b}.when.now{background:#fef3c7;color:#92400e}
@@ -164,6 +177,7 @@ footer{color:var(--mut);font-size:12px;margin-top:20px}
 /* ================= 내용 데이터: 업데이트는 여기만 ================= */
 const ASOF="2026-12-09";
 const LOG=[
+ {d:"2026-12-09",t:"주요 항목에 단계별 방법·시기·장소·준비물·전화번호 추가. 서울 거주 시 임산부 교통비(둘째 80만)·산후조리경비(둘째 120만) 추가."},
  {d:"2026-12-09",t:"체크리스트/정보 탭 분리, 시기별 탭·안 한 것/한 것 보기 추가. 첫째 탭(생일 기준 날짜 계산) 추가."},
  {d:"2026-12-09",t:"사업자·프리랜서 엄마 → 고용보험 미적용자 출산급여 150만 원. 법인 대표 아빠 → 고용보험 급여 없음. 산후도우미 혼합 기준(직장+지역) 추가."},
  {d:"2026-12-09",t:"2026년 이전 출생 아동은 2027 아동기본수당 대상 아님(기존 아동수당 월 10만 유지)."},
@@ -189,7 +203,7 @@ const ITEMS=[
  ["a1","s1","apply","<b>임신확인서</b> 받기 + 국민행복카드 <b>바우처 전자송부</b> 요청","다니는 산부인과","m"],
  ["a2","s1","apply","<b>국민행복카드 바우처 새로 신청</b> (100만 원)","카드는 그대로, 바우처만 임신마다 새로. 카드사 앱/콜센터 → 안 되면 건보공단 지사","m"],
  ["a3","s1","apply","<b>보건소 임산부 등록</b>","외국인등록증·임신확인서. 방문 전 전화로 결혼이민자 등록 확인","m"],
- ["a4","s1","apply","사는 <b>시·구 임신·출산 지원</b> 확인","교통비·산후조리비·출산축하금. 원스톱 안 되니 개별 신청",""],
+ ["a4","s1","apply","사는 <b>시·구 임신·출산 지원</b> 신청 (서울: 임산부 교통비 둘째 80만)","12주부터 신청. 원스톱 안 되니 개별 신청","m","2026-12-09"],
  ["a5","s1","apply","엄마 <b>체류기간 만료일</b> 확인","출산 전후와 갱신일 겹치면 미리 연장 (하이코리아)","m"],
  ["a21","s1","biz","<b>건보공단</b>에서 가구 건강보험료 합산 확인","여러 곳 급여는 합산, 지역가입·피부양자 여부 → 산후도우미 기준 넘는지","d","2026-12-09"],
  ["b1","s1","biz","(사업자면) 엄마 <b>소득활동 기록</b> 유지","미적용자 출산급여 요건: 출산 전 18개월 중 3개월 이상 + 출산일에도 소득활동","m","2026-12-09"],
@@ -231,6 +245,7 @@ const ITEMS=[
  ["a17","s5","apply","지자체 출산지원금·다자녀 혜택","둘째부터 다자녀로 보는 곳 많음",""],
  ["a18","s5","apply","산후도우미 아직이면 <b>출산 후 60일</b> 안에","","d"],
  ["b3","s5","biz","(사업자·프리랜서면) 엄마 <b>고용보험 미적용자 출산급여</b> 150만 원 신청","고용24, 출산일부터 1년 안. 소득 증빙(세금 신고 자료) 준비","m","2026-12-09"],
+ ["s7","s5","apply","(서울 거주면) <b>서울형 산후조리경비</b> 둘째 120만 원","출산 후 180일 안 신청","","2026-12-09"],
  ["c12","s5","check","신생아 선천성 대사이상·청각 선별검사","출산 병원",""],
  ["c13","s5","check","<b>BCG</b>(4주 안) · <b>B형간염 2차</b>(1개월)","",""],
  ["c14","s5","check","<b>영유아 건강검진 1차</b> (생후 14~35일)","무료",""],
@@ -261,6 +276,26 @@ const FIRST=[
  ["k12","동생 태어난 뒤 <b>어린이집·보육 시간</b> 다시 정하기","시간제·종일반, 등하원 사람",0,108]
 ];
 
+
+// 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
+const HOW={
+ a1:{when:"임신 확인 직후 (다음 진료 때)",where:"다니는 산부인과",bring:"엄마 외국인등록증",steps:["접수할 때 '임신확인서 2장 주세요' 요청 (보건소·교통비 신청용)","'국민행복카드 임신·출산 진료비 신청서 전자 송부해주세요' 라고 말하기","산모수첩 받기 (보건소 등록 때 필요)"]},
+ a2:{when:"임신확인서 받은 당일~",where:"전화 또는 카드사 앱 (방문 필요 없음)",bring:"엄마 휴대폰(본인 명의)·국민행복카드",tel:[["BC","1899-4651"],["삼성","1566-3336"],["신한","1544-8868"],["KB국민","1599-7900"],["롯데","1899-4282"],["현대","1577-6000"],["전자바우처센터","1566-3232"]],steps:["엄마 국민행복카드 뒷면에서 카드사 확인","해당 카드사에 전화 → '임신·출산 진료비 바우처 신청' (병원 전자 송부 후라면 바로 됨)","엄마 본인 확인 단계는 엄마가 직접 답하기 — 아빠는 옆에서 도와주기","안 되면 건강보험공단(1577-1000)에 외국인 신청 방법 문의 → 공단 지사 방문(외국인등록사실증명 지참)","확인: 카드사 앱 바우처 잔액 100만 원 들어왔는지"]},
+ a3:{when:"임신 12주 전에 (엽산·초기검사가 12주까지)",where:"주소지 보건소 모자보건실",bring:"엄마 외국인등록증·임신확인서·산모수첩·주민등록등본(주소 확인용)",steps:["가기 전 보건소에 전화: '외국인 결혼이민자 임산부 등록·초기검사 되나요? 준비물은요?'","보건소 모자보건실에서 임산부 등록","엽산제(12주까지 최대 3개월분) 받기","임산부 배지·주차 표지 받기","초기 산전검사(혈액·소변) — 검사 시간 확인(오전 마감이 이른 곳 많음)"]},
+ a4:{when:"임신 12주 이후 ~ 출산 후 3개월",where:"온라인 (서울맘케어·몽땅정보통) 또는 동주민센터",bring:"임신확인서·외국인등록사실증명(결혼이민자)·엄마 본인 명의 휴대폰·엄마 명의 카드",tel:[["서울 교통비 문의","02-2133-5333"],["정부24","1588-2188"]],steps:["(서울 거주면) 서울 임산부 교통비: 둘째 80만 원 포인트 — 신청 전 서울 3개월 이상 거주","서울맘케어에서 온라인 교육 먼저 이수","온라인 신청 시 엄마 본인 명의 휴대폰 인증 필요 → 막히면 동주민센터 방문","다른 지역이면 시·구청 홈페이지 '임신·출산 지원' 메뉴 확인"]},
+ a5:{when:"지금",where:"하이코리아 앱/홈페이지",tel:[["출입국 외국인콜센터","1345"]],steps:["외국인등록증 뒷면 또는 하이코리아에서 체류 만료일 확인","만료가 출산 전후면 미리 연장 예약 (만료 4개월 전부터 가능한지 1345에 확인)"]},
+ a21:{when:"지금",where:"The건강보험 앱 / 전화",tel:[["건강보험공단","1577-1000"]],steps:["앱에서 '보험료 조회' → 가족 각자 월 건강보험료(장기요양 제외) 확인","여러 곳에서 급여 받으면 모두 더하기","엄마가 지역가입자인지 아빠 피부양자인지 확인","4인 직장 360,410원 / 혼합 374,300원과 비교 (2026 기준)"]},
+ b1:{when:"지금부터 출산일까지",where:"-",steps:["매출·세금 신고 자료 보관 (출산급여 소득 증빙)","출산일에도 사업자 유지 (폐업하면 요건 불충족)"]},
+ d5:{when:"지금 (연말정산·종소세 전)",where:"담당 세무사",steps:["회사 출산지원금 비과세 제외(지배주주·친족) 확인","자녀세액공제·산후조리원비 의료비 공제 적용 확인"]},
+ n1:{when:"임신 확인 ~ 12주",where:"보건소 (주소지 상관없이 받을 수 있음)",steps:["보건소 등록 때 엽산제 받기","매일 같은 시간에 1알","철분은 16주부터 — 보건소에 다시 가서 받기 (분만 전까지)"]},
+ a7:{when:"임신 중기 (출산 3~4개월 전 준비 시작)",where:"본국 한국 대사관·영사관",tel:[["출입국 외국인콜센터","1345"]],steps:["1345에 F-1-5(결혼이민자 부모 방문) 필요 서류 문의","한국에서 초청장·가족관계증명서·임신확인서 등 준비해 보내기","부모님이 공관에 비자 신청 → 발급 후 항공권"]},
+ a8:{when:"임신 중기",where:"주소지 가족센터",tel:[["다누리콜센터(다국어)","1577-1366"]],steps:["1577-1366에 주소지 가족센터 연락처 문의","등록 후 병원 통역·출산 교육·방문 부모교육 신청"]},
+ a10:{when:"출산 예정일 40일 전 ~ 출산 후 60일",where:"복지로 온라인 / 보건소",tel:[["보건복지상담","129"]],steps:["먼저 보건소에 건보료 기준 넘는지 확인","복지로 → 서비스 신청 → 산모·신생아 건강관리 (아빠 명의로 시도)","기준 넘으면 자비(라형) 이용 또는 지자체 예외 지원 문의","제공기관(도우미 업체) 골라 예약"]},
+ a14:{when:"출생 후 1개월 안",where:"병원(온라인 출생신고 가능 시) 또는 동주민센터",bring:"출생증명서(병원)·아빠 신분증·엄마 외국인등록번호",steps:["병원에 '온라인 출생신고 되나요?' 확인","안 되면 아빠가 동주민센터 방문 (15분 내외)","같은 자리에서 행복출산 신청까지"]},
+ a15:{when:"출생신고 직후 (60일 안)",where:"정부24 또는 동주민센터",tel:[["정부24","1588-2188"]],steps:["정부24 로그인(아빠) → 원스톱 서비스 → 행복출산","아이맞이지원금/첫만남이용권·부모급여·아동수당·지자체 지원 모두 체크","입금 계좌는 아빠 또는 엄마 명의로 지정"]},
+ b3:{when:"출산 후 ~ 1년 안",where:"고용24 온라인 / 고용센터",tel:[["고용노동부 상담","1350"]],bring:"주민등록등본(아기 등재)·사업소득 증빙(세금 신고 자료)",steps:["먼저 1350에 '결혼이민자 1인 사업자 출산급여 대상인지' 확인","고용24 → 고용보험 미적용자 출산급여 신청","150만 원 입금 확인"]},
+ s7:{when:"출산 후 180일 안",where:"서울맘케어 / 몽땅정보통",steps:["(서울 거주면) 서울형 산후조리경비: 둘째 120만 원 바우처","산후도우미 본인부담·산후 마사지 등에 사용","출생일부터 1년 되는 달 말까지 사용"]}
+};
 /* ================= 상태 ================= */
 const KEY="baby2-v1";
 let S={due:"",first:"",done:{},custom:[],tab:"",f:"all"};
@@ -288,7 +323,9 @@ function itemH(i){
  const wh=i.who==="m"?'<span class="who m">엄마</span>':i.who==="d"?'<span class="who d">아빠</span>':"";
  const nw=i.add&&(Date.now()-new Date(i.add))<14*D?'<span class="new">NEW</span>':"";
  const wn=i.when?`<span class="when ${i.st||""}">${i.st==="now"?"지금 ":i.st==="late"?"지남 ":""}${i.when}</span>`:"";
- return `<label class="it${S.done[i.id]?" done":""}"><input type="checkbox" data-id="${i.id}" ${S.done[i.id]?"checked":""}><span class="tx"><span class="main">${i.tx}</span>${wh}${nw}${wn}${i.note?`<span class="note">${i.note}</span>`:""}</span>${i.mine?`<button class="del" data-del="${i.id}">✕</button>`:""}</label>`;
+ const hw=HOW[i.id];let hh="";
+ if(hw){hh=`<details class="how"${PRINT?" open":""}><summary>어떻게 · 어디서 · 전화</summary><div class="howb"><dl class="meta">${hw.when?`<dt>⏰ 시기</dt><dd>${hw.when}</dd>`:""}${hw.where?`<dt>📍 장소</dt><dd>${hw.where}</dd>`:""}${hw.bring?`<dt>🎒 준비물</dt><dd>${hw.bring}</dd>`:""}</dl>${hw.steps?`<ol>${hw.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`:""}${hw.tel?hw.tel.map(t=>`<a class="tel" href="tel:${t[1]}">📞 ${t[0]} ${t[1]}</a>`).join(""):""}</div></details>`}
+ return `<div class="itw"><label class="it${S.done[i.id]?" done":""}"><input type="checkbox" data-id="${i.id}" ${S.done[i.id]?"checked":""}><span class="tx"><span class="main">${i.tx}</span>${wh}${nw}${wn}${i.note?`<span class="note">${i.note}</span>`:""}</span>${i.mine?`<button class="del" data-del="${i.id}">✕</button>`:""}</label>${hh}</div>`;
 }
 function periodH(p,cur){
  let its=items(p[0]);const total=its.length,dn=its.filter(i=>S.done[i.id]).length;
