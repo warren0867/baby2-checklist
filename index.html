@@ -104,6 +104,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .main-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;padding:5px 2px;border-radius:10px}
 .main-tabs button i{font-style:normal;font-size:21px;line-height:1.1}
 .main-tabs button.on{background:#eef2f6;color:var(--brand);box-shadow:none}
+@media screen and (min-width:800px) and (display-mode:browser){
+ .main-tabs{width:480px;right:0;left:0;margin-inline:auto;padding-inline:6px}
+ .main-tabs button{font-size:13px;padding-block:7px}
+}
 .hero{background:var(--brand);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0}
 .hero .wk{font-size:30px;font-weight:800;line-height:1.1}
 .hero .wk small{font-size:15px;font-weight:600;opacity:.85;margin-left:6px}
@@ -272,61 +276,6 @@ header.mini{display:none}
 .pg details>summary{font-size:12.5px;color:var(--brand);font-weight:700;cursor:pointer;list-style:none}
 .pg details>summary::-webkit-details-marker{display:none}
 .pg details>summary::before{content:"▸ "}.pg details[open]>summary::before{content:"▾ "}
-.web-detail,.web-detail-button{display:none}
-@media screen and (min-width:1000px){
- html[data-web-layout],html[data-web-layout] body{overflow-x:clip}
- html[data-web-layout] body{--bg:#f4f6f3;--fg:#1a2921;--mut:#526259;--line:#dce4dd;--brand:#1d5943;padding:24px 24px 48px}
- html[data-web-layout] .wrap{
-  display:grid;grid-template-columns:clamp(152px,15vw,204px) minmax(0,1fr) clamp(248px,24vw,304px);
-  grid-template-areas:"menu head head" "menu main detail" "menu foot foot";
-  gap:18px 22px;align-items:start;max-width:1360px;margin:0 auto;
- }
- html[data-web-layout] .wrap>header{
-  grid-area:head;display:block;padding:18px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;
- }
- html[data-web-layout] h1{font-size:25px;letter-spacing:-.035em}
- html[data-web-layout] header .sub{margin-top:3px}
- html[data-web-layout] .main-tabs{
-  grid-area:menu;position:sticky;top:24px;right:auto;bottom:auto;left:auto;display:grid;gap:5px;
-  padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;
- }
- html[data-web-layout] .main-tabs button{
-  flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;text-align:left;font-size:14px;
- }
- html[data-web-layout] .main-tabs button i{width:22px;text-align:center;font-size:18px}
- html[data-web-layout] .main-tabs button.on{background:#e4efe7;color:#144b36;box-shadow:none}
- html[data-web-layout] .main-tabs button:hover,html[data-web-layout] .web-detail-button:hover{background:#edf3ee;color:var(--brand)}
- html[data-web-layout] .wrap>.view{grid-area:main;min-width:0}
- html[data-web-layout]:not([data-web-panel]) .wrap>.view{grid-column:main / detail-end;max-width:950px;width:100%}
- html[data-web-layout] .wrap>footer{grid-area:foot}
- html[data-web-layout] .hero{margin-top:0;padding:22px;background:linear-gradient(120deg,#164e38,#28624d)}
- html[data-web-layout] .hero .wk{font-size:32px}
- html[data-web-layout] .dash,html[data-web-layout] .card,html[data-web-layout] .pg{padding-inline:18px}
- html[data-web-layout] #today .dash{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
- html[data-web-layout] #today .dash>:not(.dl,.web-detail-button){grid-column:1/-1}
- html[data-web-layout] #today .dl{grid-column:1}
- html[data-web-layout] #today .dl.first{margin-right:0}
- html[data-web-layout] #v-check .itw:has(>.web-detail-button){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
- html[data-web-layout] #v-check .itw:has(>.web-detail-button)>details.how,
- html[data-web-layout] #v-gov .pg:has(.web-detail-button)>details{display:none}
- html[data-web-layout] .web-detail-button{
-  display:block;align-self:center;white-space:nowrap;background:#fff;color:var(--brand);border:1px solid var(--line);
-  border-radius:9px;padding:6px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
- }
- html[data-web-layout] .web-detail-button[aria-pressed=true]{background:#e4efe7;border-color:#a1bdab;color:#144b36}
- html[data-web-layout] :is(.main-tabs button,.web-detail-button):focus-visible{outline:2px solid var(--brand);outline-offset:3px}
- html[data-web-layout] .web-detail:not([hidden]){
-  display:block;grid-area:detail;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;
-  padding:18px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;
- }
- html[data-web-layout] .web-detail-label{margin:0 0 5px;color:var(--brand);font-size:12px;font-weight:800}
- html[data-web-layout] .web-detail h2{margin:0;font-size:19px;line-height:1.4;letter-spacing:-.02em}
- html[data-web-layout] .web-detail-body{margin-top:12px;font-size:13.5px}
- html[data-web-layout] .web-detail-body>.howb{background:#f4f7f4;margin:0;padding:10px}
- html[data-web-layout] .web-detail-body dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 9px;margin:0}
- html[data-web-layout] .web-detail-body dt{color:var(--mut);font-size:12px}
- html[data-web-layout] .web-detail-body dd{margin:0}
-}
 @media print{.main-tabs{display:none!important}#v-sub{display:none!important}#v-today{display:none!important}body{padding-bottom:0}}
 @media print{
  body{background:#fff;padding:0;font-size:10.5pt}
@@ -342,7 +291,7 @@ header.mini{display:none}
 <div class="sub">출산·육아·주거·세금·다문화 · 외국인 엄마(결혼이민) 가정 기준 · 내용 기준일 <span id="asof"></span></div>
 </header>
 
-<nav class="main-tabs" aria-label="주 메뉴"><button data-main="today" class="on"><i>🏠</i>홈</button><button data-main="check"><i>✅</i>할 일</button><button data-main="gov"><i>🏛</i>지원금</button><button data-main="more"><i>☰</i>더보기</button></nav>
+<nav class="main-tabs"><button data-main="today" class="on"><i>🏠</i>홈</button><button data-main="check"><i>✅</i>할 일</button><button data-main="gov"><i>🏛</i>지원금</button><button data-main="more"><i>☰</i>더보기</button></nav>
 
 <section class="view" id="v-today"><div id="today"></div></section>
 <section class="view" id="v-sub" hidden><div class="subhd"><button class="back" data-back="1">‹ 뒤로</button><b id="subT"></b></div><div id="subB"></div></section>
@@ -433,11 +382,6 @@ header.mini{display:none}
 </div></details>
 
 </section>
-
-<aside class="web-detail noprint" id="web-detail" aria-label="상세 안내" hidden>
- <p class="web-detail-label">상세 안내</p>
- <div aria-live="polite"><h2 id="web-detail-title"></h2><div class="web-detail-body" id="web-detail-body"></div></div>
-</aside>
 
 <footer id="foot" hidden>신청 전 정부24·복지로·보건소에서 최종 확인. 영양제·검사·접종 시기는 다니는 병원 안내가 우선.<br>
 출처: 베이비뉴스·이투데이(2027 개편) · 한국일보(아동기본수당 대상) · 정부24 · 국민콜110 · 보건복지부 · 고용노동부 일생활균형(미적용자 출산급여) · 질병관리청 예방접종 · 지자체 보건소(산모신생아)</footer>
@@ -574,7 +518,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
-const APPV="2026-12-10";
+const APPV="2026-12-10b";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
@@ -946,71 +890,6 @@ function govH(){
 }
 const MAINS=["today","check","gov","more"];
 const INFO_T={"i-money":"💰 받는 돈 한눈에","i-who":"🪪 누구 명의로","i-biz":"🧾 소득·사업자","i-log":"🗞 새 소식","i-date":"📅 날짜 설정","i-sync":"💾 기기 옮기기"};
-const wideWeb=matchMedia("screen and (min-width:1000px)");
-const appDisplay=matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen), (display-mode: window-controls-overlay)");
-let selectedWebRow=null;
-let webPanelSource=null;
-
-function addWebDetail(row,key,title,content,after){
- const existing=row.querySelector(".web-detail-button")||(after?row.nextElementSibling:null);
- if(existing?.classList.contains("web-detail-button"))return;
- const button=document.createElement("button");
- button.type="button";
- button.className="web-detail-button noprint";
- button.textContent="자세히";
- button.setAttribute("aria-label",title+" 자세히");
- button.setAttribute("aria-controls","web-detail");
- button.dataset.webKey=key;
- button.webDetail={title,content};
- if(after)row.after(button);else row.append(button);
-}
-function updateWebDetail(){
- const root=document.documentElement;
- const enabled=!PRINT&&wideWeb.matches&&!appDisplay.matches&&navigator.standalone!==true;
- root.toggleAttribute("data-web-layout",enabled);
- const panel=$("#web-detail");
- if(!enabled){
-  panel.hidden=true;
-  root.removeAttribute("data-web-panel");
-  return;
- }
- const view=$(".view:not([hidden])");
- if(view?.id==="v-today"){
-  view.querySelectorAll(".dash .dl").forEach(row=>{
-   const id=row.querySelector("input").dataset.id;
-   const details=howBox(id);
-   if(!details)return;
-   const template=document.createElement("template");
-   template.innerHTML=details;
-   addWebDetail(row,"task-"+id,row.querySelector(".t").textContent,template.content.querySelector(".howb"),true);
-  });
- }else if(view?.id==="v-check"){
-  view.querySelectorAll(".itw").forEach(row=>{
-   const content=row.querySelector(".howb");
-   if(content)addWebDetail(row,"task-"+row.querySelector("input").dataset.id,row.querySelector(".main").textContent,content);
-  });
- }else if(view?.id==="v-gov"){
-  view.querySelectorAll(".pg").forEach(row=>{
-   addWebDetail(row.querySelector(".h"),"benefit-"+row.querySelector("[data-pg]").dataset.pg,row.querySelector(".nm b").textContent,row.querySelector("details dl"));
-  });
- }
- const list=Array.from(view?.querySelectorAll(".web-detail-button")||[]).filter(button=>!button.closest("details.gfold:not([open])"));
- const selected=list.find(button=>button.dataset.webKey===selectedWebRow)||list[0];
- list.forEach(button=>button.setAttribute("aria-pressed",String(button===selected)));
- panel.hidden=!selected;
- root.toggleAttribute("data-web-panel",Boolean(selected));
- if(selected&&selected!==webPanelSource){
-  $("#web-detail-title").textContent=selected.webDetail.title;
-  $("#web-detail-body").replaceChildren(selected.webDetail.content.cloneNode(true));
- }
- webPanelSource=selected;
-}
-wideWeb.addEventListener("change",updateWebDetail);
-appDisplay.addEventListener("change",updateWebDetail);
-document.addEventListener("toggle",e=>{
- if(e.target.matches("details.gfold"))updateWebDetail();
-},true);
-
 function route(){
  if(PRINT)return;
  const r=(location.hash||"").slice(1)||"today";
@@ -1020,14 +899,9 @@ function route(){
  else if(INFO_T[r]){m="info";tab="more";$("#infoT").textContent=INFO_T[r];document.querySelectorAll("#v-info details.info").forEach(d=>{const on=d.id===r;d.hidden=!on;if(on)d.open=true})}
  else {m=MAINS.includes(r)?r:"today";tab=m}
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+m);
- document.querySelectorAll(".main-tabs button").forEach(b=>{
-  const active=b.dataset.main===tab;
-  b.classList.toggle("on",active);
-  if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
- });
+ document.querySelectorAll(".main-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.main===tab));
  document.querySelector("header").hidden=m!=="today";
  $("#foot").hidden=m!=="more";
- updateWebDetail();
 }
 function go(r,opt){opt=opt||{};if(opt.p){S.tab=opt.p;save()}
  const h=r&&r!=="today"?"#"+r:"";
@@ -1051,7 +925,6 @@ function render(){
  $("#logList").innerHTML=LOG.map(l=>`<li><b>${l.d}</b> ${l.t}</li>`).join("");
  $("#today").innerHTML=todayH();$("#morev").innerHTML=moreH();$("#supv").innerHTML=supH();$("#govv").innerHTML=govH();
  const r=(location.hash||"").slice(1);if(SUBS[r]){const y=scrollY;$("#subB").innerHTML=SUBS[r][1]();scrollTo(0,y)}
- updateWebDetail();
 }
 document.addEventListener("change",e=>{
  const tid=e.target.id;
@@ -1063,7 +936,6 @@ document.addEventListener("change",e=>{
 document.addEventListener("click",e=>{
  const a=e.target.closest("a[data-gs]");if(a){e.preventDefault();S.gs="";save();render();return}
  const t=e.target.closest("button");if(!t)return;
- if(t.dataset.webKey){selectedWebRow=t.dataset.webKey;updateWebDetail();return}
  if(t.dataset.pg){S.pg=S.pg||{};const id=t.dataset.pg,st=t.dataset.st;if(S.pg[id]===st)delete S.pg[id];else S.pg[id]=st;const L={g5:"a4",g6:"a25",g35:"a26"}[id];if(L){if(S.pg[id]==="app"||S.pg[id]==="get")S.done[L]=1}save();const y=scrollY;render();scrollTo(0,y);return}
  if(t.dataset.gv){S.gv=t.dataset.gv;save();render();return}
  if(t.dataset.gf){S.gf=t.dataset.gf;save();render();return}
