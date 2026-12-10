@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;padding:0 max(14px,env(safe-area-inset-left)) 70px}
-.wrap{max-width:760px;margin:0 auto;min-width:0}
+.wrap{--app-width:760px;max-width:var(--app-width);margin:0 auto;min-width:0}
 header{padding:calc(16px + env(safe-area-inset-top)) 0 4px}
 h1{font-size:21px;margin:0}
 .hrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -105,7 +105,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .main-tabs button i{font-style:normal;font-size:21px;line-height:1.1}
 .main-tabs button.on{background:#eef2f6;color:var(--brand);box-shadow:none}
 @media screen and (min-width:800px) and (display-mode:browser){
- .main-tabs{width:480px;right:0;left:0;margin-inline:auto;padding-inline:6px}
+ .main-tabs{width:min(var(--app-width),calc(100% - 28px));margin-inline:auto;padding-inline:6px}
  .main-tabs button{font-size:13px;padding-block:7px}
 }
 .hero{background:var(--brand);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0}
@@ -518,7 +518,7 @@ const FIRST=[
 
 
 // 단계별 방법: id → {when 시기, where 장소, tel [[이름,번호]], steps [..], bring 준비물}
-const APPV="2026-12-10b";
+const APPV="2026-12-10c";
 const HOW={
  a26:{when:"<b>2026.12.1 ~ 12.15</b> (온라인만) · 이용은 선정 확정 통보 후 ~ 2027.12.31",where:"탄생육아 몽땅정보통 → 소상공인 민간 아이돌봄 → [신청하기]",
   bring:"① <b>소상공인 확인서</b>(사업주 본인 것, 유효기간 안) — 중소기업현황정보시스템 상단 [중소기업확인서 발급신청], 문의 1811-6508 · ② 신청인이 외국인이면 <b>외국인등록사실증명</b>(결혼이민 서류 등) · ③ 다문화가족·신청인이 세대주가 아니면 <b>가족관계증명서</b> · 서류는 공고일 기준 1개월 안 발급분 · 등초본·사업자등록증명·건보 자격득실은 안 냄",
